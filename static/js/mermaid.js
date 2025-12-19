@@ -190939,13 +190939,11 @@ Licensed under The MIT License (http://opensource.org/licenses/MIT)
                         }),
                         (y.touchData.start = Ca))
                       : oc && oc.isNode()
-                        ? (oc
-                            .activate()
-                            .emit({
-                              originalEvent: G,
-                              type: "cxttapstart",
-                              position: { x: gr[0], y: gr[1] },
-                            }),
+                        ? (oc.activate().emit({
+                            originalEvent: G,
+                            type: "cxttapstart",
+                            position: { x: gr[0], y: gr[1] },
+                          }),
                           (y.touchData.start = oc))
                         : Vn.emit({
                             originalEvent: G,
