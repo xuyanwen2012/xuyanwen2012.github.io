@@ -916,9 +916,9 @@ summary {
   font-size: 0.8em;
 }
 
-// The # beside a paper's headings: always there on touch screens, otherwise
+// The # beside headings on Publications and paper pages: always there on touch screens, otherwise
 // shown when the heading is pointed at
-.pub-page .zola-anchor {
+.zola-anchor {
   margin-left: 0.4rem;
   border: 0 !important;
   color: var(--text-1);
@@ -935,7 +935,7 @@ summary {
   }
 }
 
-.pub-page :is(h2, h3):hover .zola-anchor {
+:is(h2, h3):hover .zola-anchor {
   opacity: 1;
 }
 
