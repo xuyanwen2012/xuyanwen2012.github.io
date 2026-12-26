@@ -62,7 +62,7 @@ Apollo theme is a git submodule at `themes/apollo`. Clone with `--recurse-submod
 
 Projects use these `[extra]` fields: `thumb` or `logo`, `partners`, `venue`, `award`, `award_url`, and `links` (a list of `{ name, url }`). Publications use `thumb` too.
 
-`thumb` names an SVG in `thumbs/`. The SVGs are inlined and drawn with the `--thumb-*` CSS variables from `sass/custom.scss`, so they follow the light and dark themes. They are schematic: no data, no text.
+`thumb` names an SVG in `thumbs/`. The SVGs are inlined and drawn with the `--thumb-*` CSS variables from `sass/custom.scss`, so they follow the light and dark themes. They are schematic: no data, and no text beyond short labels such as CPU and GPU. A labelled SVG needs two layouts, `thumb-wide` and `thumb-compact`, so the labels stay readable on phones.
 
 A project can use `logo = { image, alt }` instead of `thumb` to show an official logo; `fill = true` lets a wide image cover the whole tile. `decades-thumb.svg` is the unmodified DECADES logo with matching blocks drawn on both sides. `partners` (a list of `{ name, image, height }`) puts small institution logos in the corner of the entry. All name files in `static/`. Do not redraw logos.
 

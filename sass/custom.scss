@@ -27,6 +27,9 @@ html:root.light {
   --thumb-accent: #e08a3c;
   --thumb-rule: #dde1e7;
   --thumb-mark: #5d636e;
+  --thumb-accent-text: #9a5312;
+  --thumb-edge: #6c91b4;
+  --thumb-idle: 0.6;
 }
 
 html:root.dark {
@@ -45,6 +48,9 @@ html:root.dark {
   --thumb-accent: #e9a05c;
   --thumb-rule: #32363d;
   --thumb-mark: #a2a8b3;
+  --thumb-accent-text: #e9a05c;
+  --thumb-edge: #4c749b;
+  --thumb-idle: 0.65;
 }
 
 // -----------------------------------------------------------------------------
@@ -297,6 +303,29 @@ main > .work-entry:last-child {
   height: auto;
   border-radius: 8px;
   background: var(--thumb-bg);
+}
+
+// A thumbnail with labels has a second layout with larger text for phones
+.work-thumb {
+  container-type: inline-size;
+}
+
+.thumb-idle {
+  opacity: var(--thumb-idle);
+}
+
+.thumb-compact {
+  display: none;
+}
+
+@container (max-width: 130px) {
+  .thumb-wide {
+    display: none;
+  }
+
+  .thumb-compact {
+    display: inline;
+  }
 }
 
 .work-logo img {
