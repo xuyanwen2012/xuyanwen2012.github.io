@@ -36,7 +36,7 @@ All content lives in `content/` as Markdown files with TOML frontmatter (`+++` d
 
   Keep entries to one or two sentences and links: no long explanations, headline metrics, or commit counts
 - `publications/` — structured publication entries, sorted by `weight`. Each publication has frontmatter with `authors`, `venue`, `year`, `pdf`, `doi`, etc.
-- `games/` — game portfolio entries, rendered by `talks.html` (uses `[extra]` `video = { link, thumbnail_quality }` and `code`). `_index.md` groups them by era in `[[extra.groups]]`
+- `games/` — game portfolio entries, rendered by `talks.html` (uses `[extra]` `video = { link, thumbnail_quality }` and `code`; an entry without a video uses `link_to`, `image`, and `image_alt`). `_index.md` groups them by era in `[[extra.groups]]`
 - `teaching.md` — teaching info (standalone page)
 
 ### Templates

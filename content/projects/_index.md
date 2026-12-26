@@ -15,5 +15,12 @@ projects = ["project_bettertogether", "project_redwood", "project_decades"]
 [[extra.groups]]
 title = "Earlier work, before agentic AI (2013–2020)"
 compact = true
-projects = ["project_games", "project_3dai", "project_3dtof", "project_cruzway"]
+projects = [
+    "project_elmrust",
+    "project_games",
+    "project_groundbreakers",
+    "project_3dai",
+    "project_3dtof",
+    "project_cruzway",
+]
 +++

@@ -12,6 +12,6 @@ venue_full = "IEEE International Symposium on Performance Analysis of Systems an
 year = 2023
 pdf = "/publications/pdf-ispass.pdf"
 slides = "/publications/pdf-ispass-slides.pdf"
-code = "https://github.com/ucsc-redwood/redwood-aio"
+code = "https://github.com/xuyanwen2012/redwood-rt"
 doi = "https://ieeexplore.ieee.org/document/10158162"
 +++
