@@ -1,7 +1,7 @@
 # The URL the site will be built for
 base_url = "https://xuyanwen2012.github.io"
 title = "Yanwen Xu"
-description = "Personal site of Yanwen Xu — GPU driver engineer at Samsung, Ph.D. in Computer Science & Engineering. GPU drivers, runtimes, and performance on mobile and edge SoCs."
+description = "Personal site of Yanwen Xu — GPU compute engineer at Samsung, Ph.D. in Computer Science & Engineering. GPU drivers, runtimes, and performance on mobile and edge SoCs."
 
 compile_sass = true
 build_search_index = false
@@ -15,22 +15,24 @@ dark_theme = "github-dark"
 [extra]
 theme = "toggle"
 stylesheets = ["custom.css"]
-subtitle = "GPU Driver Engineer @ Samsung && Ph.D. in CSE @ UC Santa Cruz"
+subtitle = "GPU Compute Engineer @ Samsung && Ph.D. in CSE @ UC Santa Cruz"
 og_image = "avatar.png"
 
+cv = "/pdf-cv.pdf"
+
 menu = [
-    { name = "/research", url = "/research", weight = 1 },
-    { name = "/projects", url = "/projects", weight = 2 },
-    { name = "/about", url = "/about", weight = 3 },
-    { name = "/cv", url = "/pdf-cv.pdf", weight = 4 },
+    { name = "Research", url = "/research", also = ["/publications", "/teaching"] },
+    { name = "Projects", url = "/projects" },
+    { name = "About", url = "/about", also = ["/games"] },
+    { name = "CV", url = "/pdf-cv.pdf" },
 ]
 
 socials = [
-    { name = "linkedin", url = "https://www.linkedin.com/in/yanwenxu/", icon = "linkedin" },
-    { name = "github", url = "https://github.com/xuyanwen2012", icon = "github" },
-    { name = "google-scholar", url = "https://scholar.google.com/citations?user=dz62UqAAAAAJ", icon = "google-scholar" },
-    { name = "orcid", url = "https://orcid.org/0009-0001-6750-9798", icon = "orcid" },
-    { name = "email", url = "mailto:xuyanwen2012@gmail.com", icon = "email" },
+    { name = "GitHub", url = "https://github.com/xuyanwen2012", icon = "github" },
+    { name = "Google Scholar", url = "https://scholar.google.com/citations?user=dz62UqAAAAAJ", icon = "google-scholar" },
+    { name = "LinkedIn", url = "https://www.linkedin.com/in/yanwenxu/", icon = "linkedin" },
+    { name = "ORCID", url = "https://orcid.org/0009-0001-6750-9798", icon = "orcid" },
+    { name = "Email", url = "mailto:xuyanwen2012@gmail.com", icon = "email" },
 ]
 
 # Apollo's header template reads this table unconditionally

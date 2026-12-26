@@ -1,17 +1,22 @@
 +++
 title = "About"
-description = "Yanwen Xu's background: GPU driver engineer at Samsung, Ph.D. from UC Santa Cruz, game developer, and fencing coach."
+description = "Yanwen Xu's background: GPU compute engineer at Samsung, Ph.D. from UC Santa Cruz, game developer, and fencing coach."
 template = "page.html"
 +++
 
-I am a **GPU driver engineer at Samsung Advanced Computing Lab**. I earned my **Ph.D. in Computer Science & Engineering** from the University of California, Santa Cruz, advised by Professor [**Tyler Sorensen**](https://users.soe.ucsc.edu/~tsorensen/).
+I am a **GPU compute engineer at Samsung Advanced Computing Lab**. I earned my **Ph.D. in Computer Science & Engineering** from the University of California, Santa Cruz, advised by Professor [**Tyler Sorensen**](https://users.soe.ucsc.edu/~tsorensen/).
 
 My research focuses on tightly coupled CPU-accelerator systems, especially GPU/FPGA platforms with shared or unified memory. I am interested in compiler and runtime techniques that let programmers express irregular, performance-sensitive workloads without giving up control over the machine.
 
 ## Personal projects
 
+### Built with AI agents (2026)
+
 - [**igpu-roofline**](https://github.com/xuyanwen2012/igpu-roofline) measures the compute, bandwidth, and latency limits of mobile and integrated GPUs with Vulkan.
 - [**vk-kernel-wiki**](https://github.com/xuyanwen2012/vk-kernel-wiki) is a knowledge base that AI coding agents search when they optimize Vulkan compute kernels.
+
+### Before agentic AI (2013–2017)
+
 - [**Games**](@/games/_index.md): before my Ph.D., I built independent games and custom RPG Maker engines. They still shape how I think about systems: real-time interaction, tooling, scripting, performance constraints, and making complex behavior editable by people.
 
 ## Outside computing

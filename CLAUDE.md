@@ -27,26 +27,31 @@ Pushes to `main` auto-deploy via GitHub Actions (`.github/workflows/deploy.yml`)
 
 All content lives in `content/` as Markdown files with TOML frontmatter (`+++` delimiters):
 
-- `_index.md` — homepage: hero `lead` in `[extra]`; selected work and news in the body. One or two sentences and links per work entry: no long explanations, headline metrics, or commit counts
-- `research.md` — research entry page: a sentence or two and links per project, grouped by theme. Publications and teaching are reached from here, not from the menu
+- `_index.md` — homepage: hero `role` and `lead`, and `selected` (project directories to show, in order) in `[extra]`; news in the body
+- `research.md` — research entry page: short intro in the body, project directories grouped by theme in `[[extra.groups]]`. Publications and teaching are reached from here, not from the menu
 - `about.md` — background, personal projects, and interests
-- `projects/` — research project cards, sorted by `weight`. Each project is a directory with co-located assets (`index.md` + images).
+
+  Personal and game projects are split into work from before agentic AI and work built with AI agents. Check the commit history before filing a project, and state the era without judging it
+- `projects/` — one directory per project. Its frontmatter is the single source for the entry shown on the homepage, Research, and Projects. `_index.md` groups them in `[[extra.groups]]`; `compact = true` gives one line per project without a thumbnail
+
+  Keep entries to one or two sentences and links: no long explanations, headline metrics, or commit counts
 - `publications/` — structured publication entries, sorted by `weight`. Each publication has frontmatter with `authors`, `venue`, `year`, `pdf`, `doi`, etc.
-- `games/` — game portfolio entries, rendered by `talks.html` (uses `[extra]` `video = { link, thumbnail_quality }` and `code`)
+- `games/` — game portfolio entries, rendered by `talks.html` (uses `[extra]` `video = { link, thumbnail_quality }` and `code`). `_index.md` groups them by era in `[[extra.groups]]`
 - `teaching.md` — teaching info (standalone page)
 
 ### Templates
 
 Templates live in `templates/` and override the Apollo theme's file of the same path:
 
-- **`homepage.html`** — hero (avatar resized to WebP via `resize_image()`), then `_index.md` content
-- **`cards.html`** — grid layout for sections (projects). Supports `local_image`, `remote_image`, `local_video`, `remote_video` in page `[extra]`. Relative `local_image` paths resolve against the page's own directory. Converts non-GIF images to WebP at 2x the card height via `resize_image()` (always pass `quality`: Zola's WebP output is lossless without it).
-- **`publications.html`** — publication list with structured metadata (authors, venue, links)
-- **`talks.html`** — override of Apollo's talk/video grid with YouTube thumbnail extraction and responsive srcset; used by the games section
+- **`homepage.html`** — hero (avatar resized to WebP via `resize_image()`), selected work, then `_index.md` content
+- **`components/work.html`** — `work.entry` (thumbnail, name, venue, description, links), `work.links`, `work.thumb`, `work.logo`, and `work.partners`. Shared by the homepage, Research, Projects, and Publications
+- **`research.html`**, **`projects.html`** — grouped lists of `work.entry`
+- **`publications.html`** — publication list in the same entry layout (authors, venue, links)
+- **`talks.html`** — override of Apollo's talk/video grid with YouTube thumbnail extraction and responsive srcset; used by the games section, which also shows `extra.illustrations`
 - **`sitemap.xml`** — Zola's default sitemap minus pages flagged `extra.noindex`
-- **`base.html`** — Apollo's base layout plus the site footer
+- **`base.html`** — Apollo's base layout plus a skip link and the site footer
 - **`apollo/head_end.html`** — Apollo's hook for extra `<head>` tags: resized `og:image`, favicon (cut from `og_image` unless `extra.favicon` is set), canonical URL, `noindex` handling, homepage JSON-LD `Person` built from `config.extra.socials`
-- **`partials/nav.html`** — Apollo's nav, with PDF menu links opening in a new tab
+- **`partials/nav.html`** — Apollo's nav without the social icons (they are in the hero and footer). Marks the current entry; a menu item's `also` lists sections reached through it. PDF links open in a new tab
 - **`page.html`** — individual page layout with optional header image, date, tags, authors
 
 ### Theme
@@ -55,7 +60,11 @@ Apollo theme is a git submodule at `themes/apollo`. Clone with `--recurse-submod
 
 ### Content page frontmatter extras
 
-Project cards use these `[extra]` fields: `local_image`, `remote_image`, `local_video`, `remote_video`, `link_to`, `github`, `demo`, `tags`.
+Projects use these `[extra]` fields: `thumb` or `logo`, `partners`, `venue`, `award`, `award_url`, and `links` (a list of `{ name, url }`). Publications use `thumb` too.
+
+`thumb` names an SVG in `thumbs/`. The SVGs are inlined and drawn with the `--thumb-*` CSS variables from `sass/custom.scss`, so they follow the light and dark themes. They are schematic: no data, and no text beyond short labels such as CPU and GPU. A labelled SVG needs two layouts, `thumb-wide` and `thumb-compact`, so the labels stay readable on phones.
+
+A project can use `logo = { image, alt }` instead of `thumb` to show an official logo; `fill = true` lets a wide image cover the whole tile. `decades-thumb.svg` is the unmodified DECADES logo with matching blocks drawn on both sides. `partners` (a list of `{ name, image, height }`) puts small institution logos in the corner of the entry. All name files in `static/`. Do not redraw logos.
 
 Set `noindex = true` in `[extra]` on pages that only feed a list or card view and have no body of their own (all publications, most projects). They still build, but get `<meta name="robots" content="noindex">` and are left out of the sitemap. Do not use `render = false` for this: it removes the page from `section.pages`, emptying the lists.
 

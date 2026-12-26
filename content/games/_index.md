@@ -5,6 +5,16 @@ template = "talks.html"
 
 [extra]
 header_image = "/pic-games.png"
+illustrations = [
+    { image = "/pic-projects.png", alt = "Cartoon of a programmer at a desk with several monitors" },
+    { image = "/pic-publications.png", alt = "Cartoon of a speaker on stage holding a Best Paper Award plaque" },
+    { image = "/pic-teaching.png", alt = "Cartoon of a lecturer pointing at a slide in front of a class" },
+]
+
+# Each entry names a file in this section
+[[extra.groups]]
+title = "Before agentic AI (2013–2017)"
+games = ["1.md", "2.md", "3.md"]
 +++
 
 This is an archive of independent game and engine experiments I built before graduate school. Most of them grew out of a lifelong interest in JRPGs, but the technical thread is broader: real-time combat loops, scripting systems, custom AI behavior, animation control, collision handling, and tooling inside constrained engines.

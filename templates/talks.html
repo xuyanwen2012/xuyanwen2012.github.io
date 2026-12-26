@@ -164,7 +164,7 @@
         </a>
 
         <div class="talk-info">
-          <h1 class="talk-title">
+          <h3 class="talk-title">
             {% if page.extra?.link_to %}
               <a href="{{ page.extra.link_to }}">{{ page.title }}</a>
             {% elif page.extra?.video?.link %}
@@ -172,7 +172,7 @@
             {% else %}
               <a href="{{ page.permalink | safe }}">{{ page.title }}</a>
             {% endif %}
-          </h1>
+          </h3>
 
           <div class="talk-description">
             {% if page.description %}
@@ -217,7 +217,7 @@
   {% include "partials/header_image.html" %}
 
   {% if section.title %}
-    {{ <post.page_header title={section.title} /> }}
+    <h1 class="page-header">{{ section.title }}</h1>
   {% endif %}
 
   {% if section.content %}
@@ -225,14 +225,27 @@
   {% endif %}
 
   <main>
-    {%- if paginator %}
-      {%- set show_pages = paginator.pages -%}
-    {% else %}
-      {%- set show_pages = section.pages -%}
-    {% endif -%}
-
-    {{ <talk_posts pages={show_pages} section={section} /> }}
+    {% for group in section.extra.groups %}
+      <h2>{{ group.title }}</h2>
+      {% set games = [get_page(path="games/" ~ name) for name in group.games] %}
+      {{ <talk_posts pages={games} section={section} /> }}
+    {% endfor %}
   </main>
 
-  {% include "partials/pagination.html" %}
+  {% if section.extra?.illustrations %}
+    <h2>Illustrations</h2>
+    <div class="illustrations">
+      {% for item in section.extra.illustrations %}
+        {% set image = resize_image(path=item.image, width=1024, op="fit_width", format="webp", quality=85) %}
+        <img
+          src="{{ image.url }}"
+          alt="{{ item.alt }}"
+          width="1024"
+          height="341"
+          loading="lazy"
+          decoding="async"
+        />
+      {% endfor %}
+    </div>
+  {% endif %}
 {% endblock main_content %}

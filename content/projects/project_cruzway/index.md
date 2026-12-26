@@ -1,11 +1,10 @@
 +++
 title = "CruzWay"
-description = "A modular simulation platform for procedurally generating road networks, intersections, and autonomous-vehicle scenarios for rare-event testing."
-weight = 7
+description = "Generates roads and traffic scenarios for testing autonomous vehicles."
 
 [extra]
 noindex = true
-local_image = "CruzWay.png"
-github = "https://github.com/AugmentedDesignLab/Sumo2Unreal"
-tags = ["iv20", "unreal", "c++", "pcg"]
+links = [
+    { name = "Code", url = "https://github.com/AugmentedDesignLab/Sumo2Unreal" },
+]
 +++

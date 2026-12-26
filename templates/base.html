@@ -3,6 +3,7 @@
   {% include "partials/header.html" %}
 
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     {% include "apollo/body_start.html" %}
     <div class="left-content">
       {% block left_content %}
@@ -12,9 +13,11 @@
     <div class="content">
       {% include "partials/nav.html" %}
 
-      {% block main_content %}
-        Nothing here?!
-      {% endblock main_content %}
+      <div id="main-content">
+        {% block main_content %}
+          Nothing here?!
+        {% endblock main_content %}
+      </div>
 
       {% if page?.extra?.comment %}
         {% set show_comment = page.extra.comment %}
@@ -28,22 +31,25 @@
       {% endif %}
 
       <footer class="site-footer">
-        <span
-          >Powered by
-          <a href="https://www.getzola.org/" target="_blank" rel="noopener"
-            >Zola</a
-          ></span
-        >
-        <span class="footer-sep">&bull;</span>
-        <span
-          >Theme
+        <div class="footer-links">
+          <strong>{{ config.title }}</strong>
+          {% for social in config.extra.socials %}
+            <a rel="me" href="{{ social.url }}">{{ social.name }}</a>
+          {% endfor %}
           <a
-            href="https://github.com/not-matthias/apollo"
+            href="{{ get_url(path=config.extra.cv) }}"
             target="_blank"
             rel="noopener"
-            >Apollo</a
-          ></span
-        >
+            >CV</a
+          >
+        </div>
+        <p>
+          Built with
+          <a href="https://www.getzola.org/">Zola</a>
+          and the
+          <a href="https://github.com/not-matthias/apollo">Apollo</a>
+          theme.
+        </p>
       </footer>
     </div>
 

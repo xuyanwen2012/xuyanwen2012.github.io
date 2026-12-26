@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+  <main>
+    <h1 class="page-header">{{ page.title }}</h1>
+    <section class="body">{{ page.content | safe }}</section>
+
+    {% for group in page.extra.groups %}
+      <h2>{{ group.title }}</h2>
+      {% for name in group.projects %}
+        {{ <work.entry page={get_page(path="projects/" ~ name ~ "/index.md")} /> }}
+      {% endfor %}
+    {% endfor %}
+  </main>
+{% endblock main_content %}
