@@ -27,7 +27,8 @@ Pushes to `main` auto-deploy via GitHub Actions (`.github/workflows/deploy.yml`)
 
 All content lives in `content/` as Markdown files with TOML frontmatter (`+++` delimiters):
 
-- `_index.md` — homepage (uses `template = "homepage.html"`, contains inline HTML/CSS for the hero section)
+- `_index.md` — homepage: hero `lead` in `[extra]`; selected work and news in the body. One or two sentences and links per work entry: no long explanations, headline metrics, or commit counts
+- `about.md` — background, personal projects, and interests
 - `projects/` — research project cards, sorted by `weight`. Each project is a directory with co-located assets (`index.md` + images).
 - `publications/` — structured publication entries, sorted by `weight`. Each publication has frontmatter with `authors`, `venue`, `year`, `pdf`, `doi`, etc.
 - `games/` — game portfolio entries, rendered by `talks.html` (uses `[extra]` `video = { link, thumbnail_quality }` and `code`)
@@ -37,7 +38,7 @@ All content lives in `content/` as Markdown files with TOML frontmatter (`+++` d
 
 Templates live in `templates/` and override the Apollo theme's file of the same path:
 
-- **`homepage.html`** — hero (avatar resized to WebP via `resize_image()`) plus `_index.md` content
+- **`homepage.html`** — hero (avatar resized to WebP via `resize_image()`), then `_index.md` content
 - **`cards.html`** — grid layout for sections (projects). Supports `local_image`, `remote_image`, `local_video`, `remote_video` in page `[extra]`. Relative `local_image` paths resolve against the page's own directory. Converts non-GIF images to WebP at 2x the card height via `resize_image()` (always pass `quality`: Zola's WebP output is lossless without it).
 - **`publications.html`** — publication list with structured metadata (authors, venue, links)
 - **`talks.html`** — override of Apollo's talk/video grid with YouTube thumbnail extraction and responsive srcset; used by the games section

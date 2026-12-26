@@ -4,26 +4,22 @@
   <main>
     <article>
       <div class="homepage-hero">
-        <div class="homepage-hero-image">
-          {# 2x the largest CSS display size (210px) #}
-          {% set avatar = resize_image(path="avatar.png", width=420, height=420, op="fill", format="webp", quality=85) %}
-          <img
-            src="{{ avatar.url }}"
-            alt="{{ config.title }}"
-            class="homepage-hero-avatar"
-            width="420"
-            height="420"
-            decoding="async"
-          />
-        </div>
+        {# 2x the CSS display size (132px) #}
+        {% set avatar = resize_image(path="avatar.png", width=264, height=264, op="fill", format="webp", quality=85) %}
+        <img
+          src="{{ avatar.url }}"
+          alt="{{ config.title }}"
+          class="homepage-hero-avatar"
+          width="264"
+          height="264"
+          decoding="async"
+        />
         <div class="homepage-hero-copy">
-          <p class="homepage-hero-kicker">
-            GPU drivers · performance · heterogeneous computing
-          </p>
           <h1 class="homepage-hero-title">{{ config.title }}</h1>
-          <p class="homepage-hero-subtitle">{{ config.extra.subtitle }}</p>
+          <p class="homepage-hero-lead">{{ section.extra.lead }}</p>
         </div>
       </div>
+
       <section class="body">{{ section.content | safe }}</section>
     </article>
   </main>
