@@ -465,6 +465,27 @@ main > .work-entry:last-child {
   }
 }
 
+.pub-page {
+  .pub-authors,
+  .pub-venue {
+    margin: 0.35rem 0 0;
+    color: var(--text-1);
+  }
+
+  .pub-authors strong {
+    color: var(--text-0);
+  }
+
+  .award {
+    display: inline;
+    margin: 0;
+  }
+
+  pre {
+    overflow-x: auto;
+  }
+}
+
 // -----------------------------------------------------------------------------
 // Prose pages and Markdown bodies
 // -----------------------------------------------------------------------------

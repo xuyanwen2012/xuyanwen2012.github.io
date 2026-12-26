@@ -1,24 +1,17 @@
 {% extends "base.html" %}
 
-{% component pub_entry(page: map) %}
+{% component pub_entry(page: map, me: string) %}
   <div class="work-entry">
     {{ <work.thumb name={page.extra.thumb} /> }}
     <div class="work-copy">
       <div class="work-head">
-        <h2>{{ page.title }}</h2>
+        <h2><a href="{{ page.permalink | safe }}">{{ page.title }}</a></h2>
         <span class="work-venue"
           >{{ page.extra.venue }} {{ page.extra.year }}</span
         >
       </div>
       <p class="pub-authors">
-        {%- for author in page.extra.authors -%}
-          {%- if author == "Yanwen Xu" -%}
-            <strong>{{ author }}</strong>
-          {%- else -%}
-            {{ author }}
-          {%- endif -%}
-          {%- if not loop.last %}{{ ", " }}{% endif -%}
-        {%- endfor -%}
+        {{ <pub.authors names={page.extra.authors} me={me} initials={true} /> }}
       </p>
       {% if page.extra?.venue_full %}
         <p class="pub-venue">{{ page.extra.venue_full }}</p>
@@ -26,26 +19,7 @@
       {% if page.extra?.award %}
         <p class="award">{{ page.extra.award }}</p>
       {% endif %}
-      <div class="chips">
-        {% if page.extra?.pdf %}
-          <a href="{{ page.extra.pdf }}">Paper</a>
-        {% endif %}
-        {% if page.extra?.slides %}
-          <a href="{{ page.extra.slides }}">Slides</a>
-        {% endif %}
-        {% if page.extra?.poster %}
-          <a href="{{ page.extra.poster }}">Poster</a>
-        {% endif %}
-        {% if page.extra?.video %}
-          <a href="{{ page.extra.video }}">Video</a>
-        {% endif %}
-        {% if page.extra?.code %}
-          <a href="{{ page.extra.code }}">Code</a>
-        {% endif %}
-        {% if page.extra?.doi %}
-          <a href="{{ page.extra.doi }}">DOI</a>
-        {% endif %}
-      </div>
+      {{ <pub.links extra={page.extra} /> }}
     </div>
   </div>
 {% endcomponent pub_entry %}
@@ -55,7 +29,7 @@
     <h1 class="page-header">{{ section.title }}</h1>
     <div class="pub-list">
       {% for page in section.pages %}
-        {{ <pub_entry page={page} /> }}
+        {{ <pub_entry page={page} me={config.title} /> }}
       {% endfor %}
     </div>
     <section class="body">{{ section.content | safe }}</section>
