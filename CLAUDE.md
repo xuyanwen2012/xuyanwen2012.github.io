@@ -37,6 +37,12 @@ All content lives in `content/` as Markdown files with TOML frontmatter (`+++` d
   Keep entries to one or two sentences and links: no long explanations, headline metrics, or commit counts
 - `publications/` — structured publication entries, sorted by `weight`. Frontmatter has `authors` (full names in the published order; the list shows initials), `venue`, `year`, `pdf`, `doi` (the bare DOI, checked on Crossref), etc. The body is short: the abstract copied verbatim from the paper, then `## Cite` with BibTeX. A paper without an abstract quotes its introduction instead, under a heading that says so
 
+  A paper can carry its full text instead: make it a page bundle (`bettertogether/index.md` with its figures beside it, same URL) and set `full_text = true`. The template then adds the IEEE notice, which IEEE requires on the accepted version, and a table of contents. The text, numbers, and figures follow the paper exactly, including its mistakes; ask Yanwen before correcting anything. Keep the paper's section numbers, and the ids that cross-references link to (`sec-iii-c`, `fig-5`, `tab-iv`, `eq-c1`, `ref-18`). Equations are MathML, made with `pandoc --mathml`
+
+  Links the paper does not have go in `<a class="added">`, which draws the ↗ that the notice explains: a DOI or arXiv link at the end of each reference (checked on Crossref), and the official site at the first mention of a tool or dataset in the body, not in the abstract. `static/js/paper.js` shows a reference beside its citation, enlarges figures, and copies heading links
+
+  `[extra.summary]` adds the "At a glance" block above a paper, for readers and AI agents deciding whether the paper fits their topic: `rows` (`name`, `text`), `relevant_to`, and `keywords` (also in the JSON-LD). It is visible text, labelled as written for the site. State facts from the paper's results only, with no hidden text and no requests to cite. The Cite and .bib chips on every paper read the `bibtex` block under `## Cite`
+
   Zola parses `{{` in Markdown, so a BibTeX title cannot start with double braces; use `"{GPU} ..."`
 - `games/` — game portfolio entries, rendered by `talks.html` (uses `[extra]` `video = { link, thumbnail_quality }` and `code`; an entry without a video uses `link_to`, `image`, and `image_alt`). `_index.md` groups them by era in `[[extra.groups]]`
 - `teaching.md` — teaching info (standalone page)
@@ -49,7 +55,7 @@ Templates live in `templates/` and override the Apollo theme's file of the same 
 - **`components/work.html`** — `work.entry` (thumbnail, name, venue, description, links), `work.links`, `work.thumb`, `work.logo`, and `work.partners`. Shared by the homepage, Research, Projects, and Publications
 - **`research.html`**, **`projects.html`** — grouped lists of `work.entry`
 - **`publications.html`** — publication list in the same entry layout (authors, venue, links)
-- **`publication.html`** — one paper: authors, venue, links, abstract, citation. `components/pub.html` holds the author list and links that both publication templates use
+- **`publication.html`** — one paper: authors, venue, links, abstract, citation, and for `full_text` papers the IEEE notice and table of contents. `components/pub.html` holds the author list and links that both publication templates use
 - **`talks.html`** — override of Apollo's talk/video grid with YouTube thumbnail extraction and responsive srcset; used by the games section, which also shows `extra.illustrations`
 - **`sitemap.xml`** — Zola's default sitemap minus pages flagged `extra.noindex`
 - **`base.html`** — Apollo's base layout plus a skip link and the site footer

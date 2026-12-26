@@ -13,7 +13,8 @@
   {%- endfor -%}
 {% endcomponent pub.authors %}
 
-{% component pub.links(extra: map) %}
+{# `cite` adds the citation chips; js/cite.js makes them copy and download the BibTeX #}
+{% component pub.links(extra: map, cite: bool = false) %}
   <div class="chips">
     {% if extra?.pdf %}
       <a href="{{ extra.pdf }}">Paper</a>
@@ -32,6 +33,10 @@
     {% endif %}
     {% if extra?.doi %}
       <a href="https://doi.org/{{ extra.doi }}">DOI</a>
+    {% endif %}
+    {% if cite %}
+      <a href="#cite" data-cite aria-live="polite" title="Copy BibTeX">Cite</a>
+      <a href="#cite" data-bib title="Download BibTeX">.bib</a>
     {% endif %}
   </div>
 {% endcomponent pub.links %}
