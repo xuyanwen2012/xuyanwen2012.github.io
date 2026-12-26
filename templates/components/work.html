@@ -9,6 +9,7 @@
 {% component work.logo(logo: map) %}
   <div class="work-thumb work-logo">
     <img
+      {% if logo?.fill %}class="fill"{% endif %}
       src="{{ get_url(path=logo.image) }}"
       alt="{{ logo.alt }}"
       width="196"
@@ -18,21 +19,20 @@
   </div>
 {% endcomponent work.logo %}
 
-{# Small banner of the event where the work was presented #}
-{% component work.event(event: map) %}
-  {# 2x the CSS display size #}
-  {% set image = resize_image(path=event.image, width=300, op="fit_width", format="webp", quality=90) %}
-  <a class="work-event" href="{{ event.url | safe }}">
-    <img
-      src="{{ image.url }}"
-      alt="{{ event.alt }}"
-      width="{{ image.width }}"
-      height="{{ image.height }}"
-      loading="lazy"
-      decoding="async"
-    />
-  </a>
-{% endcomponent work.event %}
+{# Institutions behind a project #}
+{% component work.partners(partners: array) %}
+  <div class="work-partners">
+    {% for partner in partners %}
+      <img
+        src="{{ get_url(path=partner.image) }}"
+        alt="{{ partner.name }}"
+        style="--logo-height: {{ partner.height }}px"
+        loading="lazy"
+        decoding="async"
+      />
+    {% endfor %}
+  </div>
+{% endcomponent work.partners %}
 
 {% component work.links(links: array) %}
   <div class="chips">
@@ -67,12 +67,7 @@
       <div class="work-foot">
         {{ <work.links links={page.extra.links} /> }}
         {% if page.extra?.partners %}
-          <span class="work-partners"
-            >{{ page.extra.partners | join(sep=" · ") }}</span
-          >
-        {% endif %}
-        {% if page.extra?.event %}
-          {{ <work.event event={page.extra.event} /> }}
+          {{ <work.partners partners={page.extra.partners} /> }}
         {% endif %}
       </div>
     </div>

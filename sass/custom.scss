@@ -320,22 +320,25 @@ main > .work-entry:last-child {
   gap: 0 1rem;
 }
 
-.work-partners {
-  margin-top: 0.8rem;
-  color: var(--text-0);
-  font-size: 0.875rem;
-  font-weight: 700;
+.work-logo img.fill {
+  padding: 0;
 }
 
-.work-event {
+// Light in both themes: the logos are dark
+.work-partners {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
   margin-top: 0.7rem;
-  border: 0;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  background: #f3f5f8;
 
   img {
-    display: block;
-    width: 132px;
-    height: auto;
-    border-radius: 6px;
+    width: auto;
+    height: calc(var(--logo-height) * var(--logo-scale, 1));
+    border-radius: 0;
   }
 }
 
@@ -638,6 +641,12 @@ summary {
 
   .chips a {
     padding: 0.3rem 0.75rem;
+  }
+
+  .work-partners {
+    --logo-scale: 0.7;
+    gap: 0.4rem 0.5rem;
+    padding: 0.35rem 0.5rem;
   }
 
   table {

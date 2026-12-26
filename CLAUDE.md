@@ -44,7 +44,7 @@ All content lives in `content/` as Markdown files with TOML frontmatter (`+++` d
 Templates live in `templates/` and override the Apollo theme's file of the same path:
 
 - **`homepage.html`** — hero (avatar resized to WebP via `resize_image()`), selected work, then `_index.md` content
-- **`components/work.html`** — `work.entry` (thumbnail, name, venue, description, links), `work.links`, `work.thumb`, `work.logo`, and `work.event`. Shared by the homepage, Research, Projects, and Publications
+- **`components/work.html`** — `work.entry` (thumbnail, name, venue, description, links), `work.links`, `work.thumb`, `work.logo`, and `work.partners`. Shared by the homepage, Research, Projects, and Publications
 - **`research.html`**, **`projects.html`** — grouped lists of `work.entry`
 - **`publications.html`** — publication list in the same entry layout (authors, venue, links)
 - **`talks.html`** — override of Apollo's talk/video grid with YouTube thumbnail extraction and responsive srcset; used by the games section, which also shows `extra.illustrations`
@@ -60,11 +60,11 @@ Apollo theme is a git submodule at `themes/apollo`. Clone with `--recurse-submod
 
 ### Content page frontmatter extras
 
-Projects use these `[extra]` fields: `thumb` or `logo`, `event`, `venue`, `award`, `award_url`, and `links` (a list of `{ name, url }`). Publications use `thumb` too.
+Projects use these `[extra]` fields: `thumb` or `logo`, `partners`, `venue`, `award`, `award_url`, and `links` (a list of `{ name, url }`). Publications use `thumb` too.
 
 `thumb` names an SVG in `thumbs/`. The SVGs are inlined and drawn with the `--thumb-*` CSS variables from `sass/custom.scss`, so they follow the light and dark themes. They are schematic: no data, no text.
 
-A project can use `logo = { image, alt }` instead of `thumb` to show an official logo, and `event = { image, alt, url }` for a small banner of the event where it was presented. Both name files in `static/`. Use the official artwork unchanged. `partners` lists collaborating institutions as text; Princeton and Columbia do not allow their logos on personal sites without permission.
+A project can use `logo = { image, alt }` instead of `thumb` to show an official logo; `fill = true` lets a wide image cover the whole tile. `decades-thumb.svg` is the unmodified DECADES logo with matching blocks drawn on both sides. `partners` (a list of `{ name, image, height }`) puts small institution logos in the corner of the entry. All name files in `static/`. Do not redraw logos.
 
 Set `noindex = true` in `[extra]` on pages that only feed a list or card view and have no body of their own (all publications, most projects). They still build, but get `<meta name="robots" content="noindex">` and are left out of the sitemap. Do not use `render = false` for this: it removes the page from `section.pages`, emptying the lists.
 

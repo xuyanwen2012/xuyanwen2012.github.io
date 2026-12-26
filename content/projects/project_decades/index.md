@@ -3,9 +3,13 @@ title = "DECADES"
 description = "A reconfigurable many-core system led by Princeton and Columbia for DARPA. I worked on its compiler and runtime as an external collaborator from UC Santa Cruz."
 
 [extra]
-logo = { image = "decades-logo.png", alt = "DECADES logo" }
+logo = { image = "decades-thumb.svg", alt = "DECADES logo", fill = true }
 venue = "DARPA SDH"
-partners = ["Princeton", "Columbia", "UC Santa Cruz"]
+partners = [
+    { name = "Princeton University", image = "partners/princeton.png", height = 28 },
+    { name = "Columbia University", image = "partners/columbia.png", height = 38 },
+    { name = "UC Santa Cruz", image = "partners/ucsc.svg", height = 16 },
+]
 links = [
     { name = "My part", url = "/projects/project-decades/" },
     { name = "Code", url = "https://github.com/angl-dev/gem5-duet/tree/Yanwen" },
