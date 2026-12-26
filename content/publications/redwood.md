@@ -1,6 +1,6 @@
 +++
 title = "Redwood: Flexible and Portable Heterogeneous Tree Traversal Workloads."
-weight = 2
+weight = 3
 date = 2023-04-23
 
 [extra]
