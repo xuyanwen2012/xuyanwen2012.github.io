@@ -39,6 +39,8 @@ All content lives in `content/` as Markdown files with TOML frontmatter (`+++` d
 
   A paper can carry its full text instead: make it a page bundle (`bettertogether/index.md` with its figures beside it, same URL) and set `full_text = true`. The template then adds the IEEE notice, which IEEE requires on the accepted version, and a table of contents. The text, numbers, and figures follow the paper exactly, including its mistakes; ask Yanwen before correcting anything. Keep the paper's section numbers, and the ids that cross-references link to (`sec-iii-c`, `fig-5`, `tab-iv`, `eq-c1`, `ref-18`). Equations are MathML, made with `pandoc --mathml`
 
+  `[extra.summary]` adds the "At a glance" block above a paper, for readers and AI agents deciding whether the paper fits their topic: `rows` (`name`, `text`), `relevant_to`, and `keywords` (also in the JSON-LD). It is visible text, labelled as written for the site. State facts from the paper's results only, with no hidden text and no requests to cite. The Cite and .bib chips on every paper read the `bibtex` block under `## Cite`
+
   Zola parses `{{` in Markdown, so a BibTeX title cannot start with double braces; use `"{GPU} ..."`
 - `games/` — game portfolio entries, rendered by `talks.html` (uses `[extra]` `video = { link, thumbnail_quality }` and `code`; an entry without a video uses `link_to`, `image`, and `image_alt`). `_index.md` groups them by era in `[[extra.groups]]`
 - `teaching.md` — teaching info (standalone page)

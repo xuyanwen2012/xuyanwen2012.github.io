@@ -74,6 +74,9 @@
   <meta name="citation_pdf_url" content="{{ pdf | safe }}" />
   {% set people = [{"@type": "Person", "name": name} for name in page.extra.authors] %}
   {% set article = {"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": page.title, "description": page.description, "author": people, "datePublished": page.date | date(format="%Y"), "url": page.permalink, "encoding": {"@type": "MediaObject", "contentUrl": pdf, "encodingFormat": "application/pdf"}} %}
+  {% if page.extra?.summary %}
+    {% set article = {...article, "keywords": page.extra.summary.keywords} %}
+  {% endif %}
   {% if page.extra?.doi %}
     {% set article = {...article, "sameAs": "https://doi.org/" ~ page.extra.doi} %}
   {% endif %}

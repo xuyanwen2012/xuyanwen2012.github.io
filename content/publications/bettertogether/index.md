@@ -16,6 +16,38 @@ slides = "/publications/pdf-iiswc-slides.pdf"
 code = "https://github.com/ucsc-redwood/better-together"
 doi = "10.1109/IISWC66894.2025.00028"
 full_text = true
+
+# Shown above the paper as "At a glance". State only what the paper supports
+[extra.summary]
+rows = [
+    { name = "Problem", text = "On a chip where the CPU cores and the GPU share memory, work on one processor changes how fast the others run. Performance models built by profiling each processor alone therefore mispredict pipelines that use all of them at once." },
+    { name = "Approach", text = "BetterTogether profiles every stage of an application on every processor while the other processors are also busy. A solver uses that table to find schedules that keep the processors evenly busy, sorts them by predicted latency, and can then measure the top candidates on the device." },
+    { name = "Finding", text = "On average, latency predicted this way tracks measured latency more closely than with isolated profiles. The resulting pipelines beat the better of the CPU-only and GPU-only versions in 11 of 12 combinations of application and device." },
+    { name = "Applies to", text = "Streaming applications that split into stages, each with a CPU and a GPU kernel, on chips with unified memory. Schedules are static." },
+    { name = "Tested on", text = "Google Pixel 7a, OnePlus 11, and Jetson Orin Nano (normal and low-power modes), with dense AlexNet, sparse AlexNet, and octree construction. Kernels use OpenMP, Vulkan, and CUDA." },
+]
+relevant_to = [
+    "Heterogeneous computing across CPU cores and an integrated GPU",
+    "Pipeline parallelism and scheduling on mobile and edge SoCs",
+    "Performance modeling under interference between processors",
+    "Mapping work to big.LITTLE cores",
+]
+keywords = [
+    "heterogeneous computing",
+    "edge computing",
+    "graphics processing units",
+    "integrated GPU",
+    "mobile SoC",
+    "big.LITTLE",
+    "software pipelining",
+    "scheduling algorithms",
+    "performance modeling",
+    "interference",
+    "multiprocessing systems",
+    "unified memory",
+    "Vulkan",
+    "CUDA",
+]
 +++
 
 ## Abstract

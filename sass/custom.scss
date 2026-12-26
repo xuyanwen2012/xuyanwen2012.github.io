@@ -569,6 +569,59 @@ summary {
 }
 
 // -----------------------------------------------------------------------------
+// Summary above a paper
+// -----------------------------------------------------------------------------
+.paper-summary {
+  margin-top: 1.75rem;
+  padding: 1.1rem 1.25rem 1.2rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+
+  h2 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--text-0);
+    font-size: 1.2rem;
+  }
+
+  .paper-summary-note {
+    margin: 0.15rem 0 0;
+    color: var(--text-1);
+    font-size: 0.85rem;
+  }
+
+  dl {
+    margin: 0.9rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+
+    > div {
+      display: grid;
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      gap: 0.1rem 1rem;
+    }
+
+    > div + div {
+      margin-top: 0.7rem;
+    }
+  }
+
+  dt {
+    color: var(--text-1);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+}
+
+// -----------------------------------------------------------------------------
 // Full paper on a publication page
 // -----------------------------------------------------------------------------
 .paper {
@@ -604,7 +657,7 @@ summary {
     }
   }
 
-  h2 {
+  .body h2 {
     margin-top: 3.5rem;
     color: var(--text-0);
     font-size: 1.6rem;
@@ -1028,6 +1081,18 @@ details.paper-toc {
 
   .paper table :is(th, td) {
     white-space: nowrap;
+  }
+
+  .paper-summary {
+    padding: 1rem;
+
+    dl > div {
+      grid-template-columns: 1fr;
+    }
+
+    dt {
+      font-weight: 700;
+    }
   }
 
   // Wide figures keep a readable size and scroll sideways
