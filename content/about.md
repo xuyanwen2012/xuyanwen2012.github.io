@@ -4,7 +4,7 @@ description = "Yanwen Xu's background: GPU compute engineer at Samsung, Ph.D. fr
 template = "page.html"
 +++
 
-I am a **GPU compute engineer at Samsung Advanced Computing Lab**. I earned my **Ph.D. in Computer Science & Engineering** from the University of California, Santa Cruz, advised by Professor [**Tyler Sorensen**](https://users.soe.ucsc.edu/~tsorensen/).
+I am a **GPU compute engineer at Samsung Advanced Computing Lab**. I earned my **Ph.D. in Computer Science & Engineering** from the University of California, Santa Cruz, advised by Professor [**Tyler Sorensen**](https://users.soe.ucsc.edu/~tsorensen/). My dissertation is [_Right Place, Right Time: Accelerating Edge Computation on Modern Heterogeneous SoCs_](https://escholarship.org/uc/item/5g35v26x).
 
 My research focuses on tightly coupled CPU-accelerator systems, especially GPU/FPGA platforms with shared or unified memory. I am interested in compiler and runtime techniques that let programmers express irregular, performance-sensitive workloads without giving up control over the machine.
 

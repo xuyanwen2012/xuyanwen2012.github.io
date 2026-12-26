@@ -13,7 +13,7 @@ selected = ["project_executorch", "project_bettertogether", "project_goldmines",
 
 - **Nov 2026**: The Intel and NVIDIA kernels were merged into ExecuTorch.
 - **Oct 2026**: I presented ["Day-1 Cooperative Matrix Support in ExecuTorch"](https://events.linuxfoundation.org/pytorch-conference-north-america/program/schedule-posters/?id=1294854) at PyTorch Conference, with Pavan Kumar Lanka and Sicheng Stephen Jia.
-- **Mar 2026**: I defended my dissertation at UC Santa Cruz.
+- **Mar 2026**: I defended [my dissertation](https://escholarship.org/uc/item/5g35v26x) at UC Santa Cruz.
 - **Oct 2025**: I presented BetterTogether at IISWC.
 - **Sep 2025**: I joined Samsung Advanced Computing Lab full-time.
 
