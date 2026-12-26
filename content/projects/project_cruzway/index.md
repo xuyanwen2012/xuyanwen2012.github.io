@@ -5,6 +5,6 @@ description = "Generates roads and traffic scenarios for testing autonomous vehi
 [extra]
 noindex = true
 links = [
-    { name = "Code", url = "https://github.com/AugmentedDesignLab/Sumo2Unreal" },
+    { name = "Code", url = "https://github.com/AugmentedDesignLab/CruzWay" },
 ]
 +++

@@ -1,6 +1,6 @@
 +++
 title = "Interactive Generative 3D Shapes"
-description = "A Three.js and PyTorch prototype for exploring generated 3D shapes."
+description = "A Three.js viewer and a Keras autoencoder for exploring generated 3D shapes, with Seiji Emery."
 
 [extra]
 noindex = true
