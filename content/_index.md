@@ -4,7 +4,7 @@ template = "homepage.html"
 
 # About
 
-I am a **GPU driver engineer at Samsung Advanced Computing Lab**. I measure, model, and speed up GPU workloads on mobile and edge SoCs, where the CPU and GPU share one chip and one pool of memory.
+I am a **GPU driver engineer at Samsung Advanced Computing Lab**. I measure, model, and speed up GPU workloads on mobile and edge SoCs, where the CPU and GPU share one chip and one pool of memory. My recent open-source work brings cooperative-matrix acceleration to the Vulkan backend of [**ExecuTorch**](https://github.com/pytorch/executorch), PyTorch's on-device inference runtime.
 
 I earned my **Ph.D. in Computer Science & Engineering** from the University of California, Santa Cruz, advised by Professor [**Tyler Sorensen**](https://users.soe.ucsc.edu/~tsorensen/).
 
@@ -26,6 +26,7 @@ For a deeper view of the work, see my [research projects](projects), [publicatio
 
 ## Selected Highlights
 
+- **ExecuTorch Vulkan backend**: I wrote cooperative-matrix kernels for linear and matmul operators that are now merged upstream ([#19009](https://github.com/pytorch/executorch/pull/19009), [#24000](https://github.com/pytorch/executorch/pull/24000)). The 4-bit kernels make Llama 3.2 1B prefill 2.0x to 4.3x faster on Intel Arc B580 and NVIDIA RTX 4070 Ti SUPER.
 - **BetterTogether** won the **Best Paper Award at IISWC 2025**. It pipelines an application across the CPU cores and integrated GPU of one SoC, with a 2.14x geomean speedup over homogeneous GPU baselines on NVIDIA, Arm, and Qualcomm GPUs.
 - **Redwood** (ISPASS 2023) splits tree-traversal workloads between CPUs and accelerators, with a 3.01x geomean speedup over homogeneous implementations.
 - **GPU Goldmines** (arXiv 2026) tunes WebGPU kernels for LLM inference on edge devices, improving llama.cpp prefill by 1.48x geomean.
@@ -42,6 +43,8 @@ Outside computing, I am a competitive fencing athlete and certified coach. I ear
 
 ## Latest News
 
+- **Nov 2026** — My [cooperative-matrix kernels](https://github.com/pytorch/executorch/pull/24000) for Intel and NVIDIA GPUs were merged into **ExecuTorch**.
+- **Oct 2026** — **PyTorch Conference North America 2026** talk: "Day-1 Cooperative Matrix Support in ExecuTorch: Accelerating On-Device Inference on Mobile GPUs", with P. K. Lanka and S. S. Jia.
 - **Oct 2026** — Our paper [**GPU Goldmines**](https://arxiv.org/pdf/2610.17321) is on arXiv.
 - **Mar 2026** — I successfully defended my dissertation at UC Santa Cruz.
 - **Oct 2025** — I presented **BetterTogether** at **IISWC'25**, where the work received the **Best Paper Award**.
