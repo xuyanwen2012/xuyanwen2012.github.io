@@ -41,7 +41,7 @@ function citationCards(paper) {
     current = link;
 
     const number = document.createElement("b");
-    number.textContent = `${link.textContent} `;
+    number.textContent = `[${link.hash.slice("#ref-".length)}] `;
     const text = [...entry.childNodes].map((node) => node.cloneNode(true));
     card.replaceChildren(number, ...text);
     card.hidden = false;

@@ -682,6 +682,11 @@ summary {
     }
   }
 
+  .nowrap,
+  .body a[href^="#fig-"] {
+    white-space: nowrap;
+  }
+
   .body a.ref {
     border: 0;
     color: var(--text-1);
@@ -806,7 +811,21 @@ summary {
     }
   }
 
-  // Table V: the default schedule (grey) and the best one (blue)
+  // Tables too wide for the text column
+  .fig-table.wide {
+    th,
+    td {
+      padding: 0.4rem 0.35rem;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    tr > :first-child {
+      padding-left: 0;
+    }
+  }
+
+  // Table V of BetterTogether: the default schedule (grey) and the best one (blue)
   #tab-v {
     th,
     td {
