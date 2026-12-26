@@ -25,9 +25,9 @@ _Graduate Teaching Assistant_
 - **[Cal-Bridge Symposium at UC Santa Cruz](https://calbridge.org/portfolio-item/uc-santa-cruz/)** | August 2022  
   Hosted visiting scholars and provided academic and logistical support to foster diversity and inclusion in STEM across the UC and CSU systems.
 
-# Talks
+# Talks and Posters
 
-- **PyTorch Conference North America 2026** | Oct 2026
+- **PyTorch Conference North America 2026** | Poster Presenter, Oct 2026  
   **Day-1 Cooperative Matrix Support in ExecuTorch: Accelerating On-Device Inference on Mobile GPUs.**
   With P. K. Lanka and S. S. Jia.
 
