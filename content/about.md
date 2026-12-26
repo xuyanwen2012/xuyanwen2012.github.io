@@ -8,18 +8,6 @@ I am a **GPU driver engineer at Samsung Advanced Computing Lab**. I earned my **
 
 My research focuses on tightly coupled CPU-accelerator systems, especially GPU/FPGA platforms with shared or unified memory. I am interested in compiler and runtime techniques that let programmers express irregular, performance-sensitive workloads without giving up control over the machine.
 
-```c++
-struct ResearchFocus {
-    using System = Heterogeneous<CPU, GPU, FPGA>;
-    using Tools = Compiler + Runtime + PerformanceModel;
-
-    void goal(Program p, Hardware h) {
-        make_expressive(p);
-        make_fast(p, h);
-    }
-};
-```
-
 ## Personal projects
 
 - [**igpu-roofline**](https://github.com/xuyanwen2012/igpu-roofline) measures the compute, bandwidth, and latency limits of mobile and integrated GPUs with Vulkan.
