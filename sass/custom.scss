@@ -387,6 +387,11 @@ main > .work-entry:last-child {
   }
 }
 
+// Project names are short, so a long venue moves below them when space is tight
+.work-head:has(h3) {
+  flex-wrap: wrap;
+}
+
 .work-venue {
   flex-shrink: 0;
   color: var(--text-1);
@@ -625,7 +630,8 @@ summary {
     padding-top: 0.75rem;
 
     h1 {
-      font-size: 2rem;
+      // Keeps the name on one line down to 360px
+      font-size: clamp(1.3rem, 6.5vw, 2rem);
     }
 
     h1,

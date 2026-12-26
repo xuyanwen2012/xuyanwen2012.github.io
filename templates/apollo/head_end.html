@@ -35,7 +35,7 @@
 {# Structured data so search engines can tie the homepage to the profiles in config.extra.socials #}
 {% if section?.path == "/" %}
   {% set profiles = [social.url for social in config.extra.socials if social.icon != "email"] %}
-  {% set person = {"@context": "https://schema.org", "@type": "Person", "name": config.title, "url": config.base_url, "description": config.description, "sameAs": profiles} %}
+  {% set person = {"@context": "https://schema.org", "@type": "Person", "name": config.title, "alternateName": config.extra.alternate_name, "url": config.base_url, "description": config.description, "sameAs": profiles} %}
   {% if og_image %}
     {% set person = {...person, "image": og_image.url} %}
   {% endif %}
