@@ -1,6 +1,6 @@
 +++
 title = "Evaluating Shared Memory Heterogeneous Systems Using Traverse-Compute Workloads."
-weight = 3
+weight = 4
 date = 2023-06-01
 
 [extra]
