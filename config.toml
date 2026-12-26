@@ -19,12 +19,11 @@ subtitle = "GPU Driver Engineer @ Samsung && Ph.D. in CSE @ UC Santa Cruz"
 og_image = "avatar.png"
 
 menu = [
-    { name = "/about", url = "/", weight = 1 },
-    { name = "/publications", url = "/publications", weight = 2 },
-    { name = "/projects", url = "/projects", weight = 3 },
-    { name = "/games", url = "/games", weight = 4 },
-    { name = "/teaching", url = "/teaching", weight = 5 },
-    { name = "/cv", url = "/pdf-cv.pdf", weight = 6 },
+    { name = "/publications", url = "/publications", weight = 1 },
+    { name = "/projects", url = "/projects", weight = 2 },
+    { name = "/teaching", url = "/teaching", weight = 3 },
+    { name = "/about", url = "/about", weight = 4 },
+    { name = "/cv", url = "/pdf-cv.pdf", weight = 5 },
 ]
 
 socials = [
