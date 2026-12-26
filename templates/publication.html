@@ -1,8 +1,27 @@
 {% extends "base.html" %}
 
+{% component paper_toc(toc: array) %}
+  <ol class="paper-toc-list">
+    {% for part in toc %}
+      <li>
+        <a href="{{ part.permalink | safe }}">{{ part.title }}</a>
+        {% if part.children %}
+          <ol>
+            {% for child in part.children %}
+              <li>
+                <a href="{{ child.permalink | safe }}">{{ child.title }}</a>
+              </li>
+            {% endfor %}
+          </ol>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+{% endcomponent paper_toc %}
+
 {% block main_content %}
   <main>
-    <article class="pub-page">
+    <article class="pub-page {% if page.extra?.full_text %}paper{% endif %}">
       <h1 class="page-header">{{ page.title }}</h1>
       <p class="pub-authors">
         {{ <pub.authors names={page.extra.authors} me={config.title} /> }}
@@ -21,7 +40,41 @@
         {% endif %}
       </p>
       {{ <pub.links extra={page.extra} /> }}
+      {% if page.extra?.full_text %}
+        {# IEEE lets authors post the accepted version with this notice and a link to the published one #}
+        <aside class="paper-notice">
+          <p>
+            This is the accepted version of the paper, laid out for the web. The
+            published version is at
+            <a href="https://doi.org/{{ page.extra.doi }}"
+              >doi.org/{{ page.extra.doi }}</a
+            >.
+          </p>
+          <p>
+            &copy; {{ page.extra.year }} IEEE. Personal use of this material is
+            permitted. Permission from IEEE must be obtained for all other uses,
+            in any current or future media, including reprinting/republishing
+            this material for advertising or promotional purposes, creating new
+            collective works, for resale or redistribution to servers or lists,
+            or reuse of any copyrighted component of this work in other works.
+          </p>
+        </aside>
+        <details class="paper-toc">
+          <summary>Contents</summary>
+          {{ <paper_toc toc={page.toc} /> }}
+        </details>
+      {% endif %}
       <section class="body">{{ page.content | safe }}</section>
     </article>
   </main>
 {% endblock main_content %}
+
+{# Beside the text on wide screens; the <details> above replaces it on narrow ones #}
+{% block right_content %}
+  {% if page.extra?.full_text %}
+    <nav class="toc paper-toc" aria-label="Contents">
+      {{ <paper_toc toc={page.toc} /> }}
+    </nav>
+    <script defer src="{{ get_url(path='js/toc.js') }}"></script>
+  {% endif %}
+{% endblock right_content %}

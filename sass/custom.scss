@@ -30,6 +30,9 @@ html:root.light {
   --thumb-accent-text: #9a5312;
   --thumb-edge: #6c91b4;
   --thumb-idle: 0.6;
+
+  --mark-default: #e2e4e8;
+  --mark-best: #dbe4ff;
 }
 
 html:root.dark {
@@ -51,6 +54,9 @@ html:root.dark {
   --thumb-accent-text: #e9a05c;
   --thumb-edge: #4c749b;
   --thumb-idle: 0.65;
+
+  --mark-default: #34383f;
+  --mark-best: #26365f;
 }
 
 // -----------------------------------------------------------------------------
@@ -563,6 +569,321 @@ summary {
 }
 
 // -----------------------------------------------------------------------------
+// Full paper on a publication page
+// -----------------------------------------------------------------------------
+.paper {
+  .paper-notice {
+    max-width: var(--measure);
+    margin-top: 1.5rem;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    background: var(--bg-1);
+    color: var(--text-1);
+    font-size: 0.85rem;
+    line-height: 1.5;
+
+    p {
+      margin: 0;
+    }
+
+    p + p {
+      margin-top: 0.5rem;
+    }
+  }
+
+  .body {
+    > ol,
+    > dl,
+    > .equation,
+    > .footnotes {
+      max-width: var(--measure);
+    }
+
+    > ol:not(.references) {
+      padding-left: 1.5rem;
+    }
+  }
+
+  h2 {
+    margin-top: 3.5rem;
+    color: var(--text-0);
+    font-size: 1.6rem;
+  }
+
+  h3 {
+    margin: 2.25rem 0 0;
+    font-size: 1.2rem;
+  }
+
+  // Jump targets keep some room above them
+  [id] {
+    scroll-margin-top: 1.5rem;
+  }
+
+  // Citations and cross-references are frequent, so they stay quiet
+  .body a[href^="#"] {
+    border-bottom-color: var(--border-color);
+
+    &:hover {
+      border-color: currentColor;
+    }
+  }
+
+  .body a.ref {
+    border: 0;
+    color: var(--text-1);
+
+    &:hover {
+      color: var(--primary-color);
+    }
+  }
+
+  .paper-terms {
+    color: var(--text-1);
+    font-size: 0.9rem;
+  }
+
+  .smallcaps {
+    font-variant: small-caps;
+  }
+
+  figure {
+    display: block;
+    max-width: var(--measure);
+    margin: 2rem 0;
+    padding: 0;
+
+    &.wide {
+      max-width: none;
+    }
+
+    pre {
+      margin: 0.4rem 0 1rem;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+
+  // White in both themes: the charts are drawn for paper
+  .fig-img {
+    display: block;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: #fff;
+    overflow-x: auto;
+
+    img {
+      display: block;
+      width: 100%;
+      max-height: none;
+      height: auto;
+      border-radius: 0;
+    }
+  }
+
+  figcaption,
+  .subfig p {
+    margin-top: 0.7rem;
+    color: var(--text-1);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  figcaption {
+    b:first-child {
+      color: var(--text-0);
+    }
+
+    p {
+      display: inline;
+    }
+  }
+
+  .subfig + .subfig {
+    margin-top: 1.25rem;
+  }
+
+  .footnote-definition {
+    display: flex;
+    gap: 0.5rem;
+    max-width: var(--measure);
+    margin: 1rem 0;
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--border-color);
+    color: var(--text-1);
+    font-size: 0.875rem;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .fig-code > p {
+    font-size: 0.9rem;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  table {
+    display: table;
+    width: 100%;
+    margin-top: 0.6rem;
+
+    th,
+    td {
+      padding: 0.4rem 1.25rem 0.4rem 0;
+      font-size: 0.9rem;
+      vertical-align: top;
+    }
+
+    tbody th {
+      color: var(--text-0);
+      font-weight: 400;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+  }
+
+  // Table V: the default schedule (grey) and the best one (blue)
+  #tab-v {
+    th,
+    td {
+      padding: 0.4rem 0.45rem;
+    }
+
+    tr > :first-child {
+      padding-left: 0;
+    }
+
+    .mark-default {
+      background: var(--mark-default);
+    }
+
+    .mark-best {
+      background: var(--mark-best);
+      font-weight: 700;
+    }
+  }
+
+  math {
+    font-family: math;
+    font-size: 1.08em;
+  }
+
+  .equation {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.25rem 0;
+    overflow-x: auto;
+
+    math {
+      flex: 1;
+      font-size: 1.1rem;
+    }
+  }
+
+  .eq-no {
+    color: var(--text-1);
+  }
+
+  .notation {
+    margin: 1rem 0;
+
+    div {
+      display: grid;
+      grid-template-columns: 6rem minmax(0, 1fr);
+      padding: 0.3rem 0;
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
+
+  .references {
+    padding-left: 2.6rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    list-style: none;
+    counter-reset: ref;
+
+    li {
+      position: relative;
+      counter-increment: ref;
+      overflow-wrap: anywhere;
+
+      &::before {
+        content: "[" counter(ref) "]";
+        position: absolute;
+        right: calc(100% + 0.6rem);
+        color: var(--text-1);
+      }
+
+      &:target {
+        background: var(--bg-2);
+      }
+    }
+  }
+}
+
+.paper-toc {
+  font-size: 0.875rem;
+  line-height: 1.45;
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ol ol {
+    padding-left: 0.9rem;
+  }
+
+  li {
+    margin-top: 0.4rem;
+  }
+
+  li,
+  a {
+    border: 0;
+    color: var(--text-1);
+    font-family: var(--text-font);
+  }
+
+  a:hover {
+    color: var(--primary-color) !important;
+  }
+
+  .selected > a {
+    color: var(--text-0);
+    font-weight: 700;
+  }
+}
+
+details.paper-toc {
+  max-width: var(--measure);
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+}
+
+@media (min-width: 1366px) {
+  details.paper-toc {
+    display: none;
+  }
+}
+
+// -----------------------------------------------------------------------------
 // Games page
 // -----------------------------------------------------------------------------
 .page-header-image,
@@ -703,6 +1024,16 @@ summary {
     --logo-scale: 0.7;
     gap: 0.4rem 0.5rem;
     padding: 0.35rem 0.5rem;
+  }
+
+  .paper table :is(th, td) {
+    white-space: nowrap;
+  }
+
+  // Wide figures keep a readable size and scroll sideways
+  .paper .wide .fig-img img {
+    width: 640px;
+    max-width: none;
   }
 
   table {
