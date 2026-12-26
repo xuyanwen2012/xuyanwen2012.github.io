@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+  <main>
+    <article class="pub-page">
+      <h1 class="page-header">{{ page.title }}</h1>
+      <p class="pub-authors">
+        {{ <pub.authors names={page.extra.authors} me={config.title} /> }}
+      </p>
+      <p class="pub-venue">
+        {% if page.extra?.venue_full %}
+          {{ page.extra.venue_full }}
+          ({{ page.extra.venue }}),
+        {% else %}
+          {{ page.extra.venue }},
+        {% endif %}
+        {{ page.extra.year }}
+        {% if page.extra?.award %}
+          &middot;
+          <span class="award">{{ page.extra.award }}</span>
+        {% endif %}
+      </p>
+      {{ <pub.links extra={page.extra} /> }}
+      <section class="body">{{ page.content | safe }}</section>
+    </article>
+  </main>
+{% endblock main_content %}

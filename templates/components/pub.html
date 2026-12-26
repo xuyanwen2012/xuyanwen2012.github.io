@@ -1,0 +1,37 @@
+{# Author list with initials, as on the publication list, or full names #}
+{% component pub.authors(names: array, me: string, initials: bool = false) %}
+  {%- for name in names -%}
+    {%- if name == me -%}
+      <strong>{{ name }}</strong>
+    {%- elif initials -%}
+      {{ name | split(pat="") | nth(n=1) }}.
+      {{ name | split(pat=" ") | last }}
+    {%- else -%}
+      {{ name }}
+    {%- endif -%}
+    {%- if not loop.last %}{{ ", " }}{% endif -%}
+  {%- endfor -%}
+{% endcomponent pub.authors %}
+
+{% component pub.links(extra: map) %}
+  <div class="chips">
+    {% if extra?.pdf %}
+      <a href="{{ extra.pdf }}">Paper</a>
+    {% endif %}
+    {% if extra?.slides %}
+      <a href="{{ extra.slides }}">Slides</a>
+    {% endif %}
+    {% if extra?.poster %}
+      <a href="{{ extra.poster }}">Poster</a>
+    {% endif %}
+    {% if extra?.video %}
+      <a href="{{ extra.video }}">Video</a>
+    {% endif %}
+    {% if extra?.code %}
+      <a href="{{ extra.code }}">Code</a>
+    {% endif %}
+    {% if extra?.doi %}
+      <a href="https://doi.org/{{ extra.doi }}">DOI</a>
+    {% endif %}
+  </div>
+{% endcomponent pub.links %}
