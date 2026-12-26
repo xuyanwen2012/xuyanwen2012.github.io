@@ -4,9 +4,9 @@ template = "homepage.html"
 
 # About
 
-I am a GPU systems engineer. I measure, model, and speed up GPU workloads on mobile and edge SoCs, where the CPU and GPU share one chip and one pool of memory.
+I am a **GPU driver engineer at Samsung Advanced Computing Lab**. I measure, model, and speed up GPU workloads on mobile and edge SoCs, where the CPU and GPU share one chip and one pool of memory.
 
-I am currently a **GPU Engineer at Samsung Advanced Computing Lab**. I earned my **Ph.D. in Computer Science & Engineering** from the University of California, Santa Cruz, advised by Professor [**Tyler Sorensen**](https://users.soe.ucsc.edu/~tsorensen/).
+I earned my **Ph.D. in Computer Science & Engineering** from the University of California, Santa Cruz, advised by Professor [**Tyler Sorensen**](https://users.soe.ucsc.edu/~tsorensen/).
 
 My research focuses on tightly coupled CPU-accelerator systems, especially GPU/FPGA platforms with shared or unified memory. I am interested in compiler and runtime techniques that let programmers express irregular, performance-sensitive workloads without giving up control over the machine.
 
