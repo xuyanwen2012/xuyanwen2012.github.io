@@ -1,7 +1,7 @@
 # The URL the site will be built for
 base_url = "https://xuyanwen2012.github.io"
 title = "Yanwen Xu"
-description = "Personal site of Yanwen Xu — Ph.D. in Computer Science & Engineering, GPU Engineer at Samsung. Research in heterogeneous computing, compilers, and programming languages."
+description = "Personal site of Yanwen Xu — GPU driver engineer at Samsung, Ph.D. in Computer Science & Engineering. GPU drivers, runtimes, and performance on mobile and edge SoCs."
 
 compile_sass = true
 build_search_index = false
@@ -15,7 +15,7 @@ dark_theme = "github-dark"
 [extra]
 theme = "toggle"
 stylesheets = ["custom.css"]
-subtitle = "Ph.D. in CSE @ UC Santa Cruz && GPU Engineer @ Samsung"
+subtitle = "GPU Driver Engineer @ Samsung && Ph.D. in CSE @ UC Santa Cruz"
 og_image = "avatar.png"
 
 menu = [
@@ -32,7 +32,7 @@ socials = [
     { name = "github", url = "https://github.com/xuyanwen2012", icon = "github" },
     { name = "google-scholar", url = "https://scholar.google.com/citations?user=dz62UqAAAAAJ", icon = "google-scholar" },
     { name = "orcid", url = "https://orcid.org/0009-0001-6750-9798", icon = "orcid" },
-    { name = "email", url = "mailto:yanwen.xu@samsung.com", icon = "email" },
+    { name = "email", url = "mailto:xuyanwen2012@gmail.com", icon = "email" },
 ]
 
 # Apollo's header template reads this table unconditionally

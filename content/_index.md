@@ -4,9 +4,9 @@ template = "homepage.html"
 
 # About
 
-I build systems that make heterogeneous hardware easier to program and better at using the performance it already has. My work sits at the intersection of **GPU computing**, **compilers**, **programming languages**, and **performance modeling**.
+I am a **GPU driver engineer at Samsung Advanced Computing Lab**. I measure, model, and speed up GPU workloads on mobile and edge SoCs, where the CPU and GPU share one chip and one pool of memory.
 
-I earned my **Ph.D. in Computer Science & Engineering** from the University of California, Santa Cruz, advised by Professor [**Tyler Sorensen**](https://users.soe.ucsc.edu/~tsorensen/). I am currently a **GPU Engineer at Samsung Advanced Computing Lab**, working on GPU systems at a high level.
+I earned my **Ph.D. in Computer Science & Engineering** from the University of California, Santa Cruz, advised by Professor [**Tyler Sorensen**](https://users.soe.ucsc.edu/~tsorensen/).
 
 My research focuses on tightly coupled CPU-accelerator systems, especially GPU/FPGA platforms with shared or unified memory. I am interested in compiler and runtime techniques that let programmers express irregular, performance-sensitive workloads without giving up control over the machine.
 
@@ -26,8 +26,9 @@ For a deeper view of the work, see my [research projects](projects), [publicatio
 
 ## Selected Highlights
 
-- **Best Paper Award at IISWC 2025** for **BetterTogether**, an interference-aware framework for fine-grained software pipelining on heterogeneous SoCs.
-- **Redwood** explores flexible and portable acceleration for tree-traversal workloads on shared-memory heterogeneous systems.
+- **BetterTogether** won the **Best Paper Award at IISWC 2025**. It pipelines an application across the CPU cores and integrated GPU of one SoC, with a 2.14x geomean speedup over homogeneous GPU baselines on NVIDIA, Arm, and Qualcomm GPUs.
+- **Redwood** (ISPASS 2023) splits tree-traversal workloads between CPUs and accelerators, with a 3.01x geomean speedup over homogeneous implementations.
+- **GPU Goldmines** (arXiv 2026) tunes WebGPU kernels for LLM inference on edge devices, improving llama.cpp prefill by 1.48x geomean.
 - **DECADES** contributed compiler and runtime support for a reconfigurable heterogeneous many-core research platform.
 - **CruzWay** and related simulation work connected procedural generation, autonomous-vehicle testing, and large-scale system design.
 
@@ -41,6 +42,7 @@ Outside computing, I am a competitive fencing athlete and certified coach. I ear
 
 ## Latest News
 
+- **Oct 2026** — Our paper [**GPU Goldmines**](https://arxiv.org/pdf/2610.17321) is on arXiv.
 - **Mar 2026** — I successfully defended my dissertation at UC Santa Cruz.
 - **Oct 2025** — I presented **BetterTogether** at **IISWC'25**, where the work received the **Best Paper Award**.
 - **Sep 2025** — I joined the **Samsung Advanced Computing Lab** full-time!

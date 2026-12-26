@@ -1,6 +1,6 @@
 +++
 title = "REDwood: Heterogeneous Implementation of Tree Applications with Accelerated REDuctions."
-weight = 4
+weight = 5
 date = 2022-10-01
 
 [extra]
