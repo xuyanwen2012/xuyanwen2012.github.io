@@ -1,12 +1,13 @@
 +++
 title = "GEMMStore"
-description = "A browser-based WebGPU benchmarking framework for exploring tunable GEMM shader parameters across diverse GPU architectures."
-weight = 4
+description = "Runs matrix-multiply shaders with different parameters in the browser and compares them across GPUs."
 
 [extra]
 noindex = true
-local_image = "gemmstore.png"
-github = "https://github.com/SharmaRithik/GEMMStore-webpage"
-demo = "https://gemmstore.com/"
-tags = ["webgpu", "tpu", "tensor-core"]
+thumb = "gemmstore"
+venue = "WebGPU"
+links = [
+    { name = "Code", url = "https://github.com/SharmaRithik/GEMMStore-webpage" },
+    { name = "Demo", url = "https://gemmstore.com/" },
+]
 +++

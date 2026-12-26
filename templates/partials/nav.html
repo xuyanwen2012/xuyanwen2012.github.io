@@ -10,36 +10,23 @@
     {% else %}
       <a href="{{ config.base_url }}">{{ config.title }}</a>
     {% endif %}
-
-    <div class="socials">
-      {% if config.markdown.external_links_target_blank %}
-        {% set link_attrs = "rel='me noopener' target='_blank'" %}
-      {% else %}
-        {% set link_attrs = "rel='me'" %}
-      {% endif %}
-      {% for social in config.extra.socials %}
-        <a {{ link_attrs | safe }} href="{{ social.url }}" class="social">
-          <img
-            alt="{{ social.name }}"
-            src="{{ get_url(path='icons/social/' ~ social.icon ~ '.svg') }}"
-          />
-        </a>
-      {% endfor %}
-    </div>
   </div>
 
   <div class="right-nav">
+    {% set path = current_path or "/" %}
     {% for menu in config.extra.menu %}
       {% if menu.url is ending_with(pat=".pdf") %}
-        <a
-          href="{{ get_url(path=menu.url) }}"
-          target="_blank"
-          rel="noopener"
-          style="margin-right: 0.5em"
+        <a href="{{ get_url(path=menu.url) }}" target="_blank" rel="noopener"
           >{{ menu.name }}</a
         >
       {% else %}
-        <a href="{{ get_url(path=menu.url) }}" style="margin-right: 0.5em"
+        {# `also` lists sections reached through this entry #}
+        {% set prefixes = [menu.url, ...(menu?.also or [])] %}
+        {% set matches = [p for p in prefixes if path is starting_with(pat=p)] %}
+        <a
+          href="{{ get_url(path=menu.url) }}"
+          {% if matches %}class="active"{% endif %}
+          {% if path == menu.url ~ "/" %}aria-current="page"{% endif %}
           >{{ menu.name }}</a
         >
       {% endif %}
@@ -100,31 +87,28 @@
 
     {% set theme = config.extra.theme | default(value="toggle") %}
     {% if theme == "toggle" or theme == "toggle-auto" %}
-      <a
+      <button
         id="dark-mode-toggle"
-        onclick="toggleTheme(); event.preventDefault();"
-        href="#"
+        type="button"
+        onclick="toggleTheme()"
+        aria-label="Switch between light and dark mode"
       >
-        <img
-          src="{{ get_url(path='icons/sun.svg') }}"
-          id="sun-icon"
-          alt="Light"
-        />
+        <img src="{{ get_url(path='icons/sun.svg') }}" id="sun-icon" alt="" />
         <img
           src="{{ get_url(path='icons/moon.svg') }}"
           id="moon-icon"
           style="filter: invert(1)"
-          alt="Dark"
+          alt=""
         />
         {% if theme == "toggle-auto" %}
           <img
             src="{{ get_url(path='icons/auto.svg') }}"
             id="auto-icon"
             style="filter: invert(1)"
-            alt="Auto"
+            alt=""
           />
         {% endif %}
-      </a>
+      </button>
 
       <!-- Initialize the theme toggle icons -->
       <script>

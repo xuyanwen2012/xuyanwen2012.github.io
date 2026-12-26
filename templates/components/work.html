@@ -1,0 +1,37 @@
+{# Thumbnails are inlined so their CSS variables follow the light/dark theme #}
+{% component work.thumb(name: string) %}
+  <div class="work-thumb">
+    {{ load_data(path="thumbs/" ~ name ~ ".svg", format="plain") | safe }}
+  </div>
+{% endcomponent work.thumb %}
+
+{% component work.links(links: array) %}
+  <div class="chips">
+    {% for link in links %}
+      <a href="{{ link.url | safe }}">{{ link.name }}</a>
+    {% endfor %}
+  </div>
+{% endcomponent work.links %}
+
+{# One project: thumbnail, name, venue, a sentence or two, links #}
+{% component work.entry(page: map) %}
+  <div class="work-entry">
+    {{ <work.thumb name={page.extra.thumb} /> }}
+    <div class="work-copy">
+      <div class="work-head">
+        <h3>{{ page.title }}</h3>
+        <span class="work-venue">
+          {{ page.extra.venue }}
+          {% if page.extra?.award %}
+            &middot;
+            <a class="award" href="{{ page.extra.award_url | safe }}"
+              >{{ page.extra.award }}</a
+            >
+          {% endif %}
+        </span>
+      </div>
+      <p>{{ page.description }}</p>
+      {{ <work.links links={page.extra.links} /> }}
+    </div>
+  </div>
+{% endcomponent work.entry %}

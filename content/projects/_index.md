@@ -1,11 +1,19 @@
 +++
-title = "Research Projects"
-sort_by = "weight"
-template = "cards.html"
+title = "Projects"
+description = "GPU software and research systems by Yanwen Xu: ExecuTorch, GPU Goldmines, BetterTogether, Redwood, and DECADES."
+template = "projects.html"
 
-[extra]
-cards_columns = 2
-card_media_height = 250
+# Each entry names a directory in this section
+[[extra.groups]]
+title = "GPU software"
+projects = ["project_executorch", "project_goldmines", "project_gemmstore"]
 
-header_image = "/pic-projects.png"
+[[extra.groups]]
+title = "Research systems"
+projects = ["project_bettertogether", "project_redwood", "project_decades"]
+
+[[extra.groups]]
+title = "Earlier"
+compact = true
+projects = ["project_3dai", "project_3dtof", "project_cruzway"]
 +++

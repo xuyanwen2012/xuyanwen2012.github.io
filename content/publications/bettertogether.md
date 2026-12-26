@@ -1,10 +1,11 @@
 +++
-title = "BetterTogether: An Interference-Aware Framework for Fine-grained Software Pipelining on Heterogeneous SoCs."
-weight = 1
+title = "BetterTogether: An Interference-Aware Framework for Fine-grained Software Pipelining on Heterogeneous SoCs"
+weight = 2
 date = 2025-10-12
 
 [extra]
 noindex = true
+thumb = "bettertogether"
 authors = ["Yanwen Xu", "R. Sharma", "Z. Chen", "S. Mistry", "T. Sorensen"]
 venue = "IISWC"
 venue_full = "IEEE International Symposium on Workload Characterization"

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 196 122" aria-hidden="true">
+<path d="M14 38H182" stroke="var(--thumb-light)" stroke-width="13"/>
+<path d="M14 86H182" stroke="var(--thumb-light)" stroke-width="13"/>
+<path d="M60 12V110" stroke="var(--thumb-light)" stroke-width="13"/>
+<path d="M132 12V110" stroke="var(--thumb-light)" stroke-width="13"/>
+<path d="M14 38H182" stroke="var(--thumb-bg)" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M14 86H182" stroke="var(--thumb-bg)" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M60 12V110" stroke="var(--thumb-bg)" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M132 12V110" stroke="var(--thumb-bg)" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="84" y="33.5" width="16" height="9" rx="2" fill="var(--thumb-accent)"/>
+<rect x="30" y="81.5" width="16" height="9" rx="2" fill="var(--thumb-dark)"/>
+<rect x="127.5" y="58" width="9" height="16" rx="2" fill="var(--thumb-accent)"/>
+<rect x="152" y="81.5" width="16" height="9" rx="2" fill="var(--thumb-dark)"/>
+</svg>

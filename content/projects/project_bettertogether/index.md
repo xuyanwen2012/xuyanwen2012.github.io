@@ -1,11 +1,16 @@
 +++
 title = "BetterTogether"
-description = "An IISWC 2025 Best Paper framework for fine-grained software pipelining on edge SoCs, using interference modeling to coordinate CPUs and GPUs."
-weight = 1
+description = "Pipelines one application across the CPU cores and GPU of a mobile chip, using profiles taken while the whole chip is busy."
 
 [extra]
 noindex = true
-local_image = "bettertogether.png"
-github = "https://github.com/ucsc-redwood/better-together"
-tags = ["iiswc2025", "openmp", "cuda", "vulkan"]
+thumb = "bettertogether"
+venue = "IISWC 2025"
+award = "Best Paper Award"
+award_url = "https://iiswc.org/iiswc2025/"
+links = [
+    { name = "Paper", url = "/publications/pdf-iiswc.pdf" },
+    { name = "Slides", url = "/publications/pdf-iiswc-slides.pdf" },
+    { name = "Code", url = "https://github.com/ucsc-redwood/better-together" },
+]
 +++

@@ -1,24 +1,26 @@
 +++
 title = "DECADES"
-description = "Compiler and runtime support for a DARPA-backed reconfigurable many-core system targeting data-intensive heterogeneous acceleration."
-weight = 3
+description = "A reconfigurable many-core system led by Princeton and Columbia, funded by DARPA. I worked on its compiler and runtime support."
 
 [extra]
-local_image = "decades.png"
-github = "https://github.com/angl-dev/gem5-duet/tree/Yanwen"
-demo = "https://decades.cs.princeton.edu/"
-tags = ["darpa", "fpga", "gem5"]
+thumb = "decades"
+venue = "DARPA SDH"
+links = [
+    { name = "My part", url = "/projects/project-decades/" },
+    { name = "Code", url = "https://github.com/angl-dev/gem5-duet/tree/Yanwen" },
+    { name = "Project site", url = "https://decades.cs.princeton.edu/" },
+]
 +++
 
-# About
+## About
 
 [DECADES](https://decades.cs.princeton.edu/) is a $5.8-million project being led by PIs from Princeton and Columbia. The project is part of an effort to create hardware and software that can be reconfigured on the fly to accelerate important applications. This project aims to keep electronics going after Moore’s Law is a thing of the past.
 
-# Our Contribution
+## Our Contribution
 
 - Collaborated with Princeton, Columbia, and **UCSC** on a heterogeneous many-core system, contributing compiler and runtime support for efficient CPU-FPGA/GPU execution.
 - Designed a novel heterogeneous decoupling method, achieving up to a `2x` speedup on Barnes-Hut; results were used in `Phase 2` of DARPA SDH program and contributed to selection for `Phase 3`.
 
-# Funding Acknowledgment
+## Funding Acknowledgment
 
 This research was supported in part by the [DARPA Software-Defined Hardware Program](https://www.darpa.mil/research/programs/software-defined-hardware) under agreement `No. FA8650-18-2-7862`.

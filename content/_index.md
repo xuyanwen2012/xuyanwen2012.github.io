@@ -2,36 +2,11 @@
 template = "homepage.html"
 
 [extra]
-lead = "I am a GPU driver engineer at Samsung Advanced Computing Lab, working on Vulkan and OpenCL for Exynos. In open source, I write and tune Vulkan compute kernels for on-device inference. My Ph.D. at UC Santa Cruz was on scheduling and performance modeling for chips that combine CPUs and GPUs."
+role = "GPU driver engineer, Samsung Advanced Computing Lab"
+lead = "I work on Vulkan and OpenCL for Exynos, and write Vulkan compute kernels for on-device inference in open source. My Ph.D. at UC Santa Cruz was on scheduling for chips that combine CPUs and GPUs."
+# Directories under content/projects/, in display order
+selected = ["project_executorch", "project_bettertogether", "project_goldmines", "project_redwood"]
 +++
-
-## Selected work
-
-### ExecuTorch
-
-Cooperative-matrix kernels for 4-bit LLM inference on Intel Xe2 and NVIDIA GPUs, merged into the Vulkan backend of PyTorch's on-device runtime. Each GPU needs its own tiling and memory layout, and the runtime chooses between them by what the driver reports.
-
-<p class="links"><a href="https://github.com/pytorch/executorch/pull/24000">Pull request</a> <a href="https://events.linuxfoundation.org/pytorch-conference-north-america/program/schedule-posters/?id=1294854">PyTorch Conference poster</a></p>
-
-### BetterTogether
-
-A scheduler that pipelines one application across the CPU cores and GPU of a mobile chip. Processors that share a chip change each other's speed, so it profiles them while they are all busy. [Best Paper Award](https://iiswc.org/iiswc2025/), IISWC 2025.
-
-<p class="links"><a href="/publications/pdf-iiswc.pdf">Paper</a> <a href="/publications/pdf-iiswc-slides.pdf">Slides</a> <a href="https://github.com/ucsc-redwood/better-together">Code</a></p>
-
-### GPU Goldmines
-
-Tunable WebGPU kernels for LLM inference in the browser and in llama.cpp, with Rithik Sharma, Reese Levine, and others.
-
-<p class="links"><a href="https://arxiv.org/abs/2610.17321">Paper</a></p>
-
-### Redwood
-
-A framework for tree-traversal workloads on shared-memory chips: the CPU walks the tree while the accelerator computes the nodes. ISPASS 2023.
-
-<p class="links"><a href="/publications/pdf-ispass.pdf">Paper</a> <a href="/publications/pdf-ispass-slides.pdf">Slides</a> <a href="https://github.com/ucsc-redwood/redwood-aio">Code</a></p>
-
-More on the [Research](@/research.md) page and in the full list of [publications](@/publications/_index.md).
 
 ## News
 

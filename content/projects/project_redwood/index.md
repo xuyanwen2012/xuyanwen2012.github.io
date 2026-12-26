@@ -1,11 +1,14 @@
 +++
 title = "Redwood"
-description = "A portable programming framework for accelerating tree-traversal workloads by balancing work between CPUs and accelerators in shared-memory systems."
-weight = 2
+description = "Tree traversals on shared-memory chips: the CPU walks the tree while the accelerator computes the nodes."
 
 [extra]
 noindex = true
-local_image = "redwood.png"
-github = "https://github.com/ucsc-redwood/redwood-aio"
-tags = ["ispass2023", "gpu", "cuda", "sycl"]
+thumb = "redwood"
+venue = "ISPASS 2023"
+links = [
+    { name = "Paper", url = "/publications/pdf-ispass.pdf" },
+    { name = "Slides", url = "/publications/pdf-ispass-slides.pdf" },
+    { name = "Code", url = "https://github.com/ucsc-redwood/redwood-aio" },
+]
 +++

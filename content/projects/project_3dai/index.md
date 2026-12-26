@@ -1,11 +1,10 @@
 +++
 title = "Interactive Generative 3D Shapes"
-description = "An interactive Three.js and PyTorch prototype for exploring generative 3D shape parameterization with the ShrinkWrap algorithm."
-weight = 5
+description = "A Three.js and PyTorch prototype for exploring generated 3D shapes."
 
 [extra]
 noindex = true
-local_image = "3d-ml.gif"
-github = "https://github.com/xuyanwen2012/interactive_generative_3d_shapes"
-tags = ["autoencoder", "pytorch", "three.js"]
+links = [
+    { name = "Code", url = "https://github.com/xuyanwen2012/interactive_generative_3d_shapes" },
+]
 +++
