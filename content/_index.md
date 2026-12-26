@@ -2,6 +2,7 @@
 template = "homepage.html"
 
 [extra]
+name = "Yanwen (Ivan) Xu"
 role = "GPU compute engineer, Samsung Advanced Computing Lab"
 lead = "I work on Vulkan and OpenCL drivers for Exynos, and write Vulkan compute kernels for on-device inference in open source. My Ph.D. at UC Santa Cruz was on heterogeneous scheduling across CPUs and GPUs."
 # Directories under content/projects/, in display order
