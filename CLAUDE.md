@@ -64,7 +64,7 @@ Projects use these `[extra]` fields: `thumb` or `logo`, `event`, `venue`, `award
 
 `thumb` names an SVG in `thumbs/`. The SVGs are inlined and drawn with the `--thumb-*` CSS variables from `sass/custom.scss`, so they follow the light and dark themes. They are schematic: no data, no text.
 
-A project can use `logo = { image, alt }` instead of `thumb` to show an official logo, and `event = { image, alt, url }` for a small banner of the event where it was presented. Both name files in `static/`. Use the official artwork unchanged.
+A project can use `logo = { image, alt }` instead of `thumb` to show an official logo, and `event = { image, alt, url }` for a small banner of the event where it was presented. Both name files in `static/`. Use the official artwork unchanged. `partners` lists collaborating institutions as text; Princeton and Columbia do not allow their logos on personal sites without permission.
 
 Set `noindex = true` in `[extra]` on pages that only feed a list or card view and have no body of their own (all publications, most projects). They still build, but get `<meta name="robots" content="noindex">` and are left out of the sitemap. Do not use `render = false` for this: it removes the page from `section.pages`, emptying the lists.
 

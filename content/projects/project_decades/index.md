@@ -1,10 +1,11 @@
 +++
 title = "DECADES"
-description = "A reconfigurable many-core system led by Princeton and Columbia, funded by DARPA. I worked on its compiler and runtime support."
+description = "A reconfigurable many-core system led by Princeton and Columbia for DARPA. I worked on its compiler and runtime as an external collaborator from UC Santa Cruz."
 
 [extra]
 logo = { image = "decades-logo.png", alt = "DECADES logo" }
 venue = "DARPA SDH"
+partners = ["Princeton", "Columbia", "UC Santa Cruz"]
 links = [
     { name = "My part", url = "/projects/project-decades/" },
     { name = "Code", url = "https://github.com/angl-dev/gem5-duet/tree/Yanwen" },

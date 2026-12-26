@@ -66,6 +66,11 @@
       <p>{{ page.description }}</p>
       <div class="work-foot">
         {{ <work.links links={page.extra.links} /> }}
+        {% if page.extra?.partners %}
+          <span class="work-partners"
+            >{{ page.extra.partners | join(sep=" · ") }}</span
+          >
+        {% endif %}
         {% if page.extra?.event %}
           {{ <work.event event={page.extra.event} /> }}
         {% endif %}
