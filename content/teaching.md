@@ -27,7 +27,7 @@ _Graduate Teaching Assistant_
 
 # Talks and Posters
 
-- **PyTorch Conference North America 2026** | Poster Presenter, Oct 2026  
+- **[PyTorch Conference North America 2026](https://events.linuxfoundation.org/pytorch-conference-north-america/program/schedule-posters/?id=1294854)** | Poster Presenter, Oct 2026  
   **Day-1 Cooperative Matrix Support in ExecuTorch: Accelerating On-Device Inference on Mobile GPUs.**
   With P. K. Lanka and S. S. Jia.
 
