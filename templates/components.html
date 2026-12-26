@@ -1,0 +1,124 @@
+{#
+  Called from Markdown, where a blank line ends an HTML block: tags on their own line use `{%-` so that they
+  leave no blank line behind.
+#}
+
+{#
+  One workgroup of a cooperative-matrix GEMM, drawn to scale: output tile, with the A chunk on its left and the
+  B chunk above it. The first subgroup's share is shaded and its first cooperative matrix is solid.
+  tile = [M, N, K step], grid = [subgroups across N, subgroups along M], mma = [M, N]
+#}
+{% component tile_diagram(name: string, note: string, tile: array, grid: array, mma: array) %}
+  {%- set px = 1.05 %}
+  {%- set gap = 7 %}
+  {%- set m = tile[0] * px %}
+  {%- set n = tile[1] * px %}
+  {%- set k = tile[2] * px %}
+  {%- set o = k + gap %}
+  {%- set sg_m = m / grid[1] %}
+  {%- set sg_n = n / grid[0] %}
+  {%- set mma_m = mma[0] * px %}
+  {%- set mma_n = mma[1] * px %}
+  {%- set cells = "" %}
+  {%- for i in range(end=tile[0] / mma[0]) %}
+    {%- set_global cells = cells ~ "M" ~ o ~ " " ~ (o + i * mma_m) ~ "h" ~ n %}
+  {%- endfor %}
+  {%- for i in range(end=tile[1] / mma[1]) %}
+    {%- set_global cells = cells ~ "M" ~ (o + i * mma_n) ~ " " ~ o ~ "v" ~ m %}
+  {%- endfor %}
+  {%- set edges = "" %}
+  {%- for i in range(end=grid[1]) %}
+    {%- set_global edges = edges ~ "M" ~ o ~ " " ~ (o + i * sg_m) ~ "h" ~ n %}
+  {%- endfor %}
+  {%- for i in range(end=grid[0]) %}
+    {%- set_global edges = edges ~ "M" ~ (o + i * sg_n) ~ " " ~ o ~ "v" ~ m %}
+  {%- endfor %}
+  <div class="tile-diagram">
+    <p class="tile-name">{{ name }}</p>
+    <p class="tile-note">{{ note }}</p>
+    <svg
+      viewBox="-1 -1 {{ o + n + 2 }} {{ o + m + 2 }}"
+      width="{{ o + n + 2 }}"
+      height="{{ o + m + 2 }}"
+      role="img"
+      aria-label="{{ name }}: {{ tile[0] }} by {{ tile[1] }} output tile split over {{ grid[0] }} by {{ grid[1] }} subgroups, using {{ mma[0] }} by {{ mma[1] }} cooperative matrices"
+    >
+      <g class="tile-share">
+        <rect x="{{ o }}" y="{{ o }}" width="{{ sg_n }}" height="{{ sg_m }}" />
+        <rect x="0" y="{{ o }}" width="{{ k }}" height="{{ sg_m }}" />
+        <rect x="{{ o }}" y="0" width="{{ sg_n }}" height="{{ k }}" />
+      </g>
+      <g class="tile-edges">
+        <rect x="{{ o }}" y="{{ o }}" width="{{ n }}" height="{{ m }}" />
+        <rect x="0" y="{{ o }}" width="{{ k }}" height="{{ m }}" />
+        <rect x="{{ o }}" y="0" width="{{ n }}" height="{{ k }}" />
+      </g>
+      <rect
+        class="tile-mma"
+        x="{{ o }}"
+        y="{{ o }}"
+        width="{{ mma_n }}"
+        height="{{ mma_m }}"
+      />
+      <path class="tile-grid" d="{{ cells }}" />
+      <path class="tile-edges" d="{{ edges }}" />
+      <text x="{{ k / 2 }}" y="{{ o + m - 6 }}">A</text>
+      <text x="{{ o + n - 9 }}" y="{{ k / 2 + 4 }}">B</text>
+    </svg>
+  </div>
+{% endcomponent tile_diagram %}
+
+{#
+  Run time under load divided by run time alone, one row per processor, as bars that start at 1.0.
+  rows = [{ name, ratio, label }]
+#}
+{% component load_chart(device: string, rows: array) %}
+  {%- set px = 190 %}
+  {%- set left = 92 %}
+  {%- set base = left + 0.5 * px %}
+  {%- set h = rows | length * 26 %}
+  {%- set summary = "run time under load relative to run time alone." %}
+  {%- for row in rows %}
+    {%- set_global summary = summary ~ " " ~ row.name ~ " " ~ row.label ~ "." %}
+  {%- endfor %}
+  <div class="load-chart">
+    <p class="tile-name">{{ device }}</p>
+    <svg
+      viewBox="0 0 310 {{ h + 22 }}"
+      width="310"
+      height="{{ h + 22 }}"
+      role="img"
+      aria-label="{{ device }}: {{ summary }}"
+    >
+      {%- for row in rows %}
+        {%- set y = loop.index0 * 26 %}
+        <text x="0" y="{{ y + 17 }}">{{ row.name }}</text>
+        {%- if row.ratio >= 1 %}
+          {%- set w = (row.ratio - 1) * px %}
+          <rect
+            class="load-slower"
+            x="{{ base }}"
+            y="{{ y + 6 }}"
+            width="{{ w }}"
+            height="14"
+          />
+          <text x="{{ base + w + 6 }}" y="{{ y + 17 }}"> {{ row.label }} </text>
+        {%- else %}
+          {%- set w = (1 - row.ratio) * px %}
+          <rect
+            class="load-faster"
+            x="{{ base - w }}"
+            y="{{ y + 6 }}"
+            width="{{ w }}"
+            height="14"
+          />
+          <text x="{{ base + 6 }}" y="{{ y + 17 }}"> {{ row.label }} </text>
+        {%- endif %}
+      {%- endfor %}
+      <line x1="{{ base }}" x2="{{ base }}" y1="0" y2="{{ h }}" />
+      <text class="load-axis" x="{{ base }}" y="{{ h + 16 }}">
+        1.0 = same as alone
+      </text>
+    </svg>
+  </div>
+{% endcomponent load_chart %}

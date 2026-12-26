@@ -1,56 +1,71 @@
 +++
 template = "homepage.html"
+
+[extra]
+lead = "I am a GPU driver engineer at Samsung Advanced Computing Lab. My open-source work is Vulkan compute kernels for on-device inference. My Ph.D. work at UC Santa Cruz split programs between the CPU and the GPU of one chip."
 +++
 
-# About
+## Cooperative-matrix kernels in ExecuTorch
 
-I am a **GPU driver engineer at Samsung Advanced Computing Lab**. I measure, model, and speed up GPU workloads on mobile and edge SoCs, where the CPU and GPU share one chip and one pool of memory. My recent open-source work brings cooperative-matrix acceleration to the Vulkan backend of [**ExecuTorch**](https://github.com/pytorch/executorch), PyTorch's on-device inference runtime.
+<div class="beside">
+<div>
 
-I earned my **Ph.D. in Computer Science & Engineering** from the University of California, Santa Cruz, advised by Professor [**Tyler Sorensen**](https://users.soe.ucsc.edu/~tsorensen/).
+`VK_KHR_cooperative_matrix` reports which matrix shapes a GPU can multiply. It says nothing about how to keep that multiplier fed. [ExecuTorch](https://github.com/pytorch/executorch), PyTorch's on-device runtime, had cooperative-matrix kernels for 4-bit linear layers, but they ran only on Radeon and Xclipse GPUs. I wrote the ones for Intel Xe2 and NVIDIA. Both do the same arithmetic with 256 invocations per workgroup, and almost everything around the multiply differs: how the output tile splits across subgroups, how shared memory is laid out, and how wide the accumulator has to be.
 
-My research focuses on tightly coupled CPU-accelerator systems, especially GPU/FPGA platforms with shared or unified memory. I am interested in compiler and runtime techniques that let programmers express irregular, performance-sensitive workloads without giving up control over the machine.
+<p class="links"><a href="https://github.com/pytorch/executorch/pull/24000">Pull request</a> <a href="https://events.linuxfoundation.org/pytorch-conference-north-america/program/schedule-posters/?id=1294854">PyTorch Conference poster</a></p>
 
-```c++
-struct ResearchFocus {
-    using System = Heterogeneous<CPU, GPU, FPGA>;
-    using Tools = Compiler + Runtime + PerformanceModel;
+</div>
+<figure>
+<div class="figure-row">
+{{ <tile_diagram name="Intel Xe2" note="16 subgroups of 16\n8×16 matrices" tile={[128, 128, 16]} grid={[8, 2]} mma={[8, 16]} /> }}
+{{ <tile_diagram name="NVIDIA" note="8 subgroups of 32\n16×16 matrices" tile={[256, 128, 16]} grid={[4, 2]} mma={[16, 16]} /> }}
+</div>
+<figcaption>The output tile of one workgroup, to scale, with the slices of A and B it multiplies per step. Light blue is the share of one subgroup, solid blue is one cooperative matrix.</figcaption>
+</figure>
+</div>
 
-    void goal(Program p, Hardware h) {
-        make_expressive(p);
-        make_fast(p, h);
-    }
-};
-```
+## BetterTogether: profiling a chip while it is busy
 
-For a deeper view of the work, see my [research projects](projects), [publications](publications), and [CV](pdf-cv.pdf).
+<div class="beside">
+<div>
 
-## Selected Highlights
+To split a program across a phone's CPU cores and GPU, you need to know how long each stage takes on each of them. The usual way is to time every stage alone. That number stops being true once the other processors have work: the big cores slow down, and on two phones we measured, the GPU got _faster_. On a Pixel 7a, a pipeline predicted from isolated timings to take 4.95 ms took 7.77 ms.
 
-- **ExecuTorch Vulkan backend**: I wrote cooperative-matrix kernels for linear and matmul operators that are now merged upstream ([#19009](https://github.com/pytorch/executorch/pull/19009), [#24000](https://github.com/pytorch/executorch/pull/24000)). The 4-bit kernels make Llama 3.2 1B prefill 2.0x to 4.3x faster on Intel Arc B580 and NVIDIA RTX 4070 Ti SUPER. My [poster](https://events.linuxfoundation.org/pytorch-conference-north-america/program/schedule-posters/?id=1294854) at **PyTorch Conference North America 2026** showed 2.81x to 7.88x faster prefill than stock ExecuTorch 1.5 across eight GPUs with the fully tuned pipeline.
-- **BetterTogether** won the **Best Paper Award at IISWC 2025**. It pipelines an application across the CPU cores and integrated GPU of one SoC, with a 2.14x geomean speedup over homogeneous GPU baselines on NVIDIA, Arm, and Qualcomm GPUs.
-- **Redwood** (ISPASS 2023) splits tree-traversal workloads between CPUs and accelerators, with a 3.01x geomean speedup over homogeneous implementations.
-- **GPU Goldmines** (arXiv 2026) tunes WebGPU kernels for LLM inference on edge devices, improving llama.cpp prefill by 1.48x geomean.
-- **DECADES** contributed compiler and runtime support for a reconfigurable heterogeneous many-core research platform.
-- **CruzWay** and related simulation work connected procedural generation, autonomous-vehicle testing, and large-scale system design.
+BetterTogether times each stage with the rest of the chip loaded, then hands that table to a constraint solver that assigns stages to core clusters and the GPU. It received a [Best Paper Award](https://iiswc.org/iiswc2025/) at IISWC 2025.
 
-## Beyond Research
+<p class="links"><a href="/publications/pdf-iiswc.pdf">Paper</a> <a href="/publications/pdf-iiswc-slides.pdf">Slides</a> <a href="https://github.com/ucsc-redwood/better-together">Code</a></p>
 
-Before my Ph.D., I built independent games and custom RPG Maker engines. Those projects are still part of how I think about systems: real-time interaction, tooling, scripting, performance constraints, and making complex behavior editable by people. A few of these projects are collected in my [game portfolio](games).
+</div>
+<figure>
+<div class="figure-row">
+{{ <load_chart device="Google Pixel 7a" rows={[{"name": "Cortex-X1", "ratio": 1.387, "label": "1.39×"}, {"name": "Cortex-A78", "ratio": 1.202, "label": "1.20×"}, {"name": "Cortex-A55", "ratio": 1.397, "label": "1.40×"}, {"name": "Mali-G710", "ratio": 0.863, "label": "0.86×"}]} /> }}
+{{ <load_chart device="OnePlus 11" rows={[{"name": "Cortex-X3", "ratio": 1.384, "label": "1.38×"}, {"name": "Cortex-A715", "ratio": 1.006, "label": "1.01×"}, {"name": "Cortex-A510", "ratio": 0.582, "label": "0.58×"}, {"name": "Adreno 740", "ratio": 0.639, "label": "0.64×"}]} /> }}
+</div>
+<figcaption>Time to run a stage while every other processor is loaded, divided by its time alone. Red is slower, blue is faster. Averages over three applications, from Fig. 8 of the paper. The speedups are probably clock boosting; we found no vendor documentation of it.</figcaption>
+</figure>
+</div>
 
-Outside computing, I am a competitive fencing athlete and certified coach. I earned my _Instructor at Arms in Foil_ diploma in 2022 and _Provost at Arms_ in 2024.
+## Also
 
----
+- [**GPU Goldmines**](https://arxiv.org/abs/2610.17321): tunable WebGPU kernels for LLM inference in the browser and in llama.cpp. With Rithik Sharma, Reese Levine, and others.
+- [**Redwood**](/publications/pdf-ispass.pdf): the CPU walks the tree, the accelerator computes the nodes, and both work in the same memory. ISPASS 2023, [code](https://github.com/ucsc-redwood/redwood-aio).
+- [All publications](@/publications/_index.md)
 
-## Latest News
+## News
 
-- **Nov 2026** — My [cooperative-matrix kernels](https://github.com/pytorch/executorch/pull/24000) for Intel and NVIDIA GPUs were merged into **ExecuTorch**.
-- **Oct 2026** — I was a **poster presenter at PyTorch Conference North America 2026**: ["Day-1 Cooperative Matrix Support in ExecuTorch: Accelerating On-Device Inference on Mobile GPUs"](https://events.linuxfoundation.org/pytorch-conference-north-america/program/schedule-posters/?id=1294854), with P. K. Lanka and S. S. Jia.
-- **Oct 2026** — Our paper [**GPU Goldmines**](https://arxiv.org/pdf/2610.17321) is on arXiv.
-- **Mar 2026** — I successfully defended my dissertation at UC Santa Cruz.
-- **Oct 2025** — I presented **BetterTogether** at **IISWC'25**, where the work received the **Best Paper Award**.
-- **Sep 2025** — I joined the **Samsung Advanced Computing Lab** full-time!
-- **Aug 2025** — Our work **BetterTogether** was accepted for publication at **IISWC'25**.
-- **Apr 2024** — I started a research internship at **Mercedes-Benz R&D North America**.
-- **Jun 2023** — I gave a virtual talk on **Redwood** at OSCAR’23.
-- **May 2023** — I advanced to **Ph.D. candidacy**.
-- **Apr 2023** — I presented **Redwood** at **ISPASS’23**.
+- **Nov 2026**: The Intel and NVIDIA kernels were merged into ExecuTorch.
+- **Oct 2026**: I presented ["Day-1 Cooperative Matrix Support in ExecuTorch"](https://events.linuxfoundation.org/pytorch-conference-north-america/program/schedule-posters/?id=1294854) at PyTorch Conference, with Pavan Kumar Lanka and Sicheng Stephen Jia.
+- **Oct 2026**: GPU Goldmines is on arXiv.
+- **Mar 2026**: I defended my dissertation at UC Santa Cruz.
+- **Oct 2025**: I presented BetterTogether at IISWC.
+- **Sep 2025**: I joined Samsung Advanced Computing Lab full-time.
+
+<details>
+<summary>Earlier</summary>
+
+- **Apr 2024**: I started a research internship at Mercedes-Benz R&D North America.
+- **Jun 2023**: I gave a virtual talk on Redwood at OSCAR.
+- **May 2023**: I advanced to Ph.D. candidacy.
+- **Apr 2023**: I presented Redwood at ISPASS.
+
+</details>

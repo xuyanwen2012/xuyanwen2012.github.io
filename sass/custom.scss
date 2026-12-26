@@ -88,6 +88,7 @@ nav {
 }
 
 .page-header {
+  line-height: 1.2;
   margin: 2.8rem 0 1.2rem;
   letter-spacing: 0;
 }
@@ -112,27 +113,17 @@ h6 { font-size: 1.05rem; }
 // -----------------------------------------------------------------------------
 .homepage-hero {
   display: grid;
-  grid-template-columns: minmax(140px, 210px) minmax(0, 1fr);
-  gap: 2.25rem;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 2rem;
   align-items: center;
-  padding: 1.2rem 0 2.35rem;
-  margin-bottom: 2rem;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.homepage-hero-image {
-  display: flex;
-  justify-content: center;
+  padding: 1rem 0 1.4rem;
 }
 
 .homepage-hero-avatar {
   border-radius: 50%;
-  width: min(100%, 210px);
+  width: 132px;
   height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
   border: 1px solid var(--border-color);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.11);
   display: block;
 }
 
@@ -140,28 +131,20 @@ h6 { font-size: 1.05rem; }
   min-width: 0;
 }
 
-.homepage-hero-kicker {
-  margin: 0 0 0.45rem;
-  color: var(--text-1);
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
 .homepage-hero-title {
-  font-size: clamp(2.45rem, 7vw, 3.75rem);
-  line-height: 1;
-  margin: 0 0 0.8rem;
+  font-size: 2.1rem;
+  line-height: 1.1;
+  margin: 0 0 0.6rem;
 
   &::before {
     content: none;
   }
 }
 
-.homepage-hero-subtitle {
-  font-size: 1.08rem;
+.homepage-hero-lead {
   margin: 0;
-  color: var(--text-1);
+  font-size: 1.08rem;
+  line-height: 1.6;
 }
 
 .body p {
@@ -459,32 +442,22 @@ h6 { font-size: 1.05rem; }
     }
 
     .right-nav {
-      gap: 0.28rem 0.55rem;
+      gap: 0.28rem 0.4rem;
 
       > a {
-        font-size: 0.92rem;
+        font-size: 0.84rem;
       }
     }
   }
 
   .homepage-hero {
     grid-template-columns: 1fr;
-    gap: 1.05rem;
-    text-align: center;
-    padding: 0.4rem 0 1.65rem;
+    gap: 1rem;
+    padding: 0.4rem 0 1rem;
   }
 
   .homepage-hero-avatar {
-    width: 155px;
-  }
-
-  .homepage-hero-title {
-    font-size: 2.45rem;
-  }
-
-  .homepage-hero-subtitle {
-    max-width: 20rem;
-    margin: 0 auto;
+    width: 104px;
   }
 
   .body pre {
@@ -515,4 +488,143 @@ h6 { font-size: 1.05rem; }
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
+}
+
+// -----------------------------------------------------------------------------
+// Figures drawn by templates/components.html
+// -----------------------------------------------------------------------------
+:root {
+  --figure-blue: #257de0;
+  --figure-red: #ec4647;
+}
+
+:root.dark {
+  --figure-blue: #338ced;
+  --figure-red: #eb6263;
+}
+
+.body figure {
+  display: block;
+  margin: 1.6rem 0;
+  padding: 0;
+}
+
+.body figcaption {
+  max-width: 46rem;
+  margin-top: 0.9rem;
+  color: var(--text-1);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+// Text with its figure on the right
+.beside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 2.8rem;
+  align-items: start;
+
+  figure {
+    margin: 1rem 0 0;
+  }
+
+  @media (max-width: 860px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+}
+
+.figure-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem 1rem;
+  align-items: flex-start;
+
+  svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  text {
+    fill: var(--text-0);
+    font-size: 13px;
+  }
+}
+
+.body .tile-name,
+.body .tile-note {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.body .tile-name {
+  font-weight: 650;
+}
+
+.body .tile-note {
+  margin-bottom: 0.7rem;
+  color: var(--text-1);
+  white-space: pre-line;
+}
+
+.tile-diagram {
+  text {
+    text-anchor: middle;
+    font-size: 12px;
+  }
+}
+
+.tile-share {
+  fill: var(--figure-blue);
+  fill-opacity: 0.28;
+}
+
+.tile-mma {
+  fill: var(--figure-blue);
+}
+
+.tile-grid {
+  stroke: var(--text-0);
+  stroke-opacity: 0.18;
+  stroke-width: 0.6;
+}
+
+.tile-edges {
+  fill: none;
+  stroke: var(--text-0);
+  stroke-opacity: 0.75;
+}
+
+.load-chart {
+  line {
+    stroke: var(--text-1);
+  }
+
+  .load-axis {
+    fill: var(--text-1);
+    font-size: 12px;
+    text-anchor: middle;
+  }
+}
+
+.load-slower {
+  fill: var(--figure-red);
+}
+
+.load-faster {
+  fill: var(--figure-blue);
+}
+
+.body .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+}
+
+summary {
+  cursor: pointer;
+  color: var(--text-1);
 }
