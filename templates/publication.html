@@ -81,7 +81,8 @@
             published version is at
             <a href="https://doi.org/{{ page.extra.doi }}"
               >doi.org/{{ page.extra.doi }}</a
-            >.
+            >. The text, numbers, and figures are the paper's own. Links marked
+            <span class="added">like this</span> were added for this page.
           </p>
           <p>
             &copy; {{ page.extra.year }} IEEE. Personal use of this material is
@@ -109,5 +110,6 @@
       {{ <paper_toc toc={page.toc} /> }}
     </nav>
     <script defer src="{{ get_url(path='js/toc.js') }}"></script>
+    <script defer src="{{ get_url(path='js/paper.js') }}"></script>
   {% endif %}
 {% endblock right_content %}
