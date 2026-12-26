@@ -491,137 +491,27 @@ h6 { font-size: 1.05rem; }
 }
 
 // -----------------------------------------------------------------------------
-// Figures drawn by templates/components.html
+// Homepage work entries and news
 // -----------------------------------------------------------------------------
-:root {
-  --figure-blue: #257de0;
-  --figure-red: #ec4647;
-}
+.body h3 {
+  margin: 1.5rem 0 0.3rem;
+  font-size: 1.12rem;
 
-:root.dark {
-  --figure-blue: #338ced;
-  --figure-red: #eb6263;
-}
-
-.body figure {
-  display: block;
-  margin: 1.6rem 0;
-  padding: 0;
-}
-
-.body figcaption {
-  max-width: 46rem;
-  margin-top: 0.9rem;
-  color: var(--text-1);
-  font-size: 0.9rem;
-  line-height: 1.55;
-}
-
-// Text with its figure on the right
-.beside {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-  gap: 2.8rem;
-  align-items: start;
-
-  figure {
-    margin: 1rem 0 0;
+  &::before {
+    content: none;
   }
 
-  @media (max-width: 860px) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.6rem;
+  + p {
+    margin: 0;
   }
-}
-
-.figure-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.4rem 1rem;
-  align-items: flex-start;
-
-  svg {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    overflow: visible;
-  }
-
-  text {
-    fill: var(--text-0);
-    font-size: 13px;
-  }
-}
-
-.body .tile-name,
-.body .tile-note {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.45;
-}
-
-.body .tile-name {
-  font-weight: 650;
-}
-
-.body .tile-note {
-  margin-bottom: 0.7rem;
-  color: var(--text-1);
-  white-space: pre-line;
-}
-
-.tile-diagram {
-  text {
-    text-anchor: middle;
-    font-size: 12px;
-  }
-}
-
-.tile-share {
-  fill: var(--figure-blue);
-  fill-opacity: 0.28;
-}
-
-.tile-mma {
-  fill: var(--figure-blue);
-}
-
-.tile-grid {
-  stroke: var(--text-0);
-  stroke-opacity: 0.18;
-  stroke-width: 0.6;
-}
-
-.tile-edges {
-  fill: none;
-  stroke: var(--text-0);
-  stroke-opacity: 0.75;
-}
-
-.load-chart {
-  line {
-    stroke: var(--text-1);
-  }
-
-  .load-axis {
-    fill: var(--text-1);
-    font-size: 12px;
-    text-anchor: middle;
-  }
-}
-
-.load-slower {
-  fill: var(--figure-red);
-}
-
-.load-faster {
-  fill: var(--figure-blue);
 }
 
 .body .links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem 1.2rem;
+  margin: 0.45rem 0 0;
+  font-size: 0.93rem;
 }
 
 summary {
