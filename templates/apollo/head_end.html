@@ -32,8 +32,12 @@
   <meta property="og:url" content="{{ canonical_url | safe }}" />
 {% endif %}
 
-{# Structured data so search engines can tie the homepage to the profiles in config.extra.socials #}
+{# Homepage only: Google Search Console ownership, and structured data that ties the site to the profiles in config.extra.socials #}
 {% if section?.path == "/" %}
+  <meta
+    name="google-site-verification"
+    content="{{ config.extra.google_site_verification }}"
+  />
   {% set profiles = [social.url for social in config.extra.socials if social.icon != "email"] %}
   {% set person = {"@context": "https://schema.org", "@type": "Person", "name": config.title, "alternateName": config.extra.alternate_name, "url": config.base_url, "description": config.description, "sameAs": profiles} %}
   {% if og_image %}
