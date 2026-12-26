@@ -1,6 +1,6 @@
 +++
 title = "Denoising 3D ToF"
-description = "A convolutional network that cleans up depth maps from time-of-flight cameras."
+description = "A convolutional network that cleans up depth maps from time-of-flight cameras, with Kapil Gupta."
 
 [extra]
 noindex = true
