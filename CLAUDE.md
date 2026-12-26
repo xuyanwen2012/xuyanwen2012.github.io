@@ -50,7 +50,7 @@ Templates live in `templates/` and override the Apollo theme's file of the same 
 - **`talks.html`** — override of Apollo's talk/video grid with YouTube thumbnail extraction and responsive srcset; used by the games section, which also shows `extra.illustrations`
 - **`sitemap.xml`** — Zola's default sitemap minus pages flagged `extra.noindex`
 - **`base.html`** — Apollo's base layout plus a skip link and the site footer
-- **`apollo/head_end.html`** — Apollo's hook for extra `<head>` tags: resized `og:image`, favicon (cut from `og_image` unless `extra.favicon` is set), canonical URL, `noindex` handling, homepage JSON-LD `Person` built from `config.extra.socials`
+- **`apollo/head_end.html`** — Apollo's hook for extra `<head>` tags: resized `og:image`, favicon (cut from `og_image` unless `extra.favicon` is set), canonical URL, `noindex` handling, homepage JSON-LD `Person` built from `config.extra.socials`, Google Search Console verification tag
 - **`partials/nav.html`** — Apollo's nav without the social icons (they are in the hero and footer). Marks the current entry; a menu item's `also` lists sections reached through it. PDF links open in a new tab
 - **`page.html`** — individual page layout with optional header image, date, tags, authors
 

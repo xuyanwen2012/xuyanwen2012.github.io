@@ -20,6 +20,9 @@ og_image = "avatar.png"
 # Also listed in the homepage's JSON-LD, so searches for either name match
 alternate_name = "Ivan Xu"
 
+# Proves site ownership to Google Search Console; removing it ends the verification
+google_site_verification = "s2k1dezp6KJOIWOpEMS0mIiqPKB-9U06DtjliZXqYrU"
+
 cv = "/pdf-cv.pdf"
 
 menu = [
