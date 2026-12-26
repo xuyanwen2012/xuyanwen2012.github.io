@@ -35,7 +35,9 @@ All content lives in `content/` as Markdown files with TOML frontmatter (`+++` d
 - `projects/` — one directory per project. Its frontmatter is the single source for the entry shown on the homepage, Research, and Projects. `_index.md` groups them in `[[extra.groups]]`; `compact = true` gives one line per project without a thumbnail
 
   Keep entries to one or two sentences and links: no long explanations, headline metrics, or commit counts
-- `publications/` — structured publication entries, sorted by `weight`. Each publication has frontmatter with `authors`, `venue`, `year`, `pdf`, `doi`, etc.
+- `publications/` — structured publication entries, sorted by `weight`. Frontmatter has `authors` (full names in the published order; the list shows initials), `venue`, `year`, `pdf`, `doi` (the bare DOI, checked on Crossref), etc. The body is short: the abstract copied verbatim from the paper, then `## Cite` with BibTeX. A paper without an abstract quotes its introduction instead, under a heading that says so
+
+  Zola parses `{{` in Markdown, so a BibTeX title cannot start with double braces; use `"{GPU} ..."`
 - `games/` — game portfolio entries, rendered by `talks.html` (uses `[extra]` `video = { link, thumbnail_quality }` and `code`; an entry without a video uses `link_to`, `image`, and `image_alt`). `_index.md` groups them by era in `[[extra.groups]]`
 - `teaching.md` — teaching info (standalone page)
 
@@ -47,10 +49,11 @@ Templates live in `templates/` and override the Apollo theme's file of the same 
 - **`components/work.html`** — `work.entry` (thumbnail, name, venue, description, links), `work.links`, `work.thumb`, `work.logo`, and `work.partners`. Shared by the homepage, Research, Projects, and Publications
 - **`research.html`**, **`projects.html`** — grouped lists of `work.entry`
 - **`publications.html`** — publication list in the same entry layout (authors, venue, links)
+- **`publication.html`** — one paper: authors, venue, links, abstract, citation. `components/pub.html` holds the author list and links that both publication templates use
 - **`talks.html`** — override of Apollo's talk/video grid with YouTube thumbnail extraction and responsive srcset; used by the games section, which also shows `extra.illustrations`
 - **`sitemap.xml`** — Zola's default sitemap minus pages flagged `extra.noindex`
 - **`base.html`** — Apollo's base layout plus a skip link and the site footer
-- **`apollo/head_end.html`** — Apollo's hook for extra `<head>` tags: resized `og:image`, favicon (cut from `og_image` unless `extra.favicon` is set), canonical URL, `noindex` handling, homepage JSON-LD `Person` built from `config.extra.socials`, Google Search Console verification tag
+- **`apollo/head_end.html`** — Apollo's hook for extra `<head>` tags: resized `og:image`, favicon (cut from `og_image` unless `extra.favicon` is set), canonical URL, `noindex` handling, homepage JSON-LD `Person` built from `config.extra.socials`, Google Search Console verification tag. Paper pages get Google Scholar `citation_*` tags and JSON-LD `ScholarlyArticle`
 - **`partials/nav.html`** — Apollo's nav without the social icons (they are in the hero and footer). Marks the current entry; a menu item's `also` lists sections reached through it. PDF links open in a new tab
 - **`page.html`** — individual page layout with optional header image, date, tags, authors
 
@@ -66,7 +69,7 @@ Projects use these `[extra]` fields: `thumb` or `logo`, `partners`, `venue`, `aw
 
 A project can use `logo = { image, alt }` instead of `thumb` to show an official logo; `fill = true` lets a wide image cover the whole tile. `decades-thumb.svg` is the unmodified DECADES logo with matching blocks drawn on both sides. `partners` (a list of `{ name, image, height }`) puts small institution logos in the corner of the entry. All name files in `static/`. Do not redraw logos.
 
-Set `noindex = true` in `[extra]` on pages that only feed a list or card view and have no body of their own (all publications, most projects). They still build, but get `<meta name="robots" content="noindex">` and are left out of the sitemap. Do not use `render = false` for this: it removes the page from `section.pages`, emptying the lists.
+Set `noindex = true` in `[extra]` on pages that only feed a list or card view and have no body of their own (most projects). They still build, but get `<meta name="robots" content="noindex">` and are left out of the sitemap. Do not use `render = false` for this: it removes the page from `section.pages`, emptying the lists.
 
 ### Static assets
 
