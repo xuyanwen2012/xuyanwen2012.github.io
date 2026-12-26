@@ -1,10 +1,10 @@
 +++
 title = "About"
-description = "Yanwen Xu's background: GPU driver engineer at Samsung, Ph.D. from UC Santa Cruz, game developer, and fencing coach."
+description = "Yanwen Xu's background: GPU compute engineer at Samsung, Ph.D. from UC Santa Cruz, game developer, and fencing coach."
 template = "page.html"
 +++
 
-I am a **GPU driver engineer at Samsung Advanced Computing Lab**. I earned my **Ph.D. in Computer Science & Engineering** from the University of California, Santa Cruz, advised by Professor [**Tyler Sorensen**](https://users.soe.ucsc.edu/~tsorensen/).
+I am a **GPU compute engineer at Samsung Advanced Computing Lab**. I earned my **Ph.D. in Computer Science & Engineering** from the University of California, Santa Cruz, advised by Professor [**Tyler Sorensen**](https://users.soe.ucsc.edu/~tsorensen/).
 
 My research focuses on tightly coupled CPU-accelerator systems, especially GPU/FPGA platforms with shared or unified memory. I am interested in compiler and runtime techniques that let programmers express irregular, performance-sensitive workloads without giving up control over the machine.
 

@@ -2,8 +2,8 @@
 template = "homepage.html"
 
 [extra]
-role = "GPU driver engineer, Samsung Advanced Computing Lab"
-lead = "I work on Vulkan and OpenCL for Exynos, and write Vulkan compute kernels for on-device inference in open source. My Ph.D. at UC Santa Cruz was on scheduling for chips that combine CPUs and GPUs."
+role = "GPU compute engineer, Samsung Advanced Computing Lab"
+lead = "I work on Vulkan and OpenCL drivers for Exynos, and write Vulkan compute kernels for on-device inference in open source. My Ph.D. at UC Santa Cruz was on heterogeneous scheduling across CPUs and GPUs."
 # Directories under content/projects/, in display order
 selected = ["project_executorch", "project_bettertogether", "project_goldmines", "project_redwood"]
 +++
