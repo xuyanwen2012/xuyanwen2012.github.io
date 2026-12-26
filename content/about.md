@@ -14,6 +14,7 @@ My research focuses on tightly coupled CPU-accelerator systems, especially GPU/F
 
 - [**igpu-roofline**](https://github.com/xuyanwen2012/igpu-roofline) measures the compute, bandwidth, and latency limits of mobile and integrated GPUs with Vulkan.
 - [**vk-kernel-wiki**](https://github.com/xuyanwen2012/vk-kernel-wiki) is a knowledge base that AI coding agents search when they optimize Vulkan compute kernels.
+- [**vkrgss**](https://github.com/xuyanwen2012/vkrgss-rs) runs RPG Maker XP, VX, and VX Ace games on Linux, macOS, and Android, and draws each frame in one Vulkan compute dispatch. One of them is [my own game from 2015](@/games/2.md).
 
 ### Before agentic AI (2013–2017)
 
