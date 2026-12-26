@@ -28,6 +28,7 @@ Pushes to `main` auto-deploy via GitHub Actions (`.github/workflows/deploy.yml`)
 All content lives in `content/` as Markdown files with TOML frontmatter (`+++` delimiters):
 
 - `_index.md` — homepage: hero `lead` in `[extra]`; selected work and news in the body. One or two sentences and links per work entry: no long explanations, headline metrics, or commit counts
+- `research.md` — research entry page: a sentence or two and links per project, grouped by theme. Publications and teaching are reached from here, not from the menu
 - `about.md` — background, personal projects, and interests
 - `projects/` — research project cards, sorted by `weight`. Each project is a directory with co-located assets (`index.md` + images).
 - `publications/` — structured publication entries, sorted by `weight`. Each publication has frontmatter with `authors`, `venue`, `year`, `pdf`, `doi`, etc.

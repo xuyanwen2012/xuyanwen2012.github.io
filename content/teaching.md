@@ -1,4 +1,5 @@
 +++
+title = "Teaching and Service"
 template = "page.html"
 [extra]
 header_image = "/pic-teaching.png"
