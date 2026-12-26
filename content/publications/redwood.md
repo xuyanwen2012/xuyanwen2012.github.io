@@ -1,10 +1,11 @@
 +++
-title = "Redwood: Flexible and Portable Heterogeneous Tree Traversal Workloads."
+title = "Redwood: Flexible and Portable Heterogeneous Tree Traversal Workloads"
 weight = 3
 date = 2023-04-23
 
 [extra]
 noindex = true
+thumb = "redwood"
 authors = ["Yanwen Xu", "A. Li", "T. Sorensen"]
 venue = "ISPASS"
 venue_full = "IEEE International Symposium on Performance Analysis of Systems and Software"

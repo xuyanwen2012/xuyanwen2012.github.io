@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+  <main>
+    <h1 class="page-header">{{ section.title }}</h1>
+
+    {% for group in section.extra.groups %}
+      <h2>{{ group.title }}</h2>
+      {% for name in group.projects %}
+        {% set page = get_page(path="projects/" ~ name ~ "/index.md") %}
+        {% if group?.compact %}
+          <div class="work-row">
+            <h3>{{ page.title }}</h3>
+            <p>{{ page.description }}</p>
+            {{ <work.links links={page.extra.links} /> }}
+          </div>
+        {% else %}
+          {{ <work.entry page={page} /> }}
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  </main>
+{% endblock main_content %}

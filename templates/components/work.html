@@ -1,0 +1,75 @@
+{# Thumbnails are inlined so their CSS variables follow the light/dark theme #}
+{% component work.thumb(name: string) %}
+  <div class="work-thumb">
+    {{ load_data(path="thumbs/" ~ name ~ ".svg", format="plain") | safe }}
+  </div>
+{% endcomponent work.thumb %}
+
+{# An official project logo, unmodified, in place of a drawn thumbnail #}
+{% component work.logo(logo: map) %}
+  <div class="work-thumb work-logo">
+    <img
+      {% if logo?.fill %}class="fill"{% endif %}
+      src="{{ get_url(path=logo.image) }}"
+      alt="{{ logo.alt }}"
+      width="196"
+      height="122"
+      decoding="async"
+    />
+  </div>
+{% endcomponent work.logo %}
+
+{# Institutions behind a project #}
+{% component work.partners(partners: array) %}
+  <div class="work-partners">
+    {% for partner in partners %}
+      <img
+        src="{{ get_url(path=partner.image) }}"
+        alt="{{ partner.name }}"
+        style="--logo-height: {{ partner.height }}px"
+        loading="lazy"
+        decoding="async"
+      />
+    {% endfor %}
+  </div>
+{% endcomponent work.partners %}
+
+{% component work.links(links: array) %}
+  <div class="chips">
+    {% for link in links %}
+      <a href="{{ link.url | safe }}">{{ link.name }}</a>
+    {% endfor %}
+  </div>
+{% endcomponent work.links %}
+
+{# One project: thumbnail, name, venue, a sentence or two, links #}
+{% component work.entry(page: map) %}
+  <div class="work-entry">
+    {% if page.extra?.logo %}
+      {{ <work.logo logo={page.extra.logo} /> }}
+    {% else %}
+      {{ <work.thumb name={page.extra.thumb} /> }}
+    {% endif %}
+    <div class="work-copy">
+      <div class="work-head">
+        <h3>{{ page.title }}</h3>
+        <span class="work-venue">
+          {{ page.extra.venue }}
+          {% if page.extra?.award %}
+            &middot;
+            <a class="award" href="{{ page.extra.award_url | safe }}"
+              >{{ page.extra.award }}</a
+            >
+          {% endif %}
+        </span>
+      </div>
+      <p>{{ page.description }}</p>
+      <div class="work-foot">
+        {{ <work.links links={page.extra.links} /> }}
+        {% if page.extra?.partners %}
+          {{ <work.partners partners={page.extra.partners} /> }}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endcomponent work.entry %}

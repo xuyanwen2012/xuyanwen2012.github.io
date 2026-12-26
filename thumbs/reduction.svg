@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 196 122" aria-hidden="true">
+<rect x="27" y="18" width="14" height="14" rx="2" fill="var(--thumb-accent)"/>
+<rect x="45" y="18" width="14" height="14" rx="2" fill="var(--thumb-accent)"/>
+<rect x="63" y="18" width="14" height="14" rx="2" fill="var(--thumb-accent)"/>
+<rect x="81" y="18" width="14" height="14" rx="2" fill="var(--thumb-accent)"/>
+<rect x="99" y="18" width="14" height="14" rx="2" fill="var(--thumb-accent)"/>
+<rect x="117" y="18" width="14" height="14" rx="2" fill="var(--thumb-accent)"/>
+<rect x="135" y="18" width="14" height="14" rx="2" fill="var(--thumb-accent)"/>
+<rect x="153" y="18" width="14" height="14" rx="2" fill="var(--thumb-accent)"/>
+<path d="M34 32L43 50M52 32L43 50" stroke="var(--thumb-light)" stroke-width="2"/>
+<path d="M70 32L79 50M88 32L79 50" stroke="var(--thumb-light)" stroke-width="2"/>
+<path d="M106 32L115 50M124 32L115 50" stroke="var(--thumb-light)" stroke-width="2"/>
+<path d="M142 32L151 50M160 32L151 50" stroke="var(--thumb-light)" stroke-width="2"/>
+<path d="M43 54L61 76M79 54L61 76" stroke="var(--thumb-light)" stroke-width="2"/>
+<path d="M115 54L133 76M151 54L133 76" stroke="var(--thumb-light)" stroke-width="2"/>
+<path d="M61 80L97 100M133 80L97 100" stroke="var(--thumb-light)" stroke-width="2"/>
+<circle cx="43" cy="52" r="5.5" fill="var(--thumb-dark)"/>
+<circle cx="79" cy="52" r="5.5" fill="var(--thumb-dark)"/>
+<circle cx="115" cy="52" r="5.5" fill="var(--thumb-dark)"/>
+<circle cx="151" cy="52" r="5.5" fill="var(--thumb-dark)"/>
+<circle cx="61" cy="78" r="5.5" fill="var(--thumb-dark)"/>
+<circle cx="133" cy="78" r="5.5" fill="var(--thumb-dark)"/>
+<circle cx="97" cy="101" r="7" fill="var(--thumb-dark)"/>
+</svg>

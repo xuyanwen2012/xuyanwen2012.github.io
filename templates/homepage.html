@@ -2,25 +2,48 @@
 
 {% block main_content %}
   <main>
-    <article>
-      <div class="homepage-hero">
-        {# 2x the CSS display size (132px) #}
-        {% set avatar = resize_image(path="avatar.png", width=264, height=264, op="fill", format="webp", quality=85) %}
-        <img
-          src="{{ avatar.url }}"
-          alt="{{ config.title }}"
-          class="homepage-hero-avatar"
-          width="264"
-          height="264"
-          decoding="async"
-        />
-        <div class="homepage-hero-copy">
-          <h1 class="homepage-hero-title">{{ config.title }}</h1>
-          <p class="homepage-hero-lead">{{ section.extra.lead }}</p>
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>{{ config.title }}</h1>
+        <p class="hero-role">{{ section.extra.role }}</p>
+        <p class="hero-lead">{{ section.extra.lead }}</p>
+        <div class="hero-links">
+          <a
+            class="hero-cv"
+            href="{{ get_url(path=config.extra.cv) }}"
+            target="_blank"
+            rel="noopener"
+            >CV</a
+          >
+          {% for social in config.extra.socials %}
+            {% if social.icon != "orcid" %}
+              <a rel="me" href="{{ social.url }}">{{ social.name }}</a>
+            {% endif %}
+          {% endfor %}
         </div>
       </div>
+      {# 2x the CSS display size (148px) #}
+      {% set avatar = resize_image(path="avatar.png", width=296, height=296, op="fill", format="webp", quality=85) %}
+      <img
+        class="hero-avatar"
+        src="{{ avatar.url }}"
+        alt="Portrait of {{ config.title }}"
+        width="296"
+        height="296"
+        decoding="async"
+      />
+    </div>
 
-      <section class="body">{{ section.content | safe }}</section>
-    </article>
+    <h2>Selected work</h2>
+    {% for name in section.extra.selected %}
+      {{ <work.entry page={get_page(path="projects/" ~ name ~ "/index.md")} /> }}
+    {% endfor %}
+    <p class="more-links">
+      <a href="{{ get_url(path='@/research.md') }}">All research</a>
+      <a href="{{ get_url(path='@/projects/_index.md') }}">All projects</a>
+      <a href="{{ get_url(path='@/publications/_index.md') }}">Publications</a>
+    </p>
+
+    <section class="body">{{ section.content | safe }}</section>
   </main>
 {% endblock main_content %}
