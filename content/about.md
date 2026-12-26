@@ -10,8 +10,13 @@ My research focuses on tightly coupled CPU-accelerator systems, especially GPU/F
 
 ## Personal projects
 
+### Built with AI agents (2026)
+
 - [**igpu-roofline**](https://github.com/xuyanwen2012/igpu-roofline) measures the compute, bandwidth, and latency limits of mobile and integrated GPUs with Vulkan.
 - [**vk-kernel-wiki**](https://github.com/xuyanwen2012/vk-kernel-wiki) is a knowledge base that AI coding agents search when they optimize Vulkan compute kernels.
+
+### Before agentic AI (2013–2017)
+
 - [**Games**](@/games/_index.md): before my Ph.D., I built independent games and custom RPG Maker engines. They still shape how I think about systems: real-time interaction, tooling, scripting, performance constraints, and making complex behavior editable by people.
 
 ## Outside computing

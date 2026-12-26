@@ -3,7 +3,7 @@ title = "DECADES"
 description = "A reconfigurable many-core system led by Princeton and Columbia, funded by DARPA. I worked on its compiler and runtime support."
 
 [extra]
-thumb = "decades"
+logo = { image = "decades-logo.png", alt = "DECADES logo" }
 venue = "DARPA SDH"
 links = [
     { name = "My part", url = "/projects/project-decades/" },

@@ -299,6 +299,39 @@ main > .work-entry:last-child {
   background: var(--thumb-bg);
 }
 
+.work-logo img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 196 / 122;
+  padding: 5%;
+  border-radius: 8px;
+  // Light in both themes: the logo is a black chip
+  background: #f3f5f8;
+  object-fit: contain;
+}
+
+.work-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0 1rem;
+}
+
+.work-event {
+  margin-top: 0.7rem;
+  border: 0;
+
+  img {
+    display: block;
+    width: 132px;
+    height: auto;
+    border-radius: 6px;
+  }
+}
+
 .work-head {
   display: flex;
   justify-content: space-between;

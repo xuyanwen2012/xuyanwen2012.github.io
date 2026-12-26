@@ -5,6 +5,35 @@
   </div>
 {% endcomponent work.thumb %}
 
+{# An official project logo, unmodified, in place of a drawn thumbnail #}
+{% component work.logo(logo: map) %}
+  <div class="work-thumb work-logo">
+    <img
+      src="{{ get_url(path=logo.image) }}"
+      alt="{{ logo.alt }}"
+      width="196"
+      height="122"
+      decoding="async"
+    />
+  </div>
+{% endcomponent work.logo %}
+
+{# Small banner of the event where the work was presented #}
+{% component work.event(event: map) %}
+  {# 2x the CSS display size #}
+  {% set image = resize_image(path=event.image, width=300, op="fit_width", format="webp", quality=90) %}
+  <a class="work-event" href="{{ event.url | safe }}">
+    <img
+      src="{{ image.url }}"
+      alt="{{ event.alt }}"
+      width="{{ image.width }}"
+      height="{{ image.height }}"
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+{% endcomponent work.event %}
+
 {% component work.links(links: array) %}
   <div class="chips">
     {% for link in links %}
@@ -16,7 +45,11 @@
 {# One project: thumbnail, name, venue, a sentence or two, links #}
 {% component work.entry(page: map) %}
   <div class="work-entry">
-    {{ <work.thumb name={page.extra.thumb} /> }}
+    {% if page.extra?.logo %}
+      {{ <work.logo logo={page.extra.logo} /> }}
+    {% else %}
+      {{ <work.thumb name={page.extra.thumb} /> }}
+    {% endif %}
     <div class="work-copy">
       <div class="work-head">
         <h3>{{ page.title }}</h3>
@@ -31,7 +64,12 @@
         </span>
       </div>
       <p>{{ page.description }}</p>
-      {{ <work.links links={page.extra.links} /> }}
+      <div class="work-foot">
+        {{ <work.links links={page.extra.links} /> }}
+        {% if page.extra?.event %}
+          {{ <work.event event={page.extra.event} /> }}
+        {% endif %}
+      </div>
     </div>
   </div>
 {% endcomponent work.entry %}

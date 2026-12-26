@@ -30,11 +30,13 @@ All content lives in `content/` as Markdown files with TOML frontmatter (`+++` d
 - `_index.md` — homepage: hero `role` and `lead`, and `selected` (project directories to show, in order) in `[extra]`; news in the body
 - `research.md` — research entry page: short intro in the body, project directories grouped by theme in `[[extra.groups]]`. Publications and teaching are reached from here, not from the menu
 - `about.md` — background, personal projects, and interests
+
+  Personal and game projects are split into work from before agentic AI and work built with AI agents. Check the commit history before filing a project, and state the era without judging it
 - `projects/` — one directory per project. Its frontmatter is the single source for the entry shown on the homepage, Research, and Projects. `_index.md` groups them in `[[extra.groups]]`; `compact = true` gives one line per project without a thumbnail
 
   Keep entries to one or two sentences and links: no long explanations, headline metrics, or commit counts
 - `publications/` — structured publication entries, sorted by `weight`. Each publication has frontmatter with `authors`, `venue`, `year`, `pdf`, `doi`, etc.
-- `games/` — game portfolio entries, rendered by `talks.html` (uses `[extra]` `video = { link, thumbnail_quality }` and `code`)
+- `games/` — game portfolio entries, rendered by `talks.html` (uses `[extra]` `video = { link, thumbnail_quality }` and `code`). `_index.md` groups them by era in `[[extra.groups]]`
 - `teaching.md` — teaching info (standalone page)
 
 ### Templates
@@ -42,7 +44,7 @@ All content lives in `content/` as Markdown files with TOML frontmatter (`+++` d
 Templates live in `templates/` and override the Apollo theme's file of the same path:
 
 - **`homepage.html`** — hero (avatar resized to WebP via `resize_image()`), selected work, then `_index.md` content
-- **`components/work.html`** — `work.entry` (thumbnail, name, venue, description, links), `work.links`, and `work.thumb`. Shared by the homepage, Research, Projects, and Publications
+- **`components/work.html`** — `work.entry` (thumbnail, name, venue, description, links), `work.links`, `work.thumb`, `work.logo`, and `work.event`. Shared by the homepage, Research, Projects, and Publications
 - **`research.html`**, **`projects.html`** — grouped lists of `work.entry`
 - **`publications.html`** — publication list in the same entry layout (authors, venue, links)
 - **`talks.html`** — override of Apollo's talk/video grid with YouTube thumbnail extraction and responsive srcset; used by the games section, which also shows `extra.illustrations`
@@ -58,9 +60,11 @@ Apollo theme is a git submodule at `themes/apollo`. Clone with `--recurse-submod
 
 ### Content page frontmatter extras
 
-Projects use these `[extra]` fields: `thumb`, `venue`, `award`, `award_url`, and `links` (a list of `{ name, url }`). Publications use `thumb` too.
+Projects use these `[extra]` fields: `thumb` or `logo`, `event`, `venue`, `award`, `award_url`, and `links` (a list of `{ name, url }`). Publications use `thumb` too.
 
 `thumb` names an SVG in `thumbs/`. The SVGs are inlined and drawn with the `--thumb-*` CSS variables from `sass/custom.scss`, so they follow the light and dark themes. They are schematic: no data, no text.
+
+A project can use `logo = { image, alt }` instead of `thumb` to show an official logo, and `event = { image, alt, url }` for a small banner of the event where it was presented. Both name files in `static/`. Use the official artwork unchanged.
 
 Set `noindex = true` in `[extra]` on pages that only feed a list or card view and have no body of their own (all publications, most projects). They still build, but get `<meta name="robots" content="noindex">` and are left out of the sitemap. Do not use `render = false` for this: it removes the page from `section.pages`, emptying the lists.
 

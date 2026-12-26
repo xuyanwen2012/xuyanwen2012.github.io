@@ -164,7 +164,7 @@
         </a>
 
         <div class="talk-info">
-          <h2 class="talk-title">
+          <h3 class="talk-title">
             {% if page.extra?.link_to %}
               <a href="{{ page.extra.link_to }}">{{ page.title }}</a>
             {% elif page.extra?.video?.link %}
@@ -172,7 +172,7 @@
             {% else %}
               <a href="{{ page.permalink | safe }}">{{ page.title }}</a>
             {% endif %}
-          </h2>
+          </h3>
 
           <div class="talk-description">
             {% if page.description %}
@@ -225,13 +225,11 @@
   {% endif %}
 
   <main>
-    {%- if paginator %}
-      {%- set show_pages = paginator.pages -%}
-    {% else %}
-      {%- set show_pages = section.pages -%}
-    {% endif -%}
-
-    {{ <talk_posts pages={show_pages} section={section} /> }}
+    {% for group in section.extra.groups %}
+      <h2>{{ group.title }}</h2>
+      {% set games = [get_page(path="games/" ~ name) for name in group.games] %}
+      {{ <talk_posts pages={games} section={section} /> }}
+    {% endfor %}
   </main>
 
   {% if section.extra?.illustrations %}
@@ -250,5 +248,4 @@
       {% endfor %}
     </div>
   {% endif %}
-  {% include "partials/pagination.html" %}
 {% endblock main_content %}
