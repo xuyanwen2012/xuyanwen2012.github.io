@@ -31,6 +31,8 @@ A framework for tree-traversal workloads on shared-memory chips: the CPU walks t
 
 <p class="links"><a href="/publications/pdf-ispass.pdf">Paper</a> <a href="/publications/pdf-ispass-slides.pdf">Slides</a> <a href="https://github.com/ucsc-redwood/redwood-aio">Code</a></p>
 
+More on the [Research](@/research.md) page and in the full list of [publications](@/publications/_index.md).
+
 ## News
 
 - **Nov 2026**: The Intel and NVIDIA kernels were merged into ExecuTorch.
