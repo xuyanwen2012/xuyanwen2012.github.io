@@ -27,7 +27,7 @@ Pushes to `main` auto-deploy via GitHub Actions (`.github/workflows/deploy.yml`)
 
 All content lives in `content/` as Markdown files with TOML frontmatter (`+++` delimiters):
 
-- `_index.md` — homepage: hero `role` and `lead`, and `selected` (project directories to show, in order) in `[extra]`; news in the body
+- `_index.md` — homepage: hero `name`, `role`, and `lead`, and `selected` (project directories to show, in order) in `[extra]`; news in the body
 - `research.md` — research entry page: short intro in the body, project directories grouped by theme in `[[extra.groups]]`. Publications and teaching are reached from here, not from the menu
 - `about.md` — background, personal projects, and interests
 

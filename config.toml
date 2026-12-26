@@ -17,6 +17,8 @@ theme = "toggle"
 stylesheets = ["custom.css"]
 subtitle = "GPU Compute Engineer @ Samsung && Ph.D. in CSE @ UC Santa Cruz"
 og_image = "avatar.png"
+# Also listed in the homepage's JSON-LD, so searches for either name match
+alternate_name = "Ivan Xu"
 
 cv = "/pdf-cv.pdf"
 
