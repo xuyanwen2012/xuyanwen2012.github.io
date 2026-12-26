@@ -11,6 +11,37 @@ venue = "arXiv"
 year = 2026
 pdf = "https://arxiv.org/pdf/2610.17321"
 arxiv = "2610.17321"
+
+# Shown above the paper as "At a glance". State only what the paper supports
+[extra.summary]
+rows = [
+    { name = "Problem", text = "WebGPU runs the same kernel on GPUs from any vendor, but a kernel tuned for one GPU or browser can run far below its best on another." },
+    { name = "Approach", text = "GPU Goldmines runs tunable kernels in the browser, tries their parameters exhaustively or with a search, and keeps every measurement in one database. The database then picks settings for known devices and matrix sizes, and gives the search a head start on new ones." },
+    { name = "Finding", text = "Matrix multiplication is the most sensitive to tuning: settings moved from one GPU to another keep 77% of the best performance on average. Tuned per device, its kernels are 7.0× faster than those of ONNX Runtime and 1.41× faster than those of llama.cpp (geometric means). Prompt processing (prefill) in llama.cpp becomes 1.48× faster, and decode speed does not change." },
+    { name = "Applies to", text = "LLM inference with WebGPU on consumer devices, mainly the prefill stage of chat workloads. The 7.0× result needs the experimental WebGPU extension for hardware matrix units." },
+    { name = "Tested on", text = "Exhaustive tuning on RTX 5080, RX 7900 XT, Arc B580, and Apple M2, with matrix sizes from Llama 3.2 1B and Qwen3 0.6B." },
+]
+relevant_to = [
+    "LLM inference in the browser and on consumer GPUs",
+    "WebGPU compute kernels for matrix multiplication and attention",
+    "Autotuning GPU kernels and reusing tuning data",
+    "Performance portability across GPU vendors and browsers",
+]
+keywords = [
+    "WebGPU",
+    "WGSL",
+    "LLM inference",
+    "edge inference",
+    "matrix multiplication",
+    "flash attention",
+    "autotuning",
+    "performance portability",
+    "GPU kernels",
+    "cooperative matrix",
+    "subgroups",
+    "llama.cpp",
+    "ONNX Runtime",
+]
 +++
 
 ## Abstract
