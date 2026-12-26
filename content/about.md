@@ -16,9 +16,9 @@ My research focuses on tightly coupled CPU-accelerator systems, especially GPU/F
 - [**vk-kernel-wiki**](https://github.com/xuyanwen2012/vk-kernel-wiki) is a knowledge base that AI coding agents search when they optimize Vulkan compute kernels.
 - [**vkrgss**](https://github.com/xuyanwen2012/vkrgss-rs) runs RPG Maker XP, VX, and VX Ace games on Linux, macOS, and Android, and draws each frame in one Vulkan compute dispatch. One of them is [my own game from 2015](@/games/2.md).
 
-### Before agentic AI (2013–2017)
+### Before agentic AI (2013–2019)
 
-- [**Games**](@/games/_index.md): before my Ph.D., I built independent games and custom RPG Maker engines. They still shape how I think about systems: real-time interaction, tooling, scripting, performance constraints, and making complex behavior editable by people.
+- [**Games**](@/games/_index.md): before my Ph.D., I built custom RPG Maker engines and was the lead programmer of a Unity game. They still shape how I think about systems: real-time interaction, tooling, scripting, performance constraints, and making complex behavior editable by people.
 
 ## Outside computing
 

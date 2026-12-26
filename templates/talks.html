@@ -80,7 +80,17 @@
               {%- endif -%}
             {%- endif -%}
 
-            {% if page.extra?.video?.thumbnail %}
+            {% if page.extra?.image %}
+              {# Still image for an entry without a video #}
+              {% set still = resize_image(path=page.extra.image, width=960, height=540, format="webp", quality=85) %}
+              <img
+                class="talk-image"
+                loading="lazy"
+                decoding="async"
+                alt="{{ page.extra?.image_alt or page.title }}"
+                src="{{ still.url }}"
+              />
+            {% elif page.extra?.video?.thumbnail %}
               {# Use custom thumbnail with responsive srcset #}
               {% set image_sm = resize_image(path=page.extra.video.thumbnail, width=320, height=180, format="webp") %}
               {% set image_md = resize_image(path=page.extra.video.thumbnail, width=640, height=360, format="webp") %}
