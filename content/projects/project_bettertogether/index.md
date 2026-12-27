@@ -1,6 +1,6 @@
 +++
 title = "BetterTogether"
-description = "Pipelines one application across the CPU cores and GPU of a mobile chip, using profiles taken while the whole chip is busy."
+description = "Pipelines one application across the CPU cores and integrated GPU of a mobile SoC, using profiles taken while the whole chip is busy."
 
 [extra]
 noindex = true

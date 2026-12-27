@@ -1,6 +1,6 @@
 +++
 title = "BetterTogether: An Interference-Aware Framework for Fine-grained Software Pipelining on Heterogeneous SoCs"
-description = "A scheduling framework that pipelines one application across the CPU cores and GPU of a mobile chip, using a performance model profiled under interference. Best Paper Award, IISWC 2025."
+description = "Pipeline scheduling for heterogeneous SoCs: run one application across the CPU cores and the integrated GPU, using profiles taken under interference. Best Paper Award, IISWC 2025."
 weight = 2
 date = 2025-10-12
 
@@ -23,14 +23,16 @@ rows = [
     { name = "Problem", text = "On a chip where the CPU cores and the GPU share memory, work on one processor changes how fast the others run. Performance models built by profiling each processor alone therefore mispredict pipelines that use all of them at once." },
     { name = "Approach", text = "BetterTogether profiles every stage of an application on every processor while the other processors are also busy. A solver uses that table to find schedules that keep the processors evenly busy, sorts them by predicted latency, and can then measure the top candidates on the device." },
     { name = "Finding", text = "On average, latency predicted this way tracks measured latency more closely than with isolated profiles. The resulting pipelines beat the better of the CPU-only and GPU-only versions in 11 of 12 combinations of application and device." },
-    { name = "Applies to", text = "Streaming applications that split into stages, each with a CPU and a GPU kernel, on chips with unified memory. Schedules are static." },
+    { name = "Applies to", text = "Streaming applications that split into stages, each with a CPU and a GPU kernel, on mobile and edge SoCs with unified memory. Schedules are static, so they do not adapt while the application runs. Discrete GPUs are left to future work." },
+    { name = "Compared with", text = "According to the paper, earlier pipeline schedulers rely on static cost models that do not capture interference. StarPU schedules task graphs dynamically, and MOSCOA searches for static schedules, but neither specifically addresses edge devices with big.LITTLE cores. Earlier studies measured interference on mobile and embedded chips, but not between the stages of one application. Redwood covers only tree traversals." },
     { name = "Tested on", text = "Google Pixel 7a, OnePlus 11, and Jetson Orin Nano (normal and low-power modes), with dense AlexNet, sparse AlexNet, and octree construction. Kernels use OpenMP, Vulkan, and CUDA." },
 ]
 relevant_to = [
-    "Heterogeneous computing across CPU cores and an integrated GPU",
-    "Pipeline parallelism and scheduling on mobile and edge SoCs",
-    "Performance modeling under interference between processors",
-    "Mapping work to big.LITTLE cores",
+    "Running one application on the CPU cores and the integrated GPU at the same time",
+    "Pipeline parallelism and scheduling on heterogeneous mobile and edge SoCs",
+    "Predicting performance when processors that share memory slow each other down",
+    "Mapping the stages of an application to big.LITTLE cores and a GPU",
+    "Vision and neural network workloads on phones and Jetson boards",
 ]
 keywords = [
     "heterogeneous computing",
@@ -38,11 +40,14 @@ keywords = [
     "graphics processing units",
     "integrated GPU",
     "mobile SoC",
+    "heterogeneous SoC",
     "big.LITTLE",
     "software pipelining",
+    "pipeline parallelism",
     "scheduling algorithms",
     "performance modeling",
     "interference",
+    "shared memory contention",
     "multiprocessing systems",
     "unified memory",
     "Vulkan",
