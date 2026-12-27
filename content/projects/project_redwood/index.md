@@ -1,6 +1,6 @@
 +++
 title = "Redwood"
-description = "Tree traversals on shared-memory chips: the CPU walks the tree while the accelerator computes the leaves."
+description = "Tree traversals on chips where the CPU shares memory with an integrated GPU or FPGA: the CPU walks the tree while the accelerator computes the leaves."
 
 [extra]
 noindex = true
