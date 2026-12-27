@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 256 126" aria-hidden="true">
+<text x="0" y="25">Big</text>
+<text x="0" y="54">Mid</text>
+<text x="0" y="83">Little</text>
+<text x="0" y="112">GPU</text>
+<text x="52" y="25" class="quiet">idle</text>
+<text x="52" y="54" class="quiet">idle</text>
+<text x="52" y="83" class="quiet">idle</text>
+<path d="M82 20.5H254" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M82 49.5H254" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M82 78.5H254" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M50 107.5H254" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<rect x="52" y="97" width="100" height="21" rx="3" fill="var(--thumb-accent)"/><text x="102" y="112" class="on-gpu" text-anchor="middle">1</text>
+<rect x="154" y="97" width="100" height="21" rx="3" fill="var(--thumb-accent)"/><text x="204" y="112" class="on-gpu" text-anchor="middle">2</text>
+</svg>

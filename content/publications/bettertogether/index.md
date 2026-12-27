@@ -19,13 +19,26 @@ full_text = true
 
 # Shown above the paper as "At a glance". State only what the paper supports
 [extra.summary]
-rows = [
-    { name = "Problem", text = "On a chip where the CPU cores and the GPU share memory, work on one processor changes how fast the others run. Performance models built by profiling each processor alone therefore mispredict pipelines that use all of them at once." },
-    { name = "Approach", text = "BetterTogether profiles every stage of an application on every processor while the other processors are also busy. A solver uses that table to find schedules that keep the processors evenly busy, sorts them by predicted latency, and can then measure the top candidates on the device." },
-    { name = "Finding", text = "On average, latency predicted this way tracks measured latency more closely than with isolated profiles. The resulting pipelines beat the better of the CPU-only and GPU-only versions in 11 of 12 combinations of application and device." },
-    { name = "Applies to", text = "Streaming applications that split into stages, each with a CPU and a GPU kernel, on mobile and edge SoCs with unified memory. Schedules are static, so they do not adapt while the application runs. Discrete GPUs are left to future work." },
-    { name = "Compared with", text = "According to the paper, earlier pipeline schedulers rely on static cost models that do not capture interference. StarPU schedules task graphs dynamically, and MOSCOA searches for static schedules, but neither specifically addresses edge devices with big.LITTLE cores. Earlier studies measured interference on mobile and embedded chips, but not between the stages of one application. Redwood covers only tree traversals." },
-    { name = "Tested on", text = "Google Pixel 7a, OnePlus 11, and Jetson Orin Nano (normal and low-power modes), with dense AlexNet, sparse AlexNet, and octree construction. Kernels use OpenMP, Vulkan, and CUDA." },
+takeaway = "Runs one application across CPU cores and an integrated GPU at once, on a schedule planned from timings taken while the whole chip is busy."
+story = [
+    { title = "The usual way", figure = "bettertogether-1", text = "One processor runs the whole application, one input after another. The rest sit idle." },
+    { title = "The catch", figure = "bettertogether-2", text = "On a busy Pixel 7a, the CPU cores slow down and the GPU speeds up. A plan built from each processor timed alone (dashed line) goes wrong.", source = "Fig. 8", href = "#fig-8" },
+    { title = "BetterTogether", figure = "bettertogether-3", text = "Time each stage while the other processors are busy, then let a solver find a pipeline that keeps them all working." },
+]
+fits = [
+    "Input that keeps arriving, such as camera frames",
+    "Applications that split into stages, each with a CPU and a GPU version",
+    "Chips where the CPU and the GPU share memory",
+]
+limits = [
+    "The schedule is fixed and does not adapt while the application runs",
+    "Discrete GPUs are left to future work",
+]
+earlier = [
+    { name = "Pipeline schedulers", text = "Rely on static cost models that do not capture interference." },
+    { name = "StarPU, MOSCOA", text = "Schedule task graphs dynamically (StarPU) or search for static schedules (MOSCOA), but do not specifically address edge devices with big.LITTLE cores." },
+    { name = "Interference studies", text = "Measure mobile and embedded chips, but not interference between the stages of one application." },
+    { name = "Redwood", text = "Covers only tree traversals." },
 ]
 relevant_to = [
     "Running one application on the CPU cores and the integrated GPU at the same time",
@@ -35,23 +48,20 @@ relevant_to = [
     "Vision and neural network workloads on phones and Jetson boards",
 ]
 keywords = [
-    "heterogeneous computing",
-    "edge computing",
-    "graphics processing units",
-    "integrated GPU",
-    "mobile SoC",
-    "heterogeneous SoC",
-    "big.LITTLE",
-    "software pipelining",
-    "pipeline parallelism",
-    "scheduling algorithms",
-    "performance modeling",
-    "interference",
-    "shared memory contention",
-    "multiprocessing systems",
-    "unified memory",
-    "Vulkan",
-    "CUDA",
+    { name = "Hardware", terms = ["heterogeneous SoC", "mobile SoC", "edge computing", "integrated GPU", "big.LITTLE", "unified memory", "graphics processing units"] },
+    { name = "Methods", terms = ["heterogeneous computing", "software pipelining", "pipeline parallelism", "scheduling algorithms", "performance modeling", "interference", "shared memory contention", "multiprocessing systems"] },
+    { name = "Code", terms = ["Vulkan", "CUDA", "OpenMP"] },
+]
+
+[extra.summary.tested]
+title = "Faster in 11 of 12 cases"
+note = "Compared with the better of the CPU-only and GPU-only versions. On average, predicted latency also tracks measured latency more closely than with processors profiled alone."
+results = ["AlexNet, dense", "AlexNet, sparse", "Octree"]
+devices = [
+    { name = "Google Pixel 7a", hardware = "Mali-G710 (Vulkan) + Cortex-X1, A78, A55", chip = ["big", "big", "mid", "mid", "little", "little", "little", "little", "gpu"], results = ["Faster", "Faster", "Faster"] },
+    { name = "OnePlus 11", hardware = "Adreno 740 (Vulkan) + Cortex-X3, A715, A710, A510", chip = ["big", "mid", "mid", "mid", "mid", "little", "little", "little", "gpu"], results = ["Faster", "Faster", "Faster"] },
+    { name = "Jetson Orin Nano", hardware = "Ampere GPU (CUDA) + Cortex-A78AE", chip = ["mid", "mid", "mid", "mid", "mid", "mid", "gpu"], results = ["Faster", "Faster", "Faster"] },
+    { name = "Jetson Orin Nano, low power", hardware = "The same chip, with two cores off and lower clocks", chip = ["mid", "mid", "mid", "mid", "gpu"], results = ["Faster", "Faster", "Slower"] },
 ]
 +++
 
