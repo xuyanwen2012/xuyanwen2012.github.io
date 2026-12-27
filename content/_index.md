@@ -20,7 +20,7 @@ selected = ["project_executorch", "project_bettertogether", "project_goldmines",
 <details>
 <summary>Earlier</summary>
 
-- **Apr 2024**: I started a research internship at Mercedes-Benz R&D North America.
+- **Apr 2024**: I started an internship at Mercedes-Benz R&D North America.
 - **Jun 2023**: I gave a virtual talk on Redwood at OSCAR.
 - **May 2023**: I advanced to Ph.D. candidacy.
 - **Apr 2023**: I presented Redwood at ISPASS.
