@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 256 126" aria-hidden="true">
+<rect x="0" y="14" width="74" height="44" rx="3" fill="var(--thumb-dark)"/>
+<text x="37" y="40.5" class="on-big" text-anchor="middle">CPU</text>
+<rect x="168" y="14" width="88" height="44" rx="3" fill="var(--thumb-accent)"/>
+<text x="212" y="40.5" class="on-gpu" text-anchor="middle">Accelerator</text>
+<path d="M78 36H164" stroke="var(--thumb-mark)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="121" y="24" text-anchor="middle">PCIe</text>
+<rect x="88" y="31" width="10" height="10" rx="2" fill="var(--thumb-light)"/>
+<rect x="116" y="31" width="10" height="10" rx="2" fill="var(--thumb-light)"/>
+<rect x="144" y="31" width="10" height="10" rx="2" fill="var(--thumb-light)"/>
+<path d="M37 58V82" stroke="var(--thumb-rule)" stroke-width="1.5"/><rect x="0" y="82" width="74" height="26" rx="3" stroke="var(--thumb-rule)" stroke-width="1.5"/><text x="37" y="99.5" class="quiet" text-anchor="middle">memory</text>
+<path d="M212 58V82" stroke="var(--thumb-rule)" stroke-width="1.5"/><rect x="175" y="82" width="74" height="26" rx="3" stroke="var(--thumb-rule)" stroke-width="1.5"/><text x="212" y="99.5" class="quiet" text-anchor="middle">memory</text>
+</svg>

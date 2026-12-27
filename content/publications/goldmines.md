@@ -14,12 +14,25 @@ arxiv = "2610.17321"
 
 # Shown above the paper as "At a glance". State only what the paper supports
 [extra.summary]
-rows = [
-    { name = "Problem", text = "WebGPU runs the same kernel on GPUs from any vendor, but a kernel tuned for one GPU or browser can run far below its best on another." },
-    { name = "Approach", text = "GPU Goldmines runs tunable kernels in the browser, tries their parameters exhaustively or with a search, and keeps every measurement in one database. The database then picks settings for known devices and matrix sizes, and gives the search a head start on new ones." },
-    { name = "Finding", text = "Matrix multiplication is the most sensitive to tuning: settings moved from one GPU to another keep 77% of the best performance on average. Tuned per device, its kernels are 7.0× faster than those of ONNX Runtime and 1.41× faster than those of llama.cpp (geometric means). Prompt processing (prefill) in llama.cpp becomes 1.48× faster, and decode speed does not change." },
-    { name = "Applies to", text = "LLM inference with WebGPU on consumer devices, mainly the prefill stage of chat workloads. The 7.0× result needs the experimental WebGPU extension for hardware matrix units." },
-    { name = "Tested on", text = "Exhaustive tuning on RTX 5080, RX 7900 XT, Arc B580, and Apple M2, with matrix sizes from Llama 3.2 1B and Qwen3 0.6B." },
+takeaway = "Tunes WebGPU kernels for LLM inference on each GPU and browser, and keeps the measurements so that the next device starts ahead."
+story = [
+    { title = "One kernel, many GPUs", figure = "goldmines-1", text = "WebGPU runs the same kernel on every GPU, but each GPU and browser has its own best settings." },
+    { title = "Measure and keep", figure = "goldmines-2", text = "GPU Goldmines runs in the browser, tries the settings of a kernel, and keeps every measurement in one database." },
+    { title = "Start ahead", figure = "goldmines-3", text = "A search that starts from the database finds good settings in about half as many tries, on average over five GPUs.", source = "Table 5", href = "https://arxiv.org/pdf/2610.17321" },
+]
+fits = [
+    "LLM inference with WebGPU, in the browser or in llama.cpp",
+    "Prompt processing (prefill), most of all for short chat prompts",
+    "GPUs from different vendors, without installing anything",
+]
+limits = [
+    "Decode speed does not change",
+    "The fastest kernels need an experimental WebGPU extension for hardware matrix units",
+]
+earlier = [
+    { name = "OpenTuner, CLTune, Kernel Tuner", text = "Search on the device being tuned, with little ability to carry the results to another device." },
+    { name = "GPTune, CLBlast", text = "Also reuse tuning data across devices, but do not target WebGPU, where the browser and its compiler change performance too." },
+    { name = "nnJIT", text = "Tunes WebGPU kernels at run time, mainly one version of matrix multiplication." },
 ]
 relevant_to = [
     "LLM inference in the browser and on consumer GPUs",
@@ -28,19 +41,21 @@ relevant_to = [
     "Performance portability across GPU vendors and browsers",
 ]
 keywords = [
-    "WebGPU",
-    "WGSL",
-    "LLM inference",
-    "edge inference",
-    "matrix multiplication",
-    "flash attention",
-    "autotuning",
-    "performance portability",
-    "GPU kernels",
-    "cooperative matrix",
-    "subgroups",
-    "llama.cpp",
-    "ONNX Runtime",
+    { name = "Workloads", terms = ["LLM inference", "edge inference", "matrix multiplication", "flash attention", "GPU kernels"] },
+    { name = "Methods", terms = ["autotuning", "performance portability", "cooperative matrix", "subgroups"] },
+    { name = "Code", terms = ["WebGPU", "WGSL", "llama.cpp", "ONNX Runtime"] },
+]
+
+[extra.summary.tested]
+title = "Settings tuned on one GPU lose speed on another"
+note = "Share of its best speed that each GPU reaches in matrix multiplication (Fig. 1). Tuned for each GPU, these kernels are faster than those of ONNX Runtime and llama.cpp, and prefill in llama.cpp gets faster."
+first = "Tuned on"
+results = ["Run on RTX 5080", "Run on RX 7900 XT", "Run on Arc B580", "Run on Apple M2"]
+devices = [
+    { name = "RTX 5080", hardware = "NVIDIA, discrete", results = ["100%", "92%", "71%", "68%"] },
+    { name = "RX 7900 XT", hardware = "AMD, discrete", results = ["93%", "100%", "79%", "75%"] },
+    { name = "Arc B580", hardware = "Intel, discrete", results = ["76%", "84%", "100%", "78%"] },
+    { name = "Apple M2", hardware = "Apple, integrated", results = ["66%", "71%", "71%", "100%"] },
 ]
 +++
 

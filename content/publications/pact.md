@@ -15,12 +15,23 @@ poster = "/publications/pdf-pact-poster.pdf"
 
 # Shown above the paper as "At a glance". State only what the paper supports
 [extra.summary]
-rows = [
-    { name = "Problem", text = "Many applications use only one processor of a chip. Using all of them means splitting the application in a way that suits each processor and each device." },
-    { name = "Approach", text = "REDwood splits tree applications in two: the CPU traverses the tree and the GPU computes the reductions at the leaf nodes. The leaf node size balances the two sides, double buffering lets them run in parallel, and lightweight coroutines keep the CPU busy while it waits for a reduction." },
-    { name = "Finding", text = "In preliminary results, the best speedups over sequential CPU versions are 8.46× for nearest neighbor with Euclidean distance, 3.88× with Manhattan distance, and 2.56× for Barnes-Hut, each at a different leaf node size." },
-    { name = "Applies to", text = "Applications that repeatedly traverse a spatial tree and reduce the data at its nodes, on chips with a CPU and an integrated GPU." },
-    { name = "Tested on", text = "Jetson Nano (128-core Maxwell GPU, quad-core Arm Cortex-A57) with C++ and CUDA, on 1 million uniformly distributed particles. The 2023 ISPASS paper extends this work to nine applications and five systems." },
+takeaway = "Splits tree applications between the CPU and the GPU of one chip, with three techniques that keep both sides busy."
+story = [
+    { title = "Adjustable leaves", figure = "pact-1", text = "Small leaves mean more traversal for the CPU. Big leaves mean more reduction for the GPU. The leaf size balances the two." },
+    { title = "Double buffering", figure = "pact-2", text = "The CPU fills one buffer while the GPU reduces the other. Then they swap, so both work at the same time." },
+    { title = "Coroutines", figure = "pact-3", text = "When a traversal has to wait for a reduction, the CPU switches to another one instead of stalling." },
+]
+fits = [
+    "Applications that traverse a spatial tree many times and reduce the data at its nodes",
+    "Chips with a CPU and an integrated GPU",
+]
+limits = [
+    "Preliminary results: three applications on one board",
+    "The ISPASS 2023 paper, Redwood, extends this to nine applications and five systems",
+]
+earlier = [
+    { name = "Graph algorithms", text = "Have also been split between a CPU and a GPU. This work does the same for tree traversals with reductions." },
+    { name = "Treelogy", text = "A benchmark suite for tree traversals, and a source of applications to add." },
 ]
 relevant_to = [
     "Splitting work between a CPU and an integrated GPU",
@@ -28,16 +39,22 @@ relevant_to = [
     "Barnes-Hut and nearest neighbor search on embedded GPUs",
 ]
 keywords = [
-    "heterogeneous computing",
-    "integrated GPU",
-    "tree traversal",
-    "parallel reduction",
-    "Barnes-Hut",
-    "nearest neighbor",
-    "coroutines",
-    "double buffering",
-    "CUDA",
-    "Jetson Nano",
+    { name = "Hardware", terms = ["integrated GPU", "Jetson Nano"] },
+    { name = "Workloads", terms = ["tree traversal", "parallel reduction", "Barnes-Hut", "nearest neighbor"] },
+    { name = "Methods", terms = ["heterogeneous computing", "coroutines", "double buffering"] },
+    { name = "Code", terms = ["CUDA"] },
+]
+
+[extra.summary.tested]
+title = "Each application has its own best leaf size"
+note = "Tested on a Jetson Nano (Maxwell GPU with CUDA, Cortex-A57 CPU), with 1 million particles. Leaf size is on a log scale. Results are compared with a sequential CPU version."
+first = "Application"
+scale = "Best leaf size"
+results = ["With the GPU"]
+devices = [
+    { name = "Barnes-Hut", hardware = "Particle simulation", scale = { at = 43, text = "128" }, results = ["Faster"] },
+    { name = "Nearest neighbor", hardware = "Euclidean distance", scale = { at = 71, text = "512" }, results = ["Faster"] },
+    { name = "Nearest neighbor", hardware = "Manhattan distance", scale = { at = 86, text = "1024" }, results = ["Faster"] },
 ]
 +++
 
