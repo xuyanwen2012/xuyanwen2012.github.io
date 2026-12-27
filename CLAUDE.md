@@ -81,7 +81,7 @@ Set `noindex = true` in `[extra]` on pages that only feed a list or card view an
 
 ### Static assets
 
-`static/` contains site-wide images, PDFs (publications, CV), and `processed_images/`. Project images are co-located with their content in `content/projects/*/`. Images referenced in templates are auto-processed by Zola's `resize_image()` into WebP.
+`static/` contains site-wide images, PDFs (publications, CV), and `processed_images/`. IEEE papers are the accepted version, never the file from IEEE Xplore, and their first page carries the IEEE copyright notice and the DOI ([IEEE rules](https://conferences.ieeeauthorcenter.ieee.org/get-published/post-your-paper/)). Add these on top of the PDF without changing the paper. Project images are co-located with their content in `content/projects/*/`. Images referenced in templates are auto-processed by Zola's `resize_image()` into WebP.
 
 ## Config
 
