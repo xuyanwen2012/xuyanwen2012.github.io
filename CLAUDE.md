@@ -35,6 +35,8 @@ All content lives in `content/` as Markdown files with TOML frontmatter (`+++` d
 - `projects/` — one directory per project. Its frontmatter is the single source for the entry shown on the homepage, Research, and Projects. `_index.md` groups them in `[[extra.groups]]`; `compact = true` gives one line per project without a thumbnail
 
   Keep entries to one or two sentences and links: no long explanations, headline metrics, or commit counts
+
+  A project with a page of its own (DECADES, ExecuTorch) links to it first, as "My part". A paper with its full text on the site is linked first as "Read online", with the file as "PDF". On the ExecuTorch page, list a pull request as merged only after checking it upstream
 - `publications/` — structured publication entries, sorted by `weight`. Frontmatter has `authors` (full names in the published order; the list shows initials), `venue`, `year`, `pdf`, `doi` (the bare DOI, checked on Crossref), etc. The body is short: the abstract copied verbatim from the paper, then `## Cite` with BibTeX. A paper without an abstract quotes its introduction instead, under a heading that says so
 
   A paper can carry its full text instead: make it a page bundle (`bettertogether/index.md` with its figures beside it, same URL) and set `full_text = true`. The template then adds the IEEE notice, which IEEE requires on the accepted version, and a table of contents. The text, numbers, and figures follow the paper exactly, including its mistakes; ask Yanwen before correcting anything. Keep the paper's section numbers, and the ids that cross-references link to (`sec-iii-c`, `fig-5`, `tab-iv`, `eq-c1`, `ref-18`). Equations are MathML, made with `pandoc --mathml`

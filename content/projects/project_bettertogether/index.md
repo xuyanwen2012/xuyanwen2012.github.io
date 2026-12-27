@@ -9,7 +9,8 @@ venue = "IISWC 2025"
 award = "Best Paper Award"
 award_url = "https://iiswc.org/iiswc2025/"
 links = [
-    { name = "Paper", url = "/publications/pdf-iiswc.pdf" },
+    { name = "Read online", url = "/publications/bettertogether/" },
+    { name = "PDF", url = "/publications/pdf-iiswc.pdf" },
     { name = "Slides", url = "/publications/pdf-iiswc-slides.pdf" },
     { name = "Code", url = "https://github.com/ucsc-redwood/better-together" },
 ]
