@@ -1,6 +1,6 @@
 +++
 title = "Redwood: Flexible and Portable Heterogeneous Tree Traversal Workloads"
-description = "A framework and benchmark suite for tree traversals on shared-memory chips with CUDA, SYCL, and FPGA backends: the CPU walks the tree while the accelerator computes the leaves."
+description = "Tree traversal on chips where the CPU shares memory with an integrated GPU or FPGA: the CPU walks the tree while the accelerator computes the leaves. A framework and nine benchmarks."
 weight = 3
 date = 2023-04-23
 
@@ -23,12 +23,14 @@ rows = [
     { name = "Approach", text = "In tree traversal applications, the CPU walks the tree while the accelerator computes the leaf nodes, and the leaf node size sets how much work goes to each side. Redwood is a framework built on this split, and Grove is a suite of nine benchmarks written with it: Barnes-Hut, nearest neighbor, and k-nearest neighbor with three kernels each." },
     { name = "Finding", text = "The best leaf node size differs across devices and applications, and is on average 4.33× larger with the accelerator than on the CPU alone. With each side at its best size, the heterogeneous versions are up to 13.53× faster than a sequential CPU version, with a geometric mean of 3.01×. Some cases slow down, such as k-nearest neighbor on the Intel i5." },
     { name = "Applies to", text = "Tree traversals that do most of their computation at the leaf nodes, on chips where the CPU and the accelerator share memory. The time to build the tree is not included." },
+    { name = "Compared with", text = "According to the paper, earlier tree traversal work targets one type of processor: a CPU, a discrete GPU, or a discrete FPGA. Adaptive schedulers split identical tasks between the CPU and the GPU, while Redwood gives each side the part it computes efficiently. An earlier Fast Multipole Method also puts the traversal on the CPU and the node computations on the GPU, but its split is not adjustable." },
     { name = "Tested on", text = "Jetson Nano and Jetson Xavier (CUDA), Intel i7-9700K and i5-10210U with integrated graphics (SYCL), and Duet, a CPU-FPGA system evaluated in simulation (HLS)." },
 ]
 relevant_to = [
-    "Heterogeneous computing on chips with shared memory",
-    "Tree traversal on GPUs and FPGAs: Barnes-Hut and nearest neighbor search",
-    "Benchmark suites for CPU-GPU and CPU-FPGA systems",
+    "Splitting work between a CPU and an integrated GPU or FPGA that share memory",
+    "Accelerating Barnes-Hut and nearest neighbor search on k-d trees and octrees",
+    "Irregular memory accesses, which CPUs handle better than GPUs",
+    "Benchmark suites for shared-memory CPU-GPU and CPU-FPGA systems",
     "Performance portability across CUDA, SYCL, and HLS",
 ]
 keywords = [
@@ -36,12 +38,15 @@ keywords = [
     "shared memory heterogeneous systems",
     "benchmarks",
     "tree traversals",
+    "irregular workloads",
     "GPUs",
     "FPGAs",
     "integrated GPU",
+    "heterogeneous SoC",
     "unified memory",
     "Barnes-Hut",
     "k-nearest neighbors",
+    "nearest neighbor search",
     "k-d tree",
     "octree",
     "CUDA",
