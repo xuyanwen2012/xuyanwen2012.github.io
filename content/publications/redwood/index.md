@@ -18,13 +18,24 @@ full_text = true
 
 # Shown above the paper as "At a glance". State only what the paper supports
 [extra.summary]
-rows = [
-    { name = "Problem", text = "Chips whose CPU shares memory with a GPU or FPGA are common, but an application has to be split between the processors, and the best split differs from one device to the next. Devices also need different programming front ends." },
-    { name = "Approach", text = "In tree traversal applications, the CPU walks the tree while the accelerator computes the leaf nodes, and the leaf node size sets how much work goes to each side. Redwood is a framework built on this split, and Grove is a suite of nine benchmarks written with it: Barnes-Hut, nearest neighbor, and k-nearest neighbor with three kernels each." },
-    { name = "Finding", text = "The best leaf node size differs across devices and applications, and is on average 4.33× larger with the accelerator than on the CPU alone. With each side at its best size, the heterogeneous versions are up to 13.53× faster than a sequential CPU version, with a geometric mean of 3.01×. Some cases slow down, such as k-nearest neighbor on the Intel i5." },
-    { name = "Applies to", text = "Tree traversals that do most of their computation at the leaf nodes, on chips where the CPU and the accelerator share memory. The time to build the tree is not included." },
-    { name = "Compared with", text = "According to the paper, earlier tree traversal work targets one type of processor: a CPU, a discrete GPU, or a discrete FPGA. Adaptive schedulers split identical tasks between the CPU and the GPU, while Redwood gives each side the part it computes efficiently. An earlier Fast Multipole Method also puts the traversal on the CPU and the node computations on the GPU, but its split is not adjustable." },
-    { name = "Tested on", text = "Jetson Nano and Jetson Xavier (CUDA), Intel i7-9700K and i5-10210U with integrated graphics (SYCL), and Duet, a CPU-FPGA system evaluated in simulation (HLS)." },
+takeaway = "Splits tree traversal on shared-memory chips: the CPU walks the tree, the GPU or FPGA computes the leaves, and the leaf size sets the balance."
+story = [
+    { title = "One traversal, two jobs", figure = "redwood-1", text = "Walking jumps around memory, which suits a CPU. Computing repeats the same math on many points, which suits a GPU or an FPGA." },
+    { title = "Small leaves", figure = "redwood-2", text = "A deep tree: more steps to walk, fewer points to compute. More of the work stays on the CPU." },
+    { title = "Big leaves", figure = "redwood-3", text = "A shallow tree: fewer steps, more points. More of the work moves to the accelerator, whose best leaf is on average larger than the one for a CPU alone." },
+]
+fits = [
+    "Tree traversals that do most of their computation at the leaves",
+    "Chips where the CPU shares memory with a GPU or an FPGA",
+]
+limits = [
+    "The time to build the tree is not included",
+    "Meant as a benchmark suite, not as the fastest implementation",
+]
+earlier = [
+    { name = "Tree traversal work", text = "Targets one type of processor: a CPU, a discrete GPU, or a discrete FPGA." },
+    { name = "Adaptive schedulers", text = "Split identical tasks between the CPU and the GPU, while Redwood gives each side the part it computes efficiently." },
+    { name = "Fast Multipole Method", text = "An earlier version also puts the traversal on the CPU and the node computations on the GPU, but its split is not adjustable." },
 ]
 relevant_to = [
     "Splitting work between a CPU and an integrated GPU or FPGA that share memory",
@@ -34,24 +45,22 @@ relevant_to = [
     "Performance portability across CUDA, SYCL, and HLS",
 ]
 keywords = [
-    "heterogeneous computing",
-    "shared memory heterogeneous systems",
-    "benchmarks",
-    "tree traversals",
-    "irregular workloads",
-    "GPUs",
-    "FPGAs",
-    "integrated GPU",
-    "heterogeneous SoC",
-    "unified memory",
-    "Barnes-Hut",
-    "k-nearest neighbors",
-    "nearest neighbor search",
-    "k-d tree",
-    "octree",
-    "CUDA",
-    "SYCL",
-    "high-level synthesis",
+    { name = "Hardware", terms = ["shared memory heterogeneous systems", "heterogeneous SoC", "integrated GPU", "GPUs", "FPGAs", "unified memory"] },
+    { name = "Workloads", terms = ["heterogeneous computing", "benchmarks", "irregular workloads", "tree traversals", "k-d tree", "octree", "Barnes-Hut", "nearest neighbor search", "k-nearest neighbors"] },
+    { name = "Code", terms = ["CUDA", "SYCL", "high-level synthesis"] },
+]
+
+[extra.summary.tested]
+title = "The best leaf size depends on the chip"
+note = "Blocks show the relative strength of the CPU (blue) and the accelerator (orange). Leaf size is an average over nine benchmarks, on a log scale. Results are compared with a sequential CPU version, with three kernels per workload."
+scale = "Best leaf size"
+results = ["Barnes-Hut", "Nearest neighbor", "k-nearest neighbors"]
+devices = [
+    { name = "Intel i5-10210U", hardware = "UHD Graphics 620 (SYCL)", chip = ["cpu-l", "acc-s"], scale = { at = 37, text = "117" }, results = ["Faster", "2 of 3 faster", "Slower"] },
+    { name = "Intel i7-9700K", hardware = "UHD Graphics 630 (SYCL)", chip = ["cpu-l", "acc-s"], scale = { at = 40, text = "128" }, results = ["Faster", "2 of 3 faster", "Faster"] },
+    { name = "Jetson Nano", hardware = "Maxwell GPU (CUDA) + Cortex-A57", chip = ["cpu-s", "acc-l"], scale = { at = 67, text = "327" }, results = ["Faster", "Faster", "Faster"] },
+    { name = "Duet", hardware = "FPGA (HLS) + RISC-V, simulated", chip = ["cpu-s", "acc-l"], scale = { at = 69, text = "355" }, results = ["Faster", "Faster", "Faster"] },
+    { name = "Jetson Xavier", hardware = "Volta GPU (CUDA) + Carmel ARMv8.2", chip = ["cpu-s", "acc-l"], scale = { at = 79, text = "498" }, results = ["Faster", "Faster", "Faster"] },
 ]
 +++
 

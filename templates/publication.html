@@ -42,36 +42,7 @@
       {{ <pub.links extra={page.extra} cite={true} /> }}
       <script defer src="{{ get_url(path='js/cite.js') }}"></script>
       {% if page.extra?.summary %}
-        {# Written for this site, so the label keeps it apart from the paper's own text #}
-        {% set summary = page.extra.summary %}
-        <section class="paper-summary" aria-labelledby="at-a-glance">
-          <h2 id="at-a-glance">At a glance</h2>
-          <p class="paper-summary-note">
-            A summary written for this website, not part of the paper.
-          </p>
-          <dl>
-            {% for row in summary.rows %}
-              <div>
-                <dt>{{ row.name }}</dt>
-                <dd>{{ row.text }}</dd>
-              </div>
-            {% endfor %}
-            <div>
-              <dt>Relevant to</dt>
-              <dd>
-                <ul>
-                  {% for topic in summary.relevant_to %}
-                    <li>{{ topic }}</li>
-                  {% endfor %}
-                </ul>
-              </dd>
-            </div>
-            <div>
-              <dt>Keywords</dt>
-              <dd>{{ summary.keywords | join(sep=", ") }}</dd>
-            </div>
-          </dl>
-        </section>
+        {{ <glance.block summary={page.extra.summary} /> }}
       {% endif %}
       {% if page.extra?.full_text %}
         {# IEEE lets authors post the accepted version with this notice and a link to the published one #}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 256 126" aria-hidden="true">
+<text x="0" y="25">Big</text>
+<text x="0" y="54">Mid</text>
+<text x="0" y="83">Little</text>
+<text x="0" y="112">GPU</text>
+<rect x="52" y="10" width="144.2" height="21" rx="3" fill="var(--thumb-dark)"/>
+<text x="203.2" y="25" class="quiet">slower</text>
+<rect x="52" y="39" width="125" height="21" rx="3" fill="var(--thumb-edge)"/>
+<text x="184" y="54" class="quiet">slower</text>
+<rect x="52" y="68" width="145.3" height="21" rx="3" fill="var(--thumb-light)"/>
+<text x="204.3" y="83" class="quiet">slower</text>
+<rect x="52" y="97" width="89.8" height="21" rx="3" fill="var(--thumb-accent)"/>
+<text x="163" y="112" class="quiet">faster</text>
+<path d="M156 3V125" stroke="var(--text-0)" stroke-width="1.5" stroke-dasharray="4 3"/>
+</svg>
