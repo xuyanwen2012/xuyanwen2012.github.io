@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 256 126" aria-hidden="true">
+<text x="0" y="18">CPU</text>
+<rect x="36" y="4" width="53" height="19" rx="3" fill="var(--thumb-dark)"/><text x="62.5" y="18" class="on-big" text-anchor="middle">1</text>
+<rect x="91.75" y="4.75" width="51.5" height="17.5" rx="3" stroke="var(--thumb-rule)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="117.5" y="17.5" class="quiet" text-anchor="middle">wait</text>
+<rect x="146" y="4" width="53" height="19" rx="3" fill="var(--thumb-dark)"/><text x="172.5" y="18" class="on-big" text-anchor="middle">1</text>
+<rect x="201.75" y="4.75" width="51.5" height="17.5" rx="3" stroke="var(--thumb-rule)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="227.5" y="17.5" class="quiet" text-anchor="middle">wait</text>
+<text x="0" y="41">GPU</text>
+<rect x="36.75" y="27.75" width="51.5" height="17.5" rx="3" stroke="var(--thumb-rule)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="62.5" y="40.5" class="quiet" text-anchor="middle">wait</text>
+<rect x="91" y="27" width="53" height="19" rx="3" fill="var(--thumb-accent)"/><text x="117.5" y="41" class="on-gpu" text-anchor="middle">1</text>
+<rect x="146.75" y="27.75" width="51.5" height="17.5" rx="3" stroke="var(--thumb-rule)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="172.5" y="40.5" class="quiet" text-anchor="middle">wait</text>
+<rect x="201" y="27" width="53" height="19" rx="3" fill="var(--thumb-accent)"/><text x="227.5" y="41" class="on-gpu" text-anchor="middle">1</text>
+<text x="0" y="89">CPU</text>
+<rect x="36" y="75" width="53" height="19" rx="3" fill="var(--thumb-dark)"/><text x="62.5" y="89" class="on-big" text-anchor="middle">1</text>
+<rect x="91" y="75" width="53" height="19" rx="3" fill="var(--thumb-dark)"/><text x="117.5" y="89" class="on-big" text-anchor="middle">2</text>
+<rect x="146" y="75" width="53" height="19" rx="3" fill="var(--thumb-dark)"/><text x="172.5" y="89" class="on-big" text-anchor="middle">1</text>
+<rect x="201" y="75" width="53" height="19" rx="3" fill="var(--thumb-dark)"/><text x="227.5" y="89" class="on-big" text-anchor="middle">2</text>
+<text x="0" y="112">GPU</text>
+<rect x="36.75" y="98.75" width="51.5" height="17.5" rx="3" stroke="var(--thumb-rule)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="62.5" y="111.5" class="quiet" text-anchor="middle">wait</text>
+<rect x="91" y="98" width="53" height="19" rx="3" fill="var(--thumb-accent)"/><text x="117.5" y="112" class="on-gpu" text-anchor="middle">1</text>
+<rect x="146" y="98" width="53" height="19" rx="3" fill="var(--thumb-accent)"/><text x="172.5" y="112" class="on-gpu" text-anchor="middle">2</text>
+<rect x="201" y="98" width="53" height="19" rx="3" fill="var(--thumb-accent)"/><text x="227.5" y="112" class="on-gpu" text-anchor="middle">1</text>
+</svg>

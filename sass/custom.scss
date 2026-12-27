@@ -35,6 +35,7 @@ html:root.light {
   --mark-best: #dbe4ff;
   --good: #1a7f4b;
   --good-bg: #d9f0e3;
+  --heat: #f3c08d;
 }
 
 html:root.dark {
@@ -61,6 +62,7 @@ html:root.dark {
   --mark-best: #26365f;
   --good: #6fcf97;
   --good-bg: #1d3f2d;
+  --heat: #8a5524;
 }
 
 // -----------------------------------------------------------------------------
@@ -627,28 +629,6 @@ summary {
   }
 }
 
-// Four pages still use rows of text
-.glance-rows {
-  font-size: 0.95rem;
-  line-height: 1.5;
-
-  > div {
-    display: grid;
-    grid-template-columns: 6.5rem minmax(0, 1fr);
-    gap: 0.1rem 1rem;
-    margin-top: 0.7rem;
-  }
-
-  dt {
-    color: var(--text-1);
-  }
-
-  .pub-page .paper-summary & ul {
-    padding-left: 1.1rem;
-    list-style: disc;
-  }
-}
-
 .pub-page .paper-summary .glance-takeaway {
   margin-top: 0.9rem;
   font-size: 1.25rem;
@@ -709,7 +689,7 @@ summary {
   }
 }
 
-.paper .glance-tested {
+.pub-page .glance-tested {
   width: 100%;
   margin-top: 1.6rem;
 
@@ -742,7 +722,13 @@ summary {
     vertical-align: bottom;
   }
 
+  td {
+    font-size: 0.9rem;
+  }
+
   tbody th {
+    color: var(--text-0);
+    font-size: 0.9rem;
     font-weight: 700;
     line-height: 1.35;
 
@@ -785,6 +771,16 @@ summary {
     }
   }
 
+  // 100% is the strongest tint, 60% is none
+  .heat span {
+    background: color-mix(
+      in srgb,
+      var(--heat) calc((var(--level) - 60%) * 2.5),
+      var(--bg-1)
+    );
+    font-variant-numeric: tabular-nums;
+  }
+
   // The number sits on its place along the scale
   .scale {
     min-width: 9rem;
@@ -823,9 +819,62 @@ summary {
   }
 }
 
+// Two values on one scale: blue for the CPU alone, orange with the accelerator
+.pub-page .glance-tested .change {
+  width: 45%;
+
+  span {
+    --start: calc(2.2rem + var(--from) * 0.7);
+    --end: calc(2.2rem + var(--at) * 0.7);
+
+    padding: 0;
+
+    &::before {
+      left: var(--start);
+      width: calc(var(--end) - var(--start));
+      border-color: var(--thumb-rule);
+    }
+
+    &::after {
+      left: var(--end);
+    }
+  }
+
+  b {
+    position: absolute;
+    font-weight: 400;
+
+    &:first-child {
+      right: calc(100% - var(--start) + 0.7rem);
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: calc(-0.7rem - 5px);
+        z-index: 1;
+        width: 10px;
+        height: 10px;
+        margin-top: -5px;
+        border-radius: 50%;
+        background: var(--thumb-dark);
+      }
+    }
+
+    &:last-child {
+      left: calc(var(--end) + 0.7rem);
+    }
+  }
+
+  i {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
 // The chip above the name, and no scale: there is no room for them beside the results
 @media (max-width: 760px) {
-  .paper .glance-tested {
+  .pub-page .glance-tested {
     display: table;
 
     :is(th, td) {
@@ -876,12 +925,31 @@ summary {
         }
       }
     }
+
+    // The change as text: "3 to 512"
+    .change {
+      width: auto;
+      padding-right: 0.5rem;
+
+      :is(b, i) {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        font-style: normal;
+        clip-path: none;
+      }
+
+      b:first-child::after {
+        content: none;
+      }
+    }
   }
 }
 
 // The smallest phones scroll the table sideways
 @media (max-width: 350px) {
-  .paper .glance-tested {
+  .pub-page .glance-tested {
     display: block;
     overflow-x: auto;
   }
@@ -1614,13 +1682,8 @@ details.paper-toc {
     padding: 1rem;
   }
 
-  .glance-rows > div,
   .glance-more dl > div {
     grid-template-columns: 1fr;
-  }
-
-  .glance-rows dt {
-    font-weight: 700;
   }
 
   .glance-fit {

@@ -16,12 +16,23 @@ video = "https://youtu.be/Ebvd9IFk1g8"
 
 # Shown above the paper as "At a glance". State only what the paper supports
 [extra.summary]
-rows = [
-    { name = "Problem", text = "Offloading whole tasks to a separate accelerator adds data transfer and launch costs, a poor fit for applications whose processors have to interact often." },
-    { name = "Approach", text = "Tree applications from the Grove benchmark suite run on Duet, an open-source architecture that attaches small FPGAs to the cache-coherent network of a multicore CPU. The CPU traverses the tree and the FPGA computes the leaf nodes." },
-    { name = "Finding", text = "The nine applications run up to 13.53× faster than sequential CPU versions, with a geometric mean of 6.43×. The best leaf node size is on average about 18× larger with the FPGA than on the CPU alone." },
-    { name = "Applies to", text = "Applications that combine tree traversal with computation at the leaf nodes, on systems where an accelerator shares coherent memory with the CPU." },
-    { name = "Tested on", text = "Gem5-Duet, a cycle-level simulator, with the CPU at 1.5 GHz and the FPGA at 333 MHz. Not measured on a chip." },
+takeaway = "Runs tree traversal on Duet, an open-source design where CPU cores and small FPGAs share one cache-coherent network."
+story = [
+    { title = "The usual way", figure = "oscar-1", text = "A separate accelerator takes nearly all the work. Moving data over PCIe and launching kernels makes frequent interaction costly." },
+    { title = "Duet", figure = "oscar-2", text = "Embedded FPGAs sit on the same network as the CPU cores and share coherent memory, so starting one takes only a few register accesses." },
+    { title = "A workload that fits", figure = "oscar-3", text = "Tree traversal needs that interaction: the CPU handles irregular memory accesses, and the FPGA handles regular computation at the leaves." },
+]
+fits = [
+    "Applications that combine tree traversal with computation at the leaves",
+    "Systems where an accelerator shares coherent memory with the CPU",
+    "Architecture studies that need real workloads on open-source hardware",
+]
+limits = [
+    "Simulated with Gem5-Duet, a cycle-level model, and not measured on a chip",
+]
+earlier = [
+    { name = "Discrete accelerators", text = "Take nearly all the computation, at the cost of PCIe transfers and kernel launches." },
+    { name = "CPU-GPU chips", text = "Nvidia Tegra and Intel chips were evaluated in the Redwood paper. Launching a kernel on them costs more than starting an FPGA in Duet." },
 ]
 relevant_to = [
     "Cache-coherent CPU-FPGA architectures",
@@ -30,19 +41,21 @@ relevant_to = [
     "Accelerating Barnes-Hut and nearest neighbor search",
 ]
 keywords = [
-    "heterogeneous computing",
-    "shared memory",
-    "CPU-FPGA",
-    "embedded FPGA",
-    "cache coherence",
-    "open-source hardware",
-    "Duet",
-    "gem5",
-    "tree traversal",
-    "Barnes-Hut",
-    "k-nearest neighbors",
-    "high-level synthesis",
-    "benchmarks",
+    { name = "Hardware", terms = ["CPU-FPGA", "embedded FPGA", "shared memory", "cache coherence", "open-source hardware", "Duet"] },
+    { name = "Workloads", terms = ["heterogeneous computing", "tree traversal", "Barnes-Hut", "k-nearest neighbors", "benchmarks"] },
+    { name = "Code", terms = ["high-level synthesis", "gem5"] },
+]
+
+[extra.summary.tested]
+title = "The FPGA works best with much bigger leaves"
+note = "Best leaf size for the CPU alone (left) and with the FPGA (right), averaged over three kernels, on a log scale. Results are compared with a sequential CPU version."
+first = "Workload"
+scale = "Best leaf size"
+results = ["With the FPGA"]
+devices = [
+    { name = "Barnes-Hut", hardware = "Gravity, Gaussian, top hat", scale = { from = 8, from_text = "3", at = 89, text = "512" }, results = ["Faster"] },
+    { name = "Nearest neighbor", hardware = "Euclidean, Manhattan, Chebyshev", scale = { from = 42, from_text = "27", at = 86, text = "427" }, results = ["Faster"] },
+    { name = "k-nearest neighbors", hardware = "Euclidean, Manhattan, Chebyshev", scale = { from = 42, from_text = "27", at = 67, text = "128" }, results = ["Faster"] },
 ]
 +++
 

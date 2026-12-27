@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 256 126" aria-hidden="true">
+<path d="M176 12L136 46" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M136 46L116 80" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M136 46L156 80" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M216 46L236 80" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M176 12L216 46" stroke="var(--thumb-dark)" stroke-width="3"/>
+<path d="M216 46L196 80" stroke="var(--thumb-dark)" stroke-width="3"/>
+<circle cx="176" cy="12" r="5" fill="var(--thumb-dark)"/>
+<circle cx="136" cy="46" r="5" fill="var(--thumb-rule)"/>
+<circle cx="216" cy="46" r="5" fill="var(--thumb-dark)"/>
+<circle cx="116" cy="80" r="5" fill="var(--thumb-rule)"/>
+<circle cx="156" cy="80" r="5" fill="var(--thumb-rule)"/>
+<circle cx="196" cy="80" r="5" fill="var(--thumb-dark)"/>
+<circle cx="236" cy="80" r="5" fill="var(--thumb-rule)"/>
+<rect x="106.9" y="89" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="113.5" y="89" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="120.1" y="89" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="106.9" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="113.5" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="120.1" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="106.9" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="113.5" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="120.1" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="146.9" y="89" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="153.5" y="89" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="160.1" y="89" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="146.9" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="153.5" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="160.1" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="146.9" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="153.5" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="160.1" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="186.9" y="89" width="5" height="5" rx="1" fill="var(--thumb-accent)"/>
+<rect x="193.5" y="89" width="5" height="5" rx="1" fill="var(--thumb-accent)"/>
+<rect x="200.1" y="89" width="5" height="5" rx="1" fill="var(--thumb-accent)"/>
+<rect x="186.9" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-accent)"/>
+<rect x="193.5" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-accent)"/>
+<rect x="200.1" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-accent)"/>
+<rect x="186.9" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-accent)"/>
+<rect x="193.5" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-accent)"/>
+<rect x="200.1" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-accent)"/>
+<rect x="226.9" y="89" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="233.5" y="89" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="240.1" y="89" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="226.9" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="233.5" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="240.1" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="226.9" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="233.5" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="240.1" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<text x="0" y="16">Walk</text>
+<text x="0" y="33" class="quiet">CPU</text>
+<text x="0" y="95">Compute</text>
+<text x="0" y="112" class="quiet">FPGA</text>
+</svg>

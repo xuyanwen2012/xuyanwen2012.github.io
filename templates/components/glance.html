@@ -7,97 +7,72 @@
         A summary written for this website, not part of the paper.
       </p>
     </header>
-    {% if summary?.takeaway %}
-      <p class="glance-takeaway">{{ summary.takeaway }}</p>
-      <ol class="glance-story">
-        {% for step in summary.story %}
-          <li>
-            <h3>{{ step.title }}</h3>
-            {{ load_data(path="glance/" ~ step.figure ~ ".svg", format="plain") | safe }}
-            <p>
-              {{ step.text }}
-              {% if step?.source %}
-                <a href="{{ step.href }}">{{ step.source }}</a>
-              {% endif %}
-            </p>
-          </li>
-        {% endfor %}
-      </ol>
-      {{ <glance.tested tested={summary.tested} /> }}
-      <div class="glance-fit">
-        <div>
-          <h3>Works for</h3>
-          <ul class="yes">
-            {% for item in summary.fits %}
-              <li>{{ item }}</li>
-            {% endfor %}
-          </ul>
-        </div>
-        <div>
-          <h3>Limits</h3>
-          <ul class="no">
-            {% for item in summary.limits %}
-              <li>{{ item }}</li>
-            {% endfor %}
-          </ul>
-        </div>
-      </div>
-      <dl class="glance-tags">
-        {% for group in summary.keywords %}
-          <div>
-            <dt>{{ group.name }}</dt>
-            <dd>
-              <ul>
-                {% for term in group.terms %}
-                  <li>{{ term }}</li>
-                {% endfor %}
-              </ul>
-            </dd>
-          </div>
-        {% endfor %}
-      </dl>
-      <details class="glance-more">
-        <summary>Related topics and earlier work</summary>
-        <h3>Relevant to</h3>
-        <ul>
-          {% for topic in summary.relevant_to %}
-            <li>{{ topic }}</li>
+    <p class="glance-takeaway">{{ summary.takeaway }}</p>
+    <ol class="glance-story">
+      {% for step in summary.story %}
+        <li>
+          <h3>{{ step.title }}</h3>
+          {{ load_data(path="glance/" ~ step.figure ~ ".svg", format="plain") | safe }}
+          <p>
+            {{ step.text }}
+            {% if step?.source %}
+              <a href="{{ step.href }}">{{ step.source }}</a>
+            {% endif %}
+          </p>
+        </li>
+      {% endfor %}
+    </ol>
+    {{ <glance.tested tested={summary.tested} /> }}
+    <div class="glance-fit">
+      <div>
+        <h3>Works for</h3>
+        <ul class="yes">
+          {% for item in summary.fits %}
+            <li>{{ item }}</li>
           {% endfor %}
         </ul>
-        <h3>Earlier work, according to the paper</h3>
-        <dl>
-          {% for work in summary.earlier %}
-            <div>
-              <dt>{{ work.name }}</dt>
-              <dd>{{ work.text }}</dd>
-            </div>
+      </div>
+      <div>
+        <h3>Limits</h3>
+        <ul class="no">
+          {% for item in summary.limits %}
+            <li>{{ item }}</li>
           {% endfor %}
-        </dl>
-      </details>
-    {% else %}
-      <dl class="glance-rows">
-        {% for row in summary.rows %}
-          <div>
-            <dt>{{ row.name }}</dt>
-            <dd>{{ row.text }}</dd>
-          </div>
-        {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <dl class="glance-tags">
+      {% for group in summary.keywords %}
         <div>
-          <dt>Relevant to</dt>
+          <dt>{{ group.name }}</dt>
           <dd>
             <ul>
-              {% for topic in summary.relevant_to %}
-                <li>{{ topic }}</li>
+              {% for term in group.terms %}
+                <li>{{ term }}</li>
               {% endfor %}
             </ul>
           </dd>
         </div>
-        <div>
-          <dt>Keywords</dt>
-          <dd>{{ summary.keywords | join(sep=", ") }}</dd>
-        </div>
+      {% endfor %}
+    </dl>
+    <details class="glance-more">
+      <summary>Related topics and earlier work</summary>
+      <h3>Relevant to</h3>
+      <ul>
+        {% for topic in summary.relevant_to %}
+          <li>{{ topic }}</li>
+        {% endfor %}
+      </ul>
+      <h3>Earlier work, according to the paper</h3>
+      <dl>
+        {% for work in summary.earlier %}
+          <div>
+            <dt>{{ work.name }}</dt>
+            <dd>{{ work.text }}</dd>
+          </div>
+        {% endfor %}
       </dl>
-    {% endif %}
+    </details>
   </section>
 {% endcomponent glance.block %}
 
@@ -110,7 +85,7 @@
     </caption>
     <thead>
       <tr>
-        <th scope="col">Tested on</th>
+        <th scope="col">{{ tested?.first or "Tested on" }}</th>
         {% if tested?.scale %}
           <th scope="col">{{ tested.scale }}</th>
         {% endif %}
@@ -124,28 +99,52 @@
         <tr>
           <th scope="row">
             <div>
-              <span class="glance-chip" aria-hidden="true">
-                {% for unit in device.chip %}
-                  <i class="{{ unit }}"></i>
-                {% endfor %}
-              </span>
+              {% if device?.chip %}
+                <span class="glance-chip" aria-hidden="true">
+                  {% for unit in device.chip %}
+                    <i class="{{ unit }}"></i>
+                  {% endfor %}
+                </span>
+              {% endif %}
               <span>
                 {{ device.name }}
-                <small>{{ device.hardware }}</small>
+                {% if device?.hardware %}
+                  <small>{{ device.hardware }}</small>
+                {% endif %}
               </span>
             </div>
           </th>
           {% if device?.scale %}
-            <td class="scale" style="--at: {{ device.scale.at }}%">
-              <span>{{ device.scale.text }}</span>
-            </td>
+            {# One value, or a change from one value to another #}
+            {% set scale = device.scale %}
+            {% if scale?.from %}
+              <td
+                class="scale change"
+                style="--from: {{ scale.from }}%; --at: {{ scale.at }}%"
+              >
+                <span
+                  ><b>{{ scale.from_text }}</b> <i>to</i>
+                  <b>{{ scale.text }}</b></span
+                >
+              </td>
+            {% else %}
+              <td class="scale" style="--at: {{ scale.at }}%">
+                <span>{{ scale.text }}</span>
+              </td>
+            {% endif %}
           {% endif %}
           {% for result in device.results %}
-            <td
-              class="result {% if result == 'Faster' %}good{% elif result == 'Slower' %}bad{% endif %}"
-            >
-              <span>{{ result }}</span>
-            </td>
+            {% if result is ending_with(pat="%") %}
+              <td class="result heat" style="--level: {{ result }}">
+                <span>{{ result }}</span>
+              </td>
+            {% else %}
+              <td
+                class="result {% if result in ['Faster', 'Yes'] %}good{% elif result in ['Slower', 'No'] %}bad{% endif %}"
+              >
+                <span>{{ result }}</span>
+              </td>
+            {% endif %}
           {% endfor %}
         </tr>
       {% endfor %}

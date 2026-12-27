@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 256 126" aria-hidden="true">
+<text x="0" y="24">From scratch</text>
+<rect x="0" y="33" width="240" height="21" rx="3" fill="var(--thumb-light)"/>
+<text x="8" y="48">29 tries</text>
+<text x="0" y="84">From the database</text>
+<rect x="0" y="93" width="114.3" height="21" rx="3" fill="var(--thumb-accent)"/>
+<text x="8" y="108" class="on-gpu">14 tries</text>
+</svg>
