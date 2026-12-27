@@ -1,0 +1,154 @@
+{# "At a glance" above a paper. Written for this site, so the note keeps it apart from the paper's own text #}
+{% component glance.block(summary: map) %}
+  <section class="paper-summary" aria-labelledby="at-a-glance">
+    <header>
+      <h2 id="at-a-glance">At a glance</h2>
+      <p class="paper-summary-note">
+        A summary written for this website, not part of the paper.
+      </p>
+    </header>
+    {% if summary?.takeaway %}
+      <p class="glance-takeaway">{{ summary.takeaway }}</p>
+      <ol class="glance-story">
+        {% for step in summary.story %}
+          <li>
+            <h3>{{ step.title }}</h3>
+            {{ load_data(path="glance/" ~ step.figure ~ ".svg", format="plain") | safe }}
+            <p>
+              {{ step.text }}
+              {% if step?.source %}
+                <a href="{{ step.href }}">{{ step.source }}</a>
+              {% endif %}
+            </p>
+          </li>
+        {% endfor %}
+      </ol>
+      {{ <glance.tested tested={summary.tested} /> }}
+      <div class="glance-fit">
+        <div>
+          <h3>Works for</h3>
+          <ul class="yes">
+            {% for item in summary.fits %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div>
+          <h3>Limits</h3>
+          <ul class="no">
+            {% for item in summary.limits %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      <dl class="glance-tags">
+        {% for group in summary.keywords %}
+          <div>
+            <dt>{{ group.name }}</dt>
+            <dd>
+              <ul>
+                {% for term in group.terms %}
+                  <li>{{ term }}</li>
+                {% endfor %}
+              </ul>
+            </dd>
+          </div>
+        {% endfor %}
+      </dl>
+      <details class="glance-more">
+        <summary>Related topics and earlier work</summary>
+        <h3>Relevant to</h3>
+        <ul>
+          {% for topic in summary.relevant_to %}
+            <li>{{ topic }}</li>
+          {% endfor %}
+        </ul>
+        <h3>Earlier work, according to the paper</h3>
+        <dl>
+          {% for work in summary.earlier %}
+            <div>
+              <dt>{{ work.name }}</dt>
+              <dd>{{ work.text }}</dd>
+            </div>
+          {% endfor %}
+        </dl>
+      </details>
+    {% else %}
+      <dl class="glance-rows">
+        {% for row in summary.rows %}
+          <div>
+            <dt>{{ row.name }}</dt>
+            <dd>{{ row.text }}</dd>
+          </div>
+        {% endfor %}
+        <div>
+          <dt>Relevant to</dt>
+          <dd>
+            <ul>
+              {% for topic in summary.relevant_to %}
+                <li>{{ topic }}</li>
+              {% endfor %}
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt>Keywords</dt>
+          <dd>{{ summary.keywords | join(sep=", ") }}</dd>
+        </div>
+      </dl>
+    {% endif %}
+  </section>
+{% endcomponent glance.block %}
+
+{# One row per device #}
+{% component glance.tested(tested: map) %}
+  <table class="glance-tested">
+    <caption>
+      <strong>{{ tested.title }}</strong>
+      {{ tested.note }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Tested on</th>
+        {% if tested?.scale %}
+          <th scope="col">{{ tested.scale }}</th>
+        {% endif %}
+        {% for name in tested.results %}
+          <th scope="col">{{ name }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for device in tested.devices %}
+        <tr>
+          <th scope="row">
+            <div>
+              <span class="glance-chip" aria-hidden="true">
+                {% for unit in device.chip %}
+                  <i class="{{ unit }}"></i>
+                {% endfor %}
+              </span>
+              <span>
+                {{ device.name }}
+                <small>{{ device.hardware }}</small>
+              </span>
+            </div>
+          </th>
+          {% if device?.scale %}
+            <td class="scale" style="--at: {{ device.scale.at }}%">
+              <span>{{ device.scale.text }}</span>
+            </td>
+          {% endif %}
+          {% for result in device.results %}
+            <td
+              class="result {% if result == 'Faster' %}good{% elif result == 'Slower' %}bad{% endif %}"
+            >
+              <span>{{ result }}</span>
+            </td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endcomponent glance.tested %}

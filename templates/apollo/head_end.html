@@ -75,7 +75,12 @@
   {% set people = [{"@type": "Person", "name": name} for name in page.extra.authors] %}
   {% set article = {"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": page.title, "description": page.description, "author": people, "datePublished": page.date | date(format="%Y"), "url": page.permalink, "encoding": {"@type": "MediaObject", "contentUrl": pdf, "encodingFormat": "application/pdf"}} %}
   {% if page.extra?.summary %}
-    {% set article = {...article, "keywords": page.extra.summary.keywords} %}
+    {# Keywords are a flat list, or groups of terms #}
+    {% set_global keywords = [] %}
+    {% for entry in page.extra.summary.keywords %}
+      {% set_global keywords = [...keywords, ...(entry?.terms or [entry])] %}
+    {% endfor %}
+    {% set article = {...article, "keywords": keywords} %}
   {% endif %}
   {% if page.extra?.doi %}
     {% set article = {...article, "sameAs": "https://doi.org/" ~ page.extra.doi} %}

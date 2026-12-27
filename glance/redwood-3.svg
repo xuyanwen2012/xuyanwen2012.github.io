@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 256 126" aria-hidden="true">
+<path d="M128 8L62.7 36" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M128 8L193.3 36" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M128 8L128 36" stroke="var(--thumb-dark)" stroke-width="3"/>
+<circle cx="128" cy="8" r="5" fill="var(--thumb-dark)"/>
+<circle cx="62.7" cy="36" r="5" fill="var(--thumb-rule)"/>
+<circle cx="128" cy="36" r="5" fill="var(--thumb-dark)"/>
+<circle cx="193.3" cy="36" r="5" fill="var(--thumb-rule)"/>
+<rect x="50.6" y="45" width="7" height="7" rx="1" fill="var(--thumb-rule)"/>
+<rect x="59.2" y="45" width="7" height="7" rx="1" fill="var(--thumb-rule)"/>
+<rect x="67.8" y="45" width="7" height="7" rx="1" fill="var(--thumb-rule)"/>
+<rect x="50.6" y="53.6" width="7" height="7" rx="1" fill="var(--thumb-rule)"/>
+<rect x="59.2" y="53.6" width="7" height="7" rx="1" fill="var(--thumb-rule)"/>
+<rect x="67.8" y="53.6" width="7" height="7" rx="1" fill="var(--thumb-rule)"/>
+<rect x="50.6" y="62.2" width="7" height="7" rx="1" fill="var(--thumb-rule)"/>
+<rect x="59.2" y="62.2" width="7" height="7" rx="1" fill="var(--thumb-rule)"/>
+<rect x="67.8" y="62.2" width="7" height="7" rx="1" fill="var(--thumb-rule)"/>
+<rect x="115.9" y="45" width="7" height="7" rx="1" fill="var(--thumb-accent)"/>
+<rect x="124.5" y="45" width="7" height="7" rx="1" fill="var(--thumb-accent)"/>
+<rect x="133.1" y="45" width="7" height="7" rx="1" fill="var(--thumb-accent)"/>
+<rect x="115.9" y="53.6" width="7" height="7" rx="1" fill="var(--thumb-accent)"/>
+<rect x="124.5" y="53.6" width="7" height="7" rx="1" fill="var(--thumb-accent)"/>
+<rect x="133.1" y="53.6" width="7" height="7" rx="1" fill="var(--thumb-accent)"/>
+<rect x="115.9" y="62.2" width="7" height="7" rx="1" fill="var(--thumb-accent)"/>
+<rect x="124.5" y="62.2" width="7" height="7" rx="1" fill="var(--thumb-accent)"/>
+<rect x="133.1" y="62.2" width="7" height="7" rx="1" fill="var(--thumb-accent)"/>
+<rect x="181.2" y="45" width="7" height="7" rx="1" fill="var(--thumb-rule)"/>
+<rect x="189.8" y="45" width="7" height="7" rx="1" fill="var(--thumb-rule)"/>
+<rect x="198.4" y="45" width="7" height="7" rx="1" fill="var(--thumb-rule)"/>
+<rect x="181.2" y="53.6" width="7" height="7" rx="1" fill="var(--thumb-rule)"/>
+<rect x="189.8" y="53.6" width="7" height="7" rx="1" fill="var(--thumb-rule)"/>
+<rect x="198.4" y="53.6" width="7" height="7" rx="1" fill="var(--thumb-rule)"/>
+<rect x="181.2" y="62.2" width="7" height="7" rx="1" fill="var(--thumb-rule)"/>
+<rect x="189.8" y="62.2" width="7" height="7" rx="1" fill="var(--thumb-rule)"/>
+<rect x="198.4" y="62.2" width="7" height="7" rx="1" fill="var(--thumb-rule)"/>
+<text x="0" y="102">Walk</text>
+<rect x="66" y="92" width="12" height="12" rx="2" fill="var(--thumb-dark)"/>
+<rect x="81" y="92" width="12" height="12" rx="2" fill="var(--thumb-dark)"/>
+<text x="0" y="121">Compute</text>
+<rect x="66" y="111" width="12" height="12" rx="2" fill="var(--thumb-accent)"/>
+<rect x="81" y="111" width="12" height="12" rx="2" fill="var(--thumb-accent)"/>
+<rect x="96" y="111" width="12" height="12" rx="2" fill="var(--thumb-accent)"/>
+<rect x="111" y="111" width="12" height="12" rx="2" fill="var(--thumb-accent)"/>
+<rect x="126" y="111" width="12" height="12" rx="2" fill="var(--thumb-accent)"/>
+<rect x="141" y="111" width="12" height="12" rx="2" fill="var(--thumb-accent)"/>
+<rect x="156" y="111" width="12" height="12" rx="2" fill="var(--thumb-accent)"/>
+<rect x="171" y="111" width="12" height="12" rx="2" fill="var(--thumb-accent)"/>
+<rect x="186" y="111" width="12" height="12" rx="2" fill="var(--thumb-accent)"/>
+</svg>
