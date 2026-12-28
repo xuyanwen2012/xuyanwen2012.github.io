@@ -14,6 +14,9 @@ My research focuses on tightly coupled CPU-accelerator systems, especially GPU/F
 
 - [**igpu-roofline**](https://github.com/xuyanwen2012/igpu-roofline) measures the compute, bandwidth, and latency limits of mobile and integrated GPUs with Vulkan.
 - [**vk-kernel-wiki**](https://github.com/xuyanwen2012/vk-kernel-wiki) is a knowledge base that AI coding agents search when they optimize Vulkan compute kernels.
+- [**inside-780m**](https://github.com/xuyanwen2012/inside-780m) is an [interactive page](https://xuyanwen2012.github.io/inside-780m/) that explains how the Radeon 780M works and follows a compute shader through it.
+- [**wmma-verify**](https://github.com/xuyanwen2012/wmma-verify) checks from the SPIR-V whether Vulkan shaders that use cooperative matrices compute what they should.
+- [**radeon-780m-tools**](https://github.com/xuyanwen2012/radeon-780m-tools) finds out where the time of a Vulkan compute shader goes on the Radeon 780M.
 - [**vkrgss**](https://github.com/xuyanwen2012/vkrgss-rs) runs RPG Maker XP, VX, and VX Ace games on Linux, macOS, and Android, and draws each frame in one Vulkan compute dispatch. One of them is [my own game from 2015](@/games/2.md).
 
 ### Before agentic AI (2013–2019)
