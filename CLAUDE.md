@@ -8,7 +8,7 @@ Personal academic portfolio site for Yanwen Xu, built with [Zola](https://www.ge
 
 ## Commands
 
-Use the latest Zola (0.23 or newer; CI is not pinned). Templates use Tera v2: components (`{% component %}` / `{{<name arg={value} />}}`) instead of macros, and `?.` for fields that may be undefined (e.g. `page.extra?.github`).
+Use Zola 0.23 or newer; CI builds with the version of the pinned deploy action (0.23.6). Templates use Tera v2: components (`{% component %}` / `{{<name arg={value} />}}`) instead of macros, and `?.` for fields that may be undefined (e.g. `page.extra?.github`).
 
 - **Build site:** `zola build`
 - **Dev server:** `zola serve --interface 0.0.0.0 --port 8080 --base-url localhost`
@@ -19,7 +19,7 @@ Use the latest Zola (0.23 or newer; CI is not pinned). Templates use Tera v2: co
 
 ## Deployment
 
-Pushes to `main` auto-deploy via GitHub Actions (`.github/workflows/deploy.yml`) using `shalzz/zola-deploy-action@master`, which tracks the latest Zola release.
+Pushes to `main` auto-deploy via GitHub Actions (`.github/workflows/deploy.yml`) using `shalzz/zola-deploy-action`, pinned to a commit. To upgrade Zola in CI, update that commit SHA.
 
 ## Architecture
 
