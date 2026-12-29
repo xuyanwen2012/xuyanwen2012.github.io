@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en" class="dark light">
+  
+<head>
+    
+
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="base" content="https://xuyanwen2012.github.io" />
+
+    
+
+    
+
+    
+    
+    
+        <title>
+            
+                [RPG Maker MV] Real-time ARPG Battle System Demo
+            
+        </title>
+
+        
+            <meta property="og:title"
+                  content="[RPG Maker MV] Real-time ARPG Battle System Demo" />
+        
+    
+
+    
+        
+            <meta property="og:description" content="A custom-built Action RPG (ARPG) combat engine developed within RPG Maker MV. My goal was to push the engine beyond its native turn-based roots and create a fluid, real-time combat experience directly on the exploration map." />
+        
+    
+
+    
+        
+            <meta name="description" content="A custom-built Action RPG (ARPG) combat engine developed within RPG Maker MV. My goal was to push the engine beyond its native turn-based roots and create a fluid, real-time combat experience directly on the exploration map." />
+        
+    
+
+    
+    
+
+    
+    
+        <link href=https://xuyanwen2012.github.io/fonts.css rel="stylesheet" />
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+
+    
+    
+
+
+    
+
+    
+    
+
+    
+    
+        <link rel="stylesheet"
+              type="text/css"
+              href="https://xuyanwen2012.github.io/theme/light.css" />
+        <link id="darkModeStyle"
+              rel="stylesheet"
+              type="text/css"
+              href="https://xuyanwen2012.github.io/theme/dark.css" />
+    
+
+    
+        
+            <script>
+                var themeToggleMode = "toggle";
+            </script>
+        
+        <script src=https://xuyanwen2012.github.io/js/themetoggle.js></script>
+
+        
+            <script>
+                setTheme(getSavedTheme());
+            </script>
+        
+    
+
+
+    <link rel="stylesheet"
+          type="text/css"
+          media="screen"
+          href="https://xuyanwen2012.github.io/main.css" />
+
+    
+        
+            <link rel="stylesheet" href="https://xuyanwen2012.github.io/custom.css" />
+        
+    
+
+    
+
+
+
+  
+  <meta property="og:image" content="https://xuyanwen2012.github.io/processed_images/avatar.f03fd45bd16510a4.jpg" />
+
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+
+
+
+  
+  
+  <link rel="icon" type="image/png" href="https://xuyanwen2012.github.io/processed_images/avatar.a68a7834908544db.png" />
+  <link rel="apple-touch-icon" href="https://xuyanwen2012.github.io/processed_images/avatar.eb69b0bef7f01f33.png" />
+
+
+
+
+
+
+
+  
+
+
+  <link rel="canonical" href="https://xuyanwen2012.github.io/games/1/" />
+  <meta property="og:url" content="https://xuyanwen2012.github.io/games/1/" />
+
+
+
+
+
+
+
+
+</head>
+
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    
+
+    <div class="left-content">
+      
+      
+    </div>
+
+    <div class="content">
+      <nav>
+  <div class="left-nav">
+    
+      <a href="https://xuyanwen2012.github.io">Yanwen Xu</a>
+    
+  </div>
+
+  <div class="right-nav">
+    
+    
+      
+        
+        
+        
+        <a
+          href="https://xuyanwen2012.github.io/research"
+          
+          
+          >Research</a
+        >
+      
+    
+      
+        
+        
+        
+        <a
+          href="https://xuyanwen2012.github.io/projects"
+          
+          
+          >Projects</a
+        >
+      
+    
+      
+        
+        
+        
+        <a
+          href="https://xuyanwen2012.github.io/about"
+          class="active"
+          
+          >About</a
+        >
+      
+    
+      
+        <a href="https://xuyanwen2012.github.io/pdf-cv.pdf" target="_blank" rel="noopener"
+          >CV</a
+        >
+      
+    
+
+    
+
+    
+    
+      <button
+        id="dark-mode-toggle"
+        type="button"
+        onclick="toggleTheme()"
+        aria-label="Switch between light and dark mode"
+      >
+        <img src="https://xuyanwen2012.github.io/icons/sun.svg" id="sun-icon" alt="" />
+        <img
+          src="https://xuyanwen2012.github.io/icons/moon.svg"
+          id="moon-icon"
+          style="filter: invert(1)"
+          alt=""
+        />
+        
+      </button>
+
+      <!-- Initialize the theme toggle icons -->
+      <script>
+        updateItemToggleTheme();
+      </script>
+    
+  </div>
+</nav>
+
+
+      <div id="main-content">
+        
+  
+  <div class="visible-element-observer-root" data-selector="main article p">
+    <main>
+      <article>
+        
+        <div class="title">
+          <h1 class="page-header">[RPG Maker MV] Real-time ARPG Battle System Demo</h1>
+
+          <div class="meta">
+            
+              Posted on <time>2017-05-06</time>
+            
+
+            
+
+            
+
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+          </div>
+        </div>
+
+        
+
+        <section class="body"><p>Key technical features include:</p>
+<ul>
+<li><strong>Custom Event-Driven Combat:</strong> Replaces RPG Maker MV's native turn-based system with a real-time action loop running on the overworld map.</li>
+<li><strong>Melee, Missiles, and Shields:</strong> Damage depends on which way both fighters face, so a shield stops more from the front than from the side. Fully scripted in JavaScript.</li>
+<li><strong>Squad AI:</strong> Soldiers hold a formation around a captain and regroup when one falls, while archers pick their own targets.</li>
+</ul>
+</section>
+      </article>
+    </main>
+  </div>
+
+
+      </div>
+
+      
+        
+      
+
+      
+
+      <footer class="site-footer">
+        <div class="footer-links">
+          <strong>Yanwen Xu</strong>
+          
+            <a rel="me" href="https://github.com/xuyanwen2012">GitHub</a>
+          
+            <a rel="me" href="https://scholar.google.com/citations?user=dz62UqAAAAAJ">Google Scholar</a>
+          
+            <a rel="me" href="https://www.linkedin.com/in/yanwenxu/">LinkedIn</a>
+          
+            <a rel="me" href="https://orcid.org/0009-0001-6750-9798">ORCID</a>
+          
+            <a rel="me" href="mailto:xuyanwen2012@gmail.com">Email</a>
+          
+          <a
+            href="https://xuyanwen2012.github.io/pdf-cv.pdf"
+            target="_blank"
+            rel="noopener"
+            >CV</a
+          >
+        </div>
+        <p>
+          Built with
+          <a href="https://www.getzola.org/">Zola</a>
+          and the
+          <a href="https://github.com/not-matthias/apollo">Apollo</a>
+          theme.
+        </p>
+      </footer>
+    </div>
+
+    <div class="right-content">
+      
+  
+  
+
+    </div>
+    
+
+  </body>
+</html>

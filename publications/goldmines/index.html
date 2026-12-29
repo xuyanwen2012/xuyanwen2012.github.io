@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="en" class="dark light">
+  
+<head>
+    
+
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="base" content="https://xuyanwen2012.github.io" />
+
+    
+
+    
+
+    
+    
+    
+        <title>
+            
+                GPU Goldmines: Tunable WebGPU Kernels for Edge LLM Inference
+            
+        </title>
+
+        
+            <meta property="og:title"
+                  content="GPU Goldmines: Tunable WebGPU Kernels for Edge LLM Inference" />
+        
+    
+
+    
+        
+            <meta property="og:description" content="Tunable WebGPU kernels for matrix multiplication and attention, for LLM inference in the browser and in llama.cpp." />
+        
+    
+
+    
+        
+            <meta name="description" content="Tunable WebGPU kernels for matrix multiplication and attention, for LLM inference in the browser and in llama.cpp." />
+        
+    
+
+    
+    
+
+    
+    
+        <link href=https://xuyanwen2012.github.io/fonts.css rel="stylesheet" />
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+
+    
+    
+
+
+    
+
+    
+    
+
+    
+    
+        <link rel="stylesheet"
+              type="text/css"
+              href="https://xuyanwen2012.github.io/theme/light.css" />
+        <link id="darkModeStyle"
+              rel="stylesheet"
+              type="text/css"
+              href="https://xuyanwen2012.github.io/theme/dark.css" />
+    
+
+    
+        
+            <script>
+                var themeToggleMode = "toggle";
+            </script>
+        
+        <script src=https://xuyanwen2012.github.io/js/themetoggle.js></script>
+
+        
+            <script>
+                setTheme(getSavedTheme());
+            </script>
+        
+    
+
+
+    <link rel="stylesheet"
+          type="text/css"
+          media="screen"
+          href="https://xuyanwen2012.github.io/main.css" />
+
+    
+        
+            <link rel="stylesheet" href="https://xuyanwen2012.github.io/custom.css" />
+        
+    
+
+    
+
+
+
+  
+  <meta property="og:image" content="https://xuyanwen2012.github.io/processed_images/avatar.f03fd45bd16510a4.jpg" />
+
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+
+
+
+  
+  
+  <link rel="icon" type="image/png" href="https://xuyanwen2012.github.io/processed_images/avatar.a68a7834908544db.png" />
+  <link rel="apple-touch-icon" href="https://xuyanwen2012.github.io/processed_images/avatar.eb69b0bef7f01f33.png" />
+
+
+
+
+
+
+
+  
+
+
+  <link rel="canonical" href="https://xuyanwen2012.github.io/publications/goldmines/" />
+  <meta property="og:url" content="https://xuyanwen2012.github.io/publications/goldmines/" />
+
+
+
+
+
+
+
+  
+  
+  <meta name="citation_title" content="GPU Goldmines: Tunable WebGPU Kernels for Edge LLM Inference" />
+  
+    <meta name="citation_author" content="Rithik Sharma" />
+  
+    <meta name="citation_author" content="Reese Levine" />
+  
+    <meta name="citation_author" content="Zheyuan Chen" />
+  
+    <meta name="citation_author" content="Ananthajit Srikanth" />
+  
+    <meta name="citation_author" content="Yanwen Xu" />
+  
+    <meta name="citation_author" content="Tyler Sorensen" />
+  
+  <meta name="citation_publication_date" content="2026" />
+  
+  
+    <meta name="citation_arxiv_id" content="2610.17321" />
+  
+  
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2610.17321" />
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+  
+  
+  
+  <script type="application/ld+json">{"keywords":["LLM inference","edge inference","matrix multiplication","flash attention","GPU kernels","autotuning","performance portability","cooperative matrix","subgroups","WebGPU","WGSL","llama.cpp","ONNX Runtime"],"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"GPU Goldmines: Tunable WebGPU Kernels for Edge LLM Inference","description":"Tunable WebGPU kernels for matrix multiplication and attention, for LLM inference in the browser and in llama.cpp.","author":[{"@type":"Person","name":"Rithik Sharma"},{"@type":"Person","name":"Reese Levine"},{"@type":"Person","name":"Zheyuan Chen"},{"@type":"Person","name":"Ananthajit Srikanth"},{"@type":"Person","name":"Yanwen Xu"},{"@type":"Person","name":"Tyler Sorensen"}],"datePublished":"2026","url":"https://xuyanwen2012.github.io/publications/goldmines/","encoding":{"@type":"MediaObject","contentUrl":"https://arxiv.org/pdf/2610.17321","encodingFormat":"application/pdf"}}</script>
+
+
+</head>
+
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    
+
+    <div class="left-content">
+      
+      
+    </div>
+
+    <div class="content">
+      <nav>
+  <div class="left-nav">
+    
+      <a href="https://xuyanwen2012.github.io">Yanwen Xu</a>
+    
+  </div>
+
+  <div class="right-nav">
+    
+    
+      
+        
+        
+        
+        <a
+          href="https://xuyanwen2012.github.io/research"
+          class="active"
+          
+          >Research</a
+        >
+      
+    
+      
+        
+        
+        
+        <a
+          href="https://xuyanwen2012.github.io/projects"
+          
+          
+          >Projects</a
+        >
+      
+    
+      
+        
+        
+        
+        <a
+          href="https://xuyanwen2012.github.io/about"
+          
+          
+          >About</a
+        >
+      
+    
+      
+        <a href="https://xuyanwen2012.github.io/pdf-cv.pdf" target="_blank" rel="noopener"
+          >CV</a
+        >
+      
+    
+
+    
+
+    
+    
+      <button
+        id="dark-mode-toggle"
+        type="button"
+        onclick="toggleTheme()"
+        aria-label="Switch between light and dark mode"
+      >
+        <img src="https://xuyanwen2012.github.io/icons/sun.svg" id="sun-icon" alt="" />
+        <img
+          src="https://xuyanwen2012.github.io/icons/moon.svg"
+          id="moon-icon"
+          style="filter: invert(1)"
+          alt=""
+        />
+        
+      </button>
+
+      <!-- Initialize the theme toggle icons -->
+      <script>
+        updateItemToggleTheme();
+      </script>
+    
+  </div>
+</nav>
+
+
+      <div id="main-content">
+        
+  <main>
+    <article class="pub-page ">
+      <h1 class="page-header">GPU Goldmines: Tunable WebGPU Kernels for Edge LLM Inference</h1>
+      <p class="pub-authors">
+        Rithik Sharma, Reese Levine, Zheyuan Chen, Ananthajit Srikanth, <strong>Yanwen Xu</strong>, Tyler Sorensen
+      </p>
+      <p class="pub-venue">
+        
+          arXiv,
+        
+        2026
+        
+      </p>
+      
+  <div class="chips">
+    
+      <a href="https://arxiv.org/pdf/2610.17321">Paper</a>
+    
+    
+    
+    
+    
+    
+    
+      <a href="#cite" data-cite aria-live="polite" title="Copy BibTeX">Cite</a>
+      <a href="#cite" data-bib title="Download BibTeX">.bib</a>
+    
+  </div>
+
+      <script defer src="https://xuyanwen2012.github.io/js/cite.js"></script>
+      
+        
+  <section class="paper-summary" aria-labelledby="at-a-glance">
+    <header>
+      <h2 id="at-a-glance">At a glance</h2>
+      <p class="paper-summary-note">
+        A summary written for this website, not part of the paper.
+      </p>
+    </header>
+    <p class="glance-takeaway">Tunes WebGPU kernels for LLM inference on each GPU and browser, and keeps the measurements so that the next device starts ahead.</p>
+    <ol class="glance-story">
+      
+        <li>
+          <h3>One kernel, many GPUs</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 256 126" aria-hidden="true">
+<rect x="0" y="30" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="14.5" y="30" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="29" y="30" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="43.5" y="30" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="58" y="30" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="0" y="44.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="14.5" y="44.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="29" y="44.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="43.5" y="44.5" width="12" height="12" rx="2" fill="var(--thumb-accent)"/>
+<rect x="58" y="44.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="0" y="59" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="14.5" y="59" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="29" y="59" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="43.5" y="59" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="58" y="59" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="0" y="73.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="14.5" y="73.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="29" y="73.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="43.5" y="73.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="58" y="73.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="0" y="88" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="14.5" y="88" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="29" y="88" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="43.5" y="88" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="58" y="88" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<text x="0" y="18">RTX 5080</text>
+<rect x="90" y="30" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="104.5" y="30" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="119" y="30" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="133.5" y="30" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="148" y="30" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="90" y="44.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="104.5" y="44.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="119" y="44.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="133.5" y="44.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="148" y="44.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="90" y="59" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="104.5" y="59" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="119" y="59" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="133.5" y="59" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="148" y="59" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="90" y="73.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="104.5" y="73.5" width="12" height="12" rx="2" fill="var(--thumb-accent)"/>
+<rect x="119" y="73.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="133.5" y="73.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="148" y="73.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="90" y="88" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="104.5" y="88" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="119" y="88" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="133.5" y="88" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="148" y="88" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<text x="90" y="18">Arc B580</text>
+<rect x="180" y="30" width="12" height="12" rx="2" fill="var(--thumb-accent)"/>
+<rect x="194.5" y="30" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="209" y="30" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="223.5" y="30" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="238" y="30" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="180" y="44.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="194.5" y="44.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="209" y="44.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="223.5" y="44.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="238" y="44.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="180" y="59" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="194.5" y="59" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="209" y="59" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="223.5" y="59" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="238" y="59" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="180" y="73.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="194.5" y="73.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="209" y="73.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="223.5" y="73.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="238" y="73.5" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="180" y="88" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="194.5" y="88" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="209" y="88" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="223.5" y="88" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<rect x="238" y="88" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<text x="180" y="18">M2</text>
+<rect x="0" y="111" width="12" height="12" rx="2" fill="var(--thumb-accent)"/>
+<text x="18" y="121.5" class="quiet">best settings</text>
+</svg>
+
+          <p>
+            WebGPU runs the same kernel on every GPU, but each GPU and browser has its own best settings.
+            
+          </p>
+        </li>
+      
+        <li>
+          <h3>Measure and keep</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 256 126" aria-hidden="true">
+<text x="0" y="18">Try</text>
+<text x="130" y="18">Keep</text>
+<rect x="0" y="30" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.4"/>
+<rect x="14.5" y="30" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.6"/>
+<rect x="29" y="30" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.2"/>
+<rect x="43.5" y="30" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.7"/>
+<rect x="58" y="30" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.7"/>
+<rect x="72.5" y="30" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.4"/>
+<rect x="0" y="44.5" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.2"/>
+<rect x="14.5" y="44.5" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.2"/>
+<rect x="29" y="44.5" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.2"/>
+<rect x="43.5" y="44.5" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.7"/>
+<rect x="58" y="44.5" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.6"/>
+<rect x="72.5" y="44.5" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.2"/>
+<rect x="0" y="59" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.4"/>
+<rect x="14.5" y="59" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.6"/>
+<rect x="29" y="59" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.6"/>
+<rect x="43.5" y="59" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.4"/>
+<rect x="58" y="59" width="12" height="12" rx="2" fill="var(--thumb-accent)"/>
+<rect x="72.5" y="59" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.2"/>
+<rect x="0" y="73.5" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.6"/>
+<rect x="14.5" y="73.5" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.4"/>
+<rect x="29" y="73.5" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.2"/>
+<rect x="43.5" y="73.5" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.6"/>
+<rect x="58" y="73.5" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.6"/>
+<rect x="72.5" y="73.5" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.4"/>
+<rect x="0" y="88" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.4"/>
+<rect x="14.5" y="88" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.6"/>
+<rect x="29" y="88" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.6"/>
+<rect x="43.5" y="88" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.6"/>
+<rect x="58" y="88" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.2"/>
+<rect x="72.5" y="88" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.6"/>
+<rect x="0" y="102.5" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.7"/>
+<rect x="14.5" y="102.5" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.4"/>
+<rect x="29" y="102.5" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.4"/>
+<rect x="43.5" y="102.5" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.4"/>
+<rect x="58" y="102.5" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.7"/>
+<rect x="72.5" y="102.5" width="12" height="12" rx="2" fill="var(--thumb-dark)" fill-opacity="0.6"/>
+<path d="M94 72L120 72M114 75.6L120 72L114 68.4" stroke="var(--thumb-mark)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="130" y="30" width="125" height="19" rx="3" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<rect x="130" y="30" width="5" height="19" rx="2" fill="var(--thumb-accent)"/>
+<text x="142" y="43.8">RTX 5080</text>
+<rect x="130" y="52.5" width="125" height="19" rx="3" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<rect x="130" y="52.5" width="5" height="19" rx="2" fill="var(--thumb-accent)"/>
+<text x="142" y="66.3">RX 7900 XT</text>
+<rect x="130" y="75" width="125" height="19" rx="3" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<rect x="130" y="75" width="5" height="19" rx="2" fill="var(--thumb-accent)"/>
+<text x="142" y="88.8">Arc B580</text>
+<rect x="130" y="97.5" width="125" height="19" rx="3" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<rect x="130" y="97.5" width="5" height="19" rx="2" fill="var(--thumb-accent)"/>
+<text x="142" y="111.3">M2</text>
+</svg>
+
+          <p>
+            GPU Goldmines runs in the browser, tries the settings of a kernel, and keeps every measurement in one database.
+            
+          </p>
+        </li>
+      
+        <li>
+          <h3>Start ahead</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 256 126" aria-hidden="true">
+<text x="0" y="24">From scratch</text>
+<rect x="0" y="33" width="240" height="21" rx="3" fill="var(--thumb-light)"/>
+<text x="8" y="48">29 tries</text>
+<text x="0" y="84">From the database</text>
+<rect x="0" y="93" width="114.3" height="21" rx="3" fill="var(--thumb-accent)"/>
+<text x="8" y="108" class="on-gpu">14 tries</text>
+</svg>
+
+          <p>
+            A search that starts from the database finds good settings in about half as many tries, on average over five GPUs.
+            
+              <a href="https://arxiv.org/pdf/2610.17321">Table 5</a>
+            
+          </p>
+        </li>
+      
+    </ol>
+    
+  <table class="glance-tested">
+    <caption>
+      <strong>Settings tuned on one GPU lose speed on another</strong>
+      Share of its best speed that each GPU reaches in matrix multiplication (Fig. 1). Tuned for each GPU, these kernels are faster than those of ONNX Runtime and llama.cpp, and prefill in llama.cpp gets faster.
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Tuned on</th>
+        
+        
+          <th scope="col">Run on RTX 5080</th>
+        
+          <th scope="col">Run on RX 7900 XT</th>
+        
+          <th scope="col">Run on Arc B580</th>
+        
+          <th scope="col">Run on Apple M2</th>
+        
+      </tr>
+    </thead>
+    <tbody>
+      
+        <tr>
+          <th scope="row">
+            <div>
+              
+              <span>
+                RTX 5080
+                
+                  <small>NVIDIA, discrete</small>
+                
+              </span>
+            </div>
+          </th>
+          
+          
+            
+              <td class="result heat" style="--level: 100%">
+                <span>100%</span>
+              </td>
+            
+          
+            
+              <td class="result heat" style="--level: 92%">
+                <span>92%</span>
+              </td>
+            
+          
+            
+              <td class="result heat" style="--level: 71%">
+                <span>71%</span>
+              </td>
+            
+          
+            
+              <td class="result heat" style="--level: 68%">
+                <span>68%</span>
+              </td>
+            
+          
+        </tr>
+      
+        <tr>
+          <th scope="row">
+            <div>
+              
+              <span>
+                RX 7900 XT
+                
+                  <small>AMD, discrete</small>
+                
+              </span>
+            </div>
+          </th>
+          
+          
+            
+              <td class="result heat" style="--level: 93%">
+                <span>93%</span>
+              </td>
+            
+          
+            
+              <td class="result heat" style="--level: 100%">
+                <span>100%</span>
+              </td>
+            
+          
+            
+              <td class="result heat" style="--level: 79%">
+                <span>79%</span>
+              </td>
+            
+          
+            
+              <td class="result heat" style="--level: 75%">
+                <span>75%</span>
+              </td>
+            
+          
+        </tr>
+      
+        <tr>
+          <th scope="row">
+            <div>
+              
+              <span>
+                Arc B580
+                
+                  <small>Intel, discrete</small>
+                
+              </span>
+            </div>
+          </th>
+          
+          
+            
+              <td class="result heat" style="--level: 76%">
+                <span>76%</span>
+              </td>
+            
+          
+            
+              <td class="result heat" style="--level: 84%">
+                <span>84%</span>
+              </td>
+            
+          
+            
+              <td class="result heat" style="--level: 100%">
+                <span>100%</span>
+              </td>
+            
+          
+            
+              <td class="result heat" style="--level: 78%">
+                <span>78%</span>
+              </td>
+            
+          
+        </tr>
+      
+        <tr>
+          <th scope="row">
+            <div>
+              
+              <span>
+                Apple M2
+                
+                  <small>Apple, integrated</small>
+                
+              </span>
+            </div>
+          </th>
+          
+          
+            
+              <td class="result heat" style="--level: 66%">
+                <span>66%</span>
+              </td>
+            
+          
+            
+              <td class="result heat" style="--level: 71%">
+                <span>71%</span>
+              </td>
+            
+          
+            
+              <td class="result heat" style="--level: 71%">
+                <span>71%</span>
+              </td>
+            
+          
+            
+              <td class="result heat" style="--level: 100%">
+                <span>100%</span>
+              </td>
+            
+          
+        </tr>
+      
+    </tbody>
+  </table>
+
+    <div class="glance-fit">
+      <div>
+        <h3>Works for</h3>
+        <ul class="yes">
+          
+            <li>LLM inference with WebGPU, in the browser or in llama.cpp</li>
+          
+            <li>Prompt processing (prefill), most of all for short chat prompts</li>
+          
+            <li>GPUs from different vendors, without installing anything</li>
+          
+        </ul>
+      </div>
+      <div>
+        <h3>Limits</h3>
+        <ul class="no">
+          
+            <li>Decode speed does not change</li>
+          
+            <li>The fastest kernels need an experimental WebGPU extension for hardware matrix units</li>
+          
+        </ul>
+      </div>
+    </div>
+    <dl class="glance-tags">
+      
+        <div>
+          <dt>Workloads</dt>
+          <dd>
+            <ul>
+              
+                <li>LLM inference</li>
+              
+                <li>edge inference</li>
+              
+                <li>matrix multiplication</li>
+              
+                <li>flash attention</li>
+              
+                <li>GPU kernels</li>
+              
+            </ul>
+          </dd>
+        </div>
+      
+        <div>
+          <dt>Methods</dt>
+          <dd>
+            <ul>
+              
+                <li>autotuning</li>
+              
+                <li>performance portability</li>
+              
+                <li>cooperative matrix</li>
+              
+                <li>subgroups</li>
+              
+            </ul>
+          </dd>
+        </div>
+      
+        <div>
+          <dt>Code</dt>
+          <dd>
+            <ul>
+              
+                <li>WebGPU</li>
+              
+                <li>WGSL</li>
+              
+                <li>llama.cpp</li>
+              
+                <li>ONNX Runtime</li>
+              
+            </ul>
+          </dd>
+        </div>
+      
+    </dl>
+    <details class="glance-more">
+      <summary>Related topics and earlier work</summary>
+      <h3>Relevant to</h3>
+      <ul>
+        
+          <li>LLM inference in the browser and on consumer GPUs</li>
+        
+          <li>WebGPU compute kernels for matrix multiplication and attention</li>
+        
+          <li>Autotuning GPU kernels and reusing tuning data</li>
+        
+          <li>Performance portability across GPU vendors and browsers</li>
+        
+      </ul>
+      <h3>Earlier work, according to the paper</h3>
+      <dl>
+        
+          <div>
+            <dt>OpenTuner, CLTune, Kernel Tuner</dt>
+            <dd>Search on the device being tuned, with little ability to carry the results to another device.</dd>
+          </div>
+        
+          <div>
+            <dt>GPTune, CLBlast</dt>
+            <dd>Also reuse tuning data across devices, but do not target WebGPU, where the browser and its compiler change performance too.</dd>
+          </div>
+        
+          <div>
+            <dt>nnJIT</dt>
+            <dd>Tunes WebGPU kernels at run time, mainly one version of matrix multiplication.</dd>
+          </div>
+        
+      </dl>
+    </details>
+  </section>
+
+      
+      
+      <section class="body"><h2 id="abstract">Abstract<a class="zola-anchor" href="#abstract" aria-label="Link to this section">#</a>
+</h2>
+<p>As demand for LLM inference grows and consumer GPUs grow more capable, edge deployment is becoming increasingly attractive. WebGPU is compelling in this setting because it offers cross-platform portability and browser accessibility. However, these same strengths also make high performance difficult to achieve, as an implementation that performs well in one context may not perform well in another. To address this, we present GPU Goldmines, a framework for specifying, executing, and tuning WebGPU kernels. We instantiate GPU Goldmines with kernels for key LLM building blocks: matrix multiplication, matrix-vector multiplication, and flash attention. We characterize performance across diverse devices, shapes, and browsers, and use the resulting database to accelerate subsequent autotuning and configuration selection. On shapes drawn from Llama and Qwen models, our matrix multiplication kernels outperform ONNX Runtime and llama.cpp WebGPU kernels by 7.0x and 1.41x geometric mean, respectively, and deliver end-to-end improvements of 1.48x in the prefill stage of llama.cpp for chat workloads.</p>
+<h2 id="cite">Cite<a class="zola-anchor" href="#cite" aria-label="Link to this section">#</a>
+</h2>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="bibtex"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">@</span><span style="color: light-dark(#D73A49, #F97583);">misc</span><span>{</span><span style="color: light-dark(#6F42C1, #B392F0);">sharma2026goldmines</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  title</span><span>     =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span>{</span><span>GPU</span><span>}</span><span> Goldmines: Tunable </span><span>{</span><span>WebGPU</span><span>}</span><span> Kernels for Edge </span><span>{</span><span>LLM</span><span>}</span><span> Inference</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  author</span><span>    =</span><span style="color: light-dark(#032F62, #9ECBFF);"> {</span><span>Sharma, Rithik and Levine, Reese and Chen, Zheyuan and Srikanth, Ananthajit and Xu, Yanwen and Sorensen, Tyler</span><span style="color: light-dark(#032F62, #9ECBFF);">}</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  year</span><span>      =</span><span style="color: light-dark(#032F62, #9ECBFF);"> {</span><span>2026</span><span style="color: light-dark(#032F62, #9ECBFF);">}</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  eprint</span><span>    =</span><span style="color: light-dark(#032F62, #9ECBFF);"> {</span><span>2610.17321</span><span style="color: light-dark(#032F62, #9ECBFF);">}</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  archivePrefix</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> {</span><span>arXiv</span><span style="color: light-dark(#032F62, #9ECBFF);">}</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  url</span><span>       =</span><span style="color: light-dark(#032F62, #9ECBFF);"> {</span><span>https://arxiv.org/abs/2610.17321</span><span style="color: light-dark(#032F62, #9ECBFF);">}</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre></section>
+    </article>
+  </main>
+
+      </div>
+
+      
+        
+      
+
+      
+
+      <footer class="site-footer">
+        <div class="footer-links">
+          <strong>Yanwen Xu</strong>
+          
+            <a rel="me" href="https://github.com/xuyanwen2012">GitHub</a>
+          
+            <a rel="me" href="https://scholar.google.com/citations?user=dz62UqAAAAAJ">Google Scholar</a>
+          
+            <a rel="me" href="https://www.linkedin.com/in/yanwenxu/">LinkedIn</a>
+          
+            <a rel="me" href="https://orcid.org/0009-0001-6750-9798">ORCID</a>
+          
+            <a rel="me" href="mailto:xuyanwen2012@gmail.com">Email</a>
+          
+          <a
+            href="https://xuyanwen2012.github.io/pdf-cv.pdf"
+            target="_blank"
+            rel="noopener"
+            >CV</a
+          >
+        </div>
+        <p>
+          Built with
+          <a href="https://www.getzola.org/">Zola</a>
+          and the
+          <a href="https://github.com/not-matthias/apollo">Apollo</a>
+          theme.
+        </p>
+      </footer>
+    </div>
+
+    <div class="right-content">
+      
+  
+
+    </div>
+    
+
+  </body>
+</html>

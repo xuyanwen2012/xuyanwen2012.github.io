@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="en" class="dark light">
+  
+<head>
+    
+
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="base" content="https://xuyanwen2012.github.io" />
+
+    
+
+    
+
+    
+    
+    
+        <title>
+            
+                Projects
+            
+        </title>
+
+        
+            <meta property="og:title"
+                  content="Yanwen Xu" />
+        
+    
+
+    
+        
+            <meta property="og:description" content="Personal site of Yanwen Xu — GPU compute engineer at Samsung, Ph.D. in Computer Science &amp; Engineering. GPU drivers, runtimes, and performance on mobile and edge SoCs." />
+        
+    
+
+    
+        
+            <meta name="description" content="Personal site of Yanwen Xu — GPU compute engineer at Samsung, Ph.D. in Computer Science &amp; Engineering. GPU drivers, runtimes, and performance on mobile and edge SoCs." />
+        
+    
+
+    
+    
+
+    
+    
+        <link href=https://xuyanwen2012.github.io/fonts.css rel="stylesheet" />
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+
+    
+    
+
+
+    
+
+    
+    
+
+    
+    
+        <link rel="stylesheet"
+              type="text/css"
+              href="https://xuyanwen2012.github.io/theme/light.css" />
+        <link id="darkModeStyle"
+              rel="stylesheet"
+              type="text/css"
+              href="https://xuyanwen2012.github.io/theme/dark.css" />
+    
+
+    
+        
+            <script>
+                var themeToggleMode = "toggle";
+            </script>
+        
+        <script src=https://xuyanwen2012.github.io/js/themetoggle.js></script>
+
+        
+            <script>
+                setTheme(getSavedTheme());
+            </script>
+        
+    
+
+
+    <link rel="stylesheet"
+          type="text/css"
+          media="screen"
+          href="https://xuyanwen2012.github.io/main.css" />
+
+    
+        
+            <link rel="stylesheet" href="https://xuyanwen2012.github.io/custom.css" />
+        
+    
+
+    
+
+
+
+  
+  <meta property="og:image" content="https://xuyanwen2012.github.io/processed_images/avatar.f03fd45bd16510a4.jpg" />
+
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+
+
+
+  
+  
+  <link rel="icon" type="image/png" href="https://xuyanwen2012.github.io/processed_images/avatar.a68a7834908544db.png" />
+  <link rel="apple-touch-icon" href="https://xuyanwen2012.github.io/processed_images/avatar.eb69b0bef7f01f33.png" />
+
+
+
+
+
+
+
+  
+
+
+  <link rel="canonical" href="https://xuyanwen2012.github.io/projects/" />
+  <meta property="og:url" content="https://xuyanwen2012.github.io/projects/" />
+
+
+
+
+
+
+
+
+</head>
+
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    
+
+    <div class="left-content">
+      
+      
+    </div>
+
+    <div class="content">
+      <nav>
+  <div class="left-nav">
+    
+      <a href="https://xuyanwen2012.github.io">Yanwen Xu</a>
+    
+  </div>
+
+  <div class="right-nav">
+    
+    
+      
+        
+        
+        
+        <a
+          href="https://xuyanwen2012.github.io/research"
+          
+          
+          >Research</a
+        >
+      
+    
+      
+        
+        
+        
+        <a
+          href="https://xuyanwen2012.github.io/projects"
+          class="active"
+          aria-current="page"
+          >Projects</a
+        >
+      
+    
+      
+        
+        
+        
+        <a
+          href="https://xuyanwen2012.github.io/about"
+          
+          
+          >About</a
+        >
+      
+    
+      
+        <a href="https://xuyanwen2012.github.io/pdf-cv.pdf" target="_blank" rel="noopener"
+          >CV</a
+        >
+      
+    
+
+    
+
+    
+    
+      <button
+        id="dark-mode-toggle"
+        type="button"
+        onclick="toggleTheme()"
+        aria-label="Switch between light and dark mode"
+      >
+        <img src="https://xuyanwen2012.github.io/icons/sun.svg" id="sun-icon" alt="" />
+        <img
+          src="https://xuyanwen2012.github.io/icons/moon.svg"
+          id="moon-icon"
+          style="filter: invert(1)"
+          alt=""
+        />
+        
+      </button>
+
+      <!-- Initialize the theme toggle icons -->
+      <script>
+        updateItemToggleTheme();
+      </script>
+    
+  </div>
+</nav>
+
+
+      <div id="main-content">
+        
+  <main>
+    <h1 class="page-header">Projects</h1>
+
+    
+      <h2>GPU software</h2>
+      
+        
+        
+          
+  <div class="work-entry">
+    
+      
+  <div class="work-thumb work-logo">
+    <img
+      
+      src="https://xuyanwen2012.github.io/executorch-logo.svg"
+      alt="ExecuTorch logo"
+      width="196"
+      height="122"
+      decoding="async"
+    />
+  </div>
+
+    
+    <div class="work-copy">
+      <div class="work-head">
+        <h3>Cooperative matrix in ExecuTorch</h3>
+        <span class="work-venue">
+          PyTorch, 2026
+          
+        </span>
+      </div>
+      <p>I introduced the cooperative-matrix path in the Vulkan backend of PyTorch&#39;s on-device runtime, then added kernels for 4-bit LLM inference on Intel Xe2 and NVIDIA GPUs.</p>
+      <div class="work-foot">
+        
+  <div class="chips">
+    
+      <a href="/projects/project-executorch/">My part</a>
+    
+      <a href="https://github.com/pytorch/executorch/pulls?q=is%3Apr+is%3Amerged+author%3Axuyanwen2012">Pull requests</a>
+    
+      <a href="https://events.linuxfoundation.org/pytorch-conference-north-america/program/schedule-posters/?id=1294854">Poster</a>
+    
+  </div>
+
+        
+      </div>
+    </div>
+  </div>
+
+        
+      
+        
+        
+          
+  <div class="work-entry">
+    
+      
+  <div class="work-thumb">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 196 122" aria-hidden="true">
+<rect x="17" y="17" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.12"/>
+<rect x="32" y="17" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.12"/>
+<rect x="47" y="17" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.12"/>
+<rect x="62" y="17" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.19"/>
+<rect x="77" y="17" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.27"/>
+<rect x="92" y="17" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.4"/>
+<rect x="107" y="17" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.52"/>
+<rect x="122" y="17" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.53"/>
+<rect x="137" y="17" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.5"/>
+<rect x="152" y="17" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.37"/>
+<rect x="167" y="17" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.33"/>
+<rect x="17" y="32" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.12"/>
+<rect x="32" y="32" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.12"/>
+<rect x="47" y="32" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.15"/>
+<rect x="62" y="32" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.28"/>
+<rect x="77" y="32" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.5"/>
+<rect x="92" y="32" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.59"/>
+<rect x="107" y="32" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.67"/>
+<rect x="122" y="32" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.71"/>
+<rect x="137" y="32" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.59"/>
+<rect x="152" y="32" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.52"/>
+<rect x="167" y="32" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.45"/>
+<rect x="17" y="47" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.12"/>
+<rect x="32" y="47" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.16"/>
+<rect x="47" y="47" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.28"/>
+<rect x="62" y="47" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.3"/>
+<rect x="77" y="47" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.49"/>
+<rect x="92" y="47" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.63"/>
+<rect x="107" y="47" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.73"/>
+<rect x="122" y="47" width="12" height="12" rx="2" fill="var(--thumb-accent)"/>
+<rect x="137" y="47" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.68"/>
+<rect x="152" y="47" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.6"/>
+<rect x="167" y="47" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.42"/>
+<rect x="17" y="62" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.12"/>
+<rect x="32" y="62" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.14"/>
+<rect x="47" y="62" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.21"/>
+<rect x="62" y="62" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.29"/>
+<rect x="77" y="62" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.49"/>
+<rect x="92" y="62" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.55"/>
+<rect x="107" y="62" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.68"/>
+<rect x="122" y="62" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.72"/>
+<rect x="137" y="62" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.63"/>
+<rect x="152" y="62" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.53"/>
+<rect x="167" y="62" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.45"/>
+<rect x="17" y="77" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.12"/>
+<rect x="32" y="77" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.12"/>
+<rect x="47" y="77" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.12"/>
+<rect x="62" y="77" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.28"/>
+<rect x="77" y="77" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.27"/>
+<rect x="92" y="77" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.35"/>
+<rect x="107" y="77" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.48"/>
+<rect x="122" y="77" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.45"/>
+<rect x="137" y="77" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.47"/>
+<rect x="152" y="77" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.4"/>
+<rect x="167" y="77" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.31"/>
+<rect x="17" y="92" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.12"/>
+<rect x="32" y="92" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.12"/>
+<rect x="47" y="92" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.12"/>
+<rect x="62" y="92" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.12"/>
+<rect x="77" y="92" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.21"/>
+<rect x="92" y="92" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.22"/>
+<rect x="107" y="92" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.27"/>
+<rect x="122" y="92" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.34"/>
+<rect x="137" y="92" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.26"/>
+<rect x="152" y="92" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.26"/>
+<rect x="167" y="92" width="12" height="12" rx="2" fill="var(--thumb-dark)" opacity="0.24"/>
+</svg>
+
+  </div>
+
+    
+    <div class="work-copy">
+      <div class="work-head">
+        <h3>GPU Goldmines</h3>
+        <span class="work-venue">
+          arXiv 2026
+          
+        </span>
+      </div>
+      <p>Tunable WebGPU kernels for LLM inference in the browser and in llama.cpp, with Rithik Sharma, Reese Levine, and others.</p>
+      <div class="work-foot">
+        
+  <div class="chips">
+    
+      <a href="https://arxiv.org/abs/2610.17321">Paper</a>
+    
+  </div>
+
+        
+      </div>
+    </div>
+  </div>
+
+        
+      
+        
+        
+          
+  <div class="work-entry">
+    
+      
+  <div class="work-thumb">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 196 122" aria-hidden="true">
+<path d="M28 34H168" stroke="var(--thumb-light)" stroke-width="5" stroke-linecap="round"/>
+<path d="M28 34H115" stroke="var(--thumb-dark)" stroke-width="5" stroke-linecap="round"/>
+<circle cx="115" cy="34" r="8" fill="var(--thumb-accent)"/>
+<path d="M28 61H168" stroke="var(--thumb-light)" stroke-width="5" stroke-linecap="round"/>
+<path d="M28 61H70" stroke="var(--thumb-dark)" stroke-width="5" stroke-linecap="round"/>
+<circle cx="70" cy="61" r="8" fill="var(--thumb-accent)"/>
+<path d="M28 88H168" stroke="var(--thumb-light)" stroke-width="5" stroke-linecap="round"/>
+<path d="M28 88H140" stroke="var(--thumb-dark)" stroke-width="5" stroke-linecap="round"/>
+<circle cx="140" cy="88" r="8" fill="var(--thumb-accent)"/>
+</svg>
+
+  </div>
+
+    
+    <div class="work-copy">
+      <div class="work-head">
+        <h3>GEMMStore</h3>
+        <span class="work-venue">
+          WebGPU
+          
+        </span>
+      </div>
+      <p>Runs matrix-multiply shaders with different parameters in the browser and compares them across GPUs.</p>
+      <div class="work-foot">
+        
+  <div class="chips">
+    
+      <a href="https://gemmstore.com/">Demo</a>
+    
+  </div>
+
+        
+      </div>
+    </div>
+  </div>
+
+        
+      
+    
+      <h2>Research systems</h2>
+      
+        
+        
+          
+  <div class="work-entry">
+    
+      
+  <div class="work-thumb">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 196 122" aria-hidden="true">
+<path d="M20 35H176" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<rect x="22" y="26" width="28" height="18" rx="2" fill="var(--thumb-dark)"/>
+<rect x="56" y="26" width="28" height="18" rx="2" fill="var(--thumb-dark)"/>
+<rect x="90" y="26" width="28" height="18" rx="2" fill="var(--thumb-dark)"/>
+<rect x="124" y="26" width="28" height="18" rx="2" fill="var(--thumb-dark)"/>
+<path d="M20 61H176" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<rect x="40" y="52" width="28" height="18" rx="2" fill="var(--thumb-light)"/>
+<rect x="74" y="52" width="28" height="18" rx="2" fill="var(--thumb-light)"/>
+<rect x="108" y="52" width="28" height="18" rx="2" fill="var(--thumb-light)"/>
+<rect x="142" y="52" width="28" height="18" rx="2" fill="var(--thumb-light)"/>
+<path d="M20 87H176" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<rect x="58" y="78" width="28" height="18" rx="2" fill="var(--thumb-accent)"/>
+<rect x="92" y="78" width="28" height="18" rx="2" fill="var(--thumb-accent)"/>
+<rect x="126" y="78" width="28" height="18" rx="2" fill="var(--thumb-accent)"/>
+</svg>
+
+  </div>
+
+    
+    <div class="work-copy">
+      <div class="work-head">
+        <h3>BetterTogether</h3>
+        <span class="work-venue">
+          IISWC 2025
+          
+            &middot;
+            <a class="award" href="https://iiswc.org/iiswc2025/"
+              >Best Paper Award</a
+            >
+          
+        </span>
+      </div>
+      <p>Pipelines one application across the CPU cores and integrated GPU of a mobile SoC, using profiles taken while the whole chip is busy.</p>
+      <div class="work-foot">
+        
+  <div class="chips">
+    
+      <a href="/publications/bettertogether/">Read online</a>
+    
+      <a href="/publications/pdf-iiswc.pdf">PDF</a>
+    
+      <a href="/publications/pdf-iiswc-slides.pdf">Slides</a>
+    
+      <a href="https://github.com/ucsc-redwood/better-together">Code</a>
+    
+  </div>
+
+        
+      </div>
+    </div>
+  </div>
+
+        
+      
+        
+        
+          
+  <div class="work-entry">
+    
+      
+  <div class="work-thumb">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 196 122" aria-hidden="true">
+<g class="thumb-wide">
+<g class="thumb-idle">
+<path d="M120 20L86 48" stroke="var(--thumb-light)" stroke-width="2"/>
+<path d="M120 20L154 48" stroke="var(--thumb-light)" stroke-width="2"/>
+<path d="M86 48L69 76" stroke="var(--thumb-light)" stroke-width="2"/>
+<path d="M86 48L103 76" stroke="var(--thumb-light)" stroke-width="2"/>
+<path d="M154 48L137 76" stroke="var(--thumb-light)" stroke-width="2"/>
+<path d="M154 48L171 76" stroke="var(--thumb-light)" stroke-width="2"/>
+<path d="M69 76V93" stroke="var(--thumb-light)" stroke-width="2"/>
+<path d="M103 76V93" stroke="var(--thumb-light)" stroke-width="2"/>
+<path d="M137 76V93" stroke="var(--thumb-light)" stroke-width="2"/>
+<path d="M171 76V93" stroke="var(--thumb-light)" stroke-width="2"/>
+<circle cx="120" cy="20" r="6" fill="var(--thumb-light)"/>
+<circle cx="86" cy="48" r="6" fill="var(--thumb-light)"/>
+<circle cx="154" cy="48" r="6" fill="var(--thumb-light)"/>
+<circle cx="69" cy="76" r="6" fill="var(--thumb-light)"/>
+<circle cx="103" cy="76" r="6" fill="var(--thumb-light)"/>
+<circle cx="137" cy="76" r="6" fill="var(--thumb-light)"/>
+<circle cx="171" cy="76" r="6" fill="var(--thumb-light)"/>
+<rect x="55.5" y="92" width="8" height="14" rx="1.5" fill="var(--thumb-accent)"/>
+<rect x="65" y="92" width="8" height="14" rx="1.5" fill="var(--thumb-accent)"/>
+<rect x="74.5" y="92" width="8" height="14" rx="1.5" fill="var(--thumb-accent)"/>
+<rect x="89.5" y="92" width="8" height="14" rx="1.5" fill="var(--thumb-accent)"/>
+<rect x="99" y="92" width="8" height="14" rx="1.5" fill="var(--thumb-accent)"/>
+<rect x="108.5" y="92" width="8" height="14" rx="1.5" fill="var(--thumb-accent)"/>
+<rect x="157.5" y="92" width="8" height="14" rx="1.5" fill="var(--thumb-accent)"/>
+<rect x="167" y="92" width="8" height="14" rx="1.5" fill="var(--thumb-accent)"/>
+<rect x="176.5" y="92" width="8" height="14" rx="1.5" fill="var(--thumb-accent)"/>
+</g>
+<path d="M120 20L154 48L137 76V93" stroke="var(--thumb-dark)" stroke-width="3"/>
+<circle cx="120" cy="20" r="6" fill="var(--thumb-dark)"/>
+<circle cx="154" cy="48" r="6" fill="var(--thumb-dark)"/>
+<circle cx="137" cy="76" r="6" fill="var(--thumb-dark)"/>
+<rect x="123.5" y="92" width="8" height="14" rx="1.5" fill="var(--thumb-accent)"/>
+<rect x="133" y="92" width="8" height="14" rx="1.5" fill="var(--thumb-accent)"/>
+<rect x="142.5" y="92" width="8" height="14" rx="1.5" fill="var(--thumb-accent)"/>
+<text x="10" y="53" fill="var(--thumb-dark)" font-size="14" font-weight="700" text-anchor="start">CPU</text>
+<text x="10" y="104" fill="var(--thumb-accent-text)" font-size="14" font-weight="700" text-anchor="start">GPU</text>
+</g>
+<g class="thumb-compact">
+<g class="thumb-idle">
+<path d="M125 17L93 45" stroke="var(--thumb-edge)" stroke-width="2.5"/>
+<path d="M125 17L157 45" stroke="var(--thumb-edge)" stroke-width="2.5"/>
+<path d="M93 45L77 73" stroke="var(--thumb-edge)" stroke-width="2.5"/>
+<path d="M93 45L109 73" stroke="var(--thumb-edge)" stroke-width="2.5"/>
+<path d="M157 45L141 73" stroke="var(--thumb-edge)" stroke-width="2.5"/>
+<path d="M157 45L173 73" stroke="var(--thumb-edge)" stroke-width="2.5"/>
+<path d="M77 73V92" stroke="var(--thumb-edge)" stroke-width="2.5"/>
+<path d="M109 73V92" stroke="var(--thumb-edge)" stroke-width="2.5"/>
+<path d="M141 73V92" stroke="var(--thumb-edge)" stroke-width="2.5"/>
+<path d="M173 73V92" stroke="var(--thumb-edge)" stroke-width="2.5"/>
+<circle cx="125" cy="17" r="6.5" fill="var(--thumb-light)"/>
+<circle cx="93" cy="45" r="6.5" fill="var(--thumb-light)"/>
+<circle cx="157" cy="45" r="6.5" fill="var(--thumb-light)"/>
+<circle cx="77" cy="73" r="6.5" fill="var(--thumb-light)"/>
+<circle cx="109" cy="73" r="6.5" fill="var(--thumb-light)"/>
+<circle cx="141" cy="73" r="6.5" fill="var(--thumb-light)"/>
+<circle cx="173" cy="73" r="6.5" fill="var(--thumb-light)"/>
+<rect x="64.3" y="91" width="7" height="15" rx="1.5" fill="var(--thumb-accent)"/>
+<rect x="73.5" y="91" width="7" height="15" rx="1.5" fill="var(--thumb-accent)"/>
+<rect x="82.7" y="91" width="7" height="15" rx="1.5" fill="var(--thumb-accent)"/>
+<rect x="96.3" y="91" width="7" height="15" rx="1.5" fill="var(--thumb-accent)"/>
+<rect x="105.5" y="91" width="7" height="15" rx="1.5" fill="var(--thumb-accent)"/>
+<rect x="114.7" y="91" width="7" height="15" rx="1.5" fill="var(--thumb-accent)"/>
+<rect x="160.3" y="91" width="7" height="15" rx="1.5" fill="var(--thumb-accent)"/>
+<rect x="169.5" y="91" width="7" height="15" rx="1.5" fill="var(--thumb-accent)"/>
+<rect x="178.7" y="91" width="7" height="15" rx="1.5" fill="var(--thumb-accent)"/>
+</g>
+<path d="M125 17L157 45L141 73V92" stroke="var(--thumb-dark)" stroke-width="3.5"/>
+<circle cx="125" cy="17" r="6.5" fill="var(--thumb-dark)"/>
+<circle cx="157" cy="45" r="6.5" fill="var(--thumb-dark)"/>
+<circle cx="141" cy="73" r="6.5" fill="var(--thumb-dark)"/>
+<rect x="128.3" y="91" width="7" height="15" rx="1.5" fill="var(--thumb-accent)"/>
+<rect x="137.5" y="91" width="7" height="15" rx="1.5" fill="var(--thumb-accent)"/>
+<rect x="146.7" y="91" width="7" height="15" rx="1.5" fill="var(--thumb-accent)"/>
+<text x="8" y="53" fill="var(--thumb-dark)" font-size="22" font-weight="700" text-anchor="start">CPU</text>
+<text x="8" y="106.5" fill="var(--thumb-accent-text)" font-size="22" font-weight="700" text-anchor="start">GPU</text>
+</g>
+</svg>
+
+  </div>
+
+    
+    <div class="work-copy">
+      <div class="work-head">
+        <h3>Redwood</h3>
+        <span class="work-venue">
+          ISPASS 2023
+          
+        </span>
+      </div>
+      <p>Tree traversals on chips where the CPU shares memory with an integrated GPU or FPGA: the CPU walks the tree while the accelerator computes the leaves.</p>
+      <div class="work-foot">
+        
+  <div class="chips">
+    
+      <a href="/publications/redwood/">Read online</a>
+    
+      <a href="/publications/pdf-ispass.pdf">PDF</a>
+    
+      <a href="/publications/pdf-ispass-slides.pdf">Slides</a>
+    
+      <a href="https://github.com/xuyanwen2012/redwood-rt">Code</a>
+    
+  </div>
+
+        
+      </div>
+    </div>
+  </div>
+
+        
+      
+        
+        
+          
+  <div class="work-entry">
+    
+      
+  <div class="work-thumb work-logo">
+    <img
+      class="fill"
+      src="https://xuyanwen2012.github.io/decades-thumb.svg"
+      alt="DECADES logo"
+      width="196"
+      height="122"
+      decoding="async"
+    />
+  </div>
+
+    
+    <div class="work-copy">
+      <div class="work-head">
+        <h3>DECADES</h3>
+        <span class="work-venue">
+          DARPA SDH
+          
+        </span>
+      </div>
+      <p>A reconfigurable many-core system led by Princeton and Columbia for DARPA. I worked on its compiler and runtime as an external collaborator from UC Santa Cruz.</p>
+      <div class="work-foot">
+        
+  <div class="chips">
+    
+      <a href="/projects/project-decades/">My part</a>
+    
+      <a href="https://github.com/angl-dev/gem5-duet/tree/Yanwen">Code</a>
+    
+      <a href="https://decades.cs.princeton.edu/">Project site</a>
+    
+  </div>
+
+        
+          
+  <div class="work-partners">
+    
+      <img
+        src="https://xuyanwen2012.github.io/partners/princeton.png"
+        alt="Princeton University"
+        style="--logo-height: 28px"
+        loading="lazy"
+        decoding="async"
+      />
+    
+      <img
+        src="https://xuyanwen2012.github.io/partners/columbia.png"
+        alt="Columbia University"
+        style="--logo-height: 38px"
+        loading="lazy"
+        decoding="async"
+      />
+    
+      <img
+        src="https://xuyanwen2012.github.io/partners/ucsc.svg"
+        alt="UC Santa Cruz"
+        style="--logo-height: 16px"
+        loading="lazy"
+        decoding="async"
+      />
+    
+  </div>
+
+        
+      </div>
+    </div>
+  </div>
+
+        
+      
+    
+      <h2>Earlier work, before agentic AI (2013–2020)</h2>
+      
+        
+        
+          <div class="work-row">
+            <h3>elm-rust</h3>
+            <p>A parser and type checker in Rust for a small reactive language based on Elm, written for a graduate course.</p>
+            
+  <div class="chips">
+    
+      <a href="https://github.com/xuyanwen2012/elm-rust">Code</a>
+    
+  </div>
+
+          </div>
+        
+      
+        
+        
+          <div class="work-row">
+            <h3>RPG Maker battle systems</h3>
+            <p>Real-time combat systems built on RPG Maker XP and MV, from side-scrolling fights to Mount &amp; Blade style battles.</p>
+            
+  <div class="chips">
+    
+      <a href="/games/">Games</a>
+    
+  </div>
+
+          </div>
+        
+      
+        
+        
+          <div class="work-row">
+            <h3>Groundbreakers</h3>
+            <p>A roguelike tower defense game in Unity. I was the lead programmer on a student team.</p>
+            
+  <div class="chips">
+    
+      <a href="https://lqn8r.itch.io/groundbreakers-origin">Game</a>
+    
+      <a href="https://github.com/xuyanwen2012/Groundbreakers/tree/demo-boss">Code</a>
+    
+  </div>
+
+          </div>
+        
+      
+        
+        
+          <div class="work-row">
+            <h3>Interactive Generative 3D Shapes</h3>
+            <p>A Three.js viewer and a Keras autoencoder for exploring generated 3D shapes, with Seiji Emery.</p>
+            
+  <div class="chips">
+    
+      <a href="https://github.com/xuyanwen2012/interactive_generative_3d_shapes">Code</a>
+    
+  </div>
+
+          </div>
+        
+      
+        
+        
+          <div class="work-row">
+            <h3>Denoising 3D ToF</h3>
+            <p>A convolutional network that cleans up depth maps from time-of-flight cameras, with Kapil Gupta.</p>
+            
+  <div class="chips">
+    
+      <a href="https://github.com/kgupta15/3d-tof-denoising">Code</a>
+    
+  </div>
+
+          </div>
+        
+      
+        
+        
+          <div class="work-row">
+            <h3>CruzWay</h3>
+            <p>Generates roads and traffic scenarios for testing autonomous vehicles. I wrote its pedestrians as an Unreal Engine plugin.</p>
+            
+  <div class="chips">
+    
+      <a href="/publications/pdf-iv.pdf">Paper</a>
+    
+      <a href="https://github.com/AugmentedDesignLab/CruzWay">Code</a>
+    
+  </div>
+
+          </div>
+        
+      
+    
+  </main>
+
+      </div>
+
+      
+        
+      
+
+      
+
+      <footer class="site-footer">
+        <div class="footer-links">
+          <strong>Yanwen Xu</strong>
+          
+            <a rel="me" href="https://github.com/xuyanwen2012">GitHub</a>
+          
+            <a rel="me" href="https://scholar.google.com/citations?user=dz62UqAAAAAJ">Google Scholar</a>
+          
+            <a rel="me" href="https://www.linkedin.com/in/yanwenxu/">LinkedIn</a>
+          
+            <a rel="me" href="https://orcid.org/0009-0001-6750-9798">ORCID</a>
+          
+            <a rel="me" href="mailto:xuyanwen2012@gmail.com">Email</a>
+          
+          <a
+            href="https://xuyanwen2012.github.io/pdf-cv.pdf"
+            target="_blank"
+            rel="noopener"
+            >CV</a
+          >
+        </div>
+        <p>
+          Built with
+          <a href="https://www.getzola.org/">Zola</a>
+          and the
+          <a href="https://github.com/not-matthias/apollo">Apollo</a>
+          theme.
+        </p>
+      </footer>
+    </div>
+
+    <div class="right-content">
+      
+      
+    </div>
+    
+
+  </body>
+</html>

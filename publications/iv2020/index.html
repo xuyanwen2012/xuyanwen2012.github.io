@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en" class="dark light">
+  
+<head>
+    
+
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="base" content="https://xuyanwen2012.github.io" />
+
+    
+
+    
+
+    
+    
+    
+        <title>
+            
+                A Modular Architecture for Procedural Generation of Towns, Intersections and Scenarios for Testing Autonomous Vehicles
+            
+        </title>
+
+        
+            <meta property="og:title"
+                  content="A Modular Architecture for Procedural Generation of Towns, Intersections and Scenarios for Testing Autonomous Vehicles" />
+        
+    
+
+    
+        
+            <meta property="og:description" content="CruzWay generates town-sized road networks, intersections, traffic, and pedestrians for testing autonomous vehicles in simulation." />
+        
+    
+
+    
+        
+            <meta name="description" content="CruzWay generates town-sized road networks, intersections, traffic, and pedestrians for testing autonomous vehicles in simulation." />
+        
+    
+
+    
+    
+
+    
+    
+        <link href=https://xuyanwen2012.github.io/fonts.css rel="stylesheet" />
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+
+    
+    
+
+
+    
+
+    
+    
+
+    
+    
+        <link rel="stylesheet"
+              type="text/css"
+              href="https://xuyanwen2012.github.io/theme/light.css" />
+        <link id="darkModeStyle"
+              rel="stylesheet"
+              type="text/css"
+              href="https://xuyanwen2012.github.io/theme/dark.css" />
+    
+
+    
+        
+            <script>
+                var themeToggleMode = "toggle";
+            </script>
+        
+        <script src=https://xuyanwen2012.github.io/js/themetoggle.js></script>
+
+        
+            <script>
+                setTheme(getSavedTheme());
+            </script>
+        
+    
+
+
+    <link rel="stylesheet"
+          type="text/css"
+          media="screen"
+          href="https://xuyanwen2012.github.io/main.css" />
+
+    
+        
+            <link rel="stylesheet" href="https://xuyanwen2012.github.io/custom.css" />
+        
+    
+
+    
+
+
+
+  
+  <meta property="og:image" content="https://xuyanwen2012.github.io/processed_images/avatar.f03fd45bd16510a4.jpg" />
+
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+
+
+
+  
+  
+  <link rel="icon" type="image/png" href="https://xuyanwen2012.github.io/processed_images/avatar.a68a7834908544db.png" />
+  <link rel="apple-touch-icon" href="https://xuyanwen2012.github.io/processed_images/avatar.eb69b0bef7f01f33.png" />
+
+
+
+
+
+
+
+  
+
+
+  <link rel="canonical" href="https://xuyanwen2012.github.io/publications/iv2020/" />
+  <meta property="og:url" content="https://xuyanwen2012.github.io/publications/iv2020/" />
+
+
+
+
+
+
+
+  
+  
+    
+  
+  <meta name="citation_title" content="A Modular Architecture for Procedural Generation of Towns, Intersections and Scenarios for Testing Autonomous Vehicles" />
+  
+    <meta name="citation_author" content="Ishaan Paranjape" />
+  
+    <meta name="citation_author" content="Abdul Jawad" />
+  
+    <meta name="citation_author" content="Yanwen Xu" />
+  
+    <meta name="citation_author" content="Asiiah Song" />
+  
+    <meta name="citation_author" content="Jim Whitehead" />
+  
+  <meta name="citation_publication_date" content="2020" />
+  
+    <meta
+      name="citation_conference_title"
+      content="IEEE Intelligent Vehicles Symposium"
+    />
+  
+  
+  
+    <meta name="citation_doi" content="10.1109/IV47402.2020.9304625" />
+  
+  <meta name="citation_pdf_url" content="https://xuyanwen2012.github.io/publications/pdf-iv.pdf" />
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+  
+  
+    
+  
+  
+  <script type="application/ld+json">{"sameAs":"https://doi.org/10.1109/IV47402.2020.9304625","keywords":["autonomous vehicles","simulation-based testing","test scenarios","procedural content generation","road networks","intersections","behavior trees","navigation mesh","SUMO","Unreal Engine"],"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"A Modular Architecture for Procedural Generation of Towns, Intersections and Scenarios for Testing Autonomous Vehicles","description":"CruzWay generates town-sized road networks, intersections, traffic, and pedestrians for testing autonomous vehicles in simulation.","author":[{"@type":"Person","name":"Ishaan Paranjape"},{"@type":"Person","name":"Abdul Jawad"},{"@type":"Person","name":"Yanwen Xu"},{"@type":"Person","name":"Asiiah Song"},{"@type":"Person","name":"Jim Whitehead"}],"datePublished":"2020","url":"https://xuyanwen2012.github.io/publications/iv2020/","encoding":{"@type":"MediaObject","contentUrl":"https://xuyanwen2012.github.io/publications/pdf-iv.pdf","encodingFormat":"application/pdf"}}</script>
+
+
+</head>
+
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    
+
+    <div class="left-content">
+      
+      
+    </div>
+
+    <div class="content">
+      <nav>
+  <div class="left-nav">
+    
+      <a href="https://xuyanwen2012.github.io">Yanwen Xu</a>
+    
+  </div>
+
+  <div class="right-nav">
+    
+    
+      
+        
+        
+        
+        <a
+          href="https://xuyanwen2012.github.io/research"
+          class="active"
+          
+          >Research</a
+        >
+      
+    
+      
+        
+        
+        
+        <a
+          href="https://xuyanwen2012.github.io/projects"
+          
+          
+          >Projects</a
+        >
+      
+    
+      
+        
+        
+        
+        <a
+          href="https://xuyanwen2012.github.io/about"
+          
+          
+          >About</a
+        >
+      
+    
+      
+        <a href="https://xuyanwen2012.github.io/pdf-cv.pdf" target="_blank" rel="noopener"
+          >CV</a
+        >
+      
+    
+
+    
+
+    
+    
+      <button
+        id="dark-mode-toggle"
+        type="button"
+        onclick="toggleTheme()"
+        aria-label="Switch between light and dark mode"
+      >
+        <img src="https://xuyanwen2012.github.io/icons/sun.svg" id="sun-icon" alt="" />
+        <img
+          src="https://xuyanwen2012.github.io/icons/moon.svg"
+          id="moon-icon"
+          style="filter: invert(1)"
+          alt=""
+        />
+        
+      </button>
+
+      <!-- Initialize the theme toggle icons -->
+      <script>
+        updateItemToggleTheme();
+      </script>
+    
+  </div>
+</nav>
+
+
+      <div id="main-content">
+        
+  <main>
+    <article class="pub-page ">
+      <h1 class="page-header">A Modular Architecture for Procedural Generation of Towns, Intersections and Scenarios for Testing Autonomous Vehicles</h1>
+      <p class="pub-authors">
+        Ishaan Paranjape, Abdul Jawad, <strong>Yanwen Xu</strong>, Asiiah Song, Jim Whitehead
+      </p>
+      <p class="pub-venue">
+        
+          IEEE Intelligent Vehicles Symposium
+          (IV),
+        
+        2020
+        
+      </p>
+      
+  <div class="chips">
+    
+      <a href="/publications/pdf-iv.pdf">Paper</a>
+    
+    
+    
+    
+    
+      <a href="https://github.com/AugmentedDesignLab/CruzWay">Code</a>
+    
+    
+      <a href="https://doi.org/10.1109/IV47402.2020.9304625">DOI</a>
+    
+    
+      <a href="#cite" data-cite aria-live="polite" title="Copy BibTeX">Cite</a>
+      <a href="#cite" data-bib title="Download BibTeX">.bib</a>
+    
+  </div>
+
+      <script defer src="https://xuyanwen2012.github.io/js/cite.js"></script>
+      
+        
+  <section class="paper-summary" aria-labelledby="at-a-glance">
+    <header>
+      <h2 id="at-a-glance">At a glance</h2>
+      <p class="paper-summary-note">
+        A summary written for this website, not part of the paper.
+      </p>
+    </header>
+    <p class="glance-takeaway">Generates whole towns, intersections, and traffic for testing autonomous vehicles in simulation, instead of building them by hand.</p>
+    <ol class="glance-story">
+      
+        <li>
+          <h3>Generate the roads</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 256 126" aria-hidden="true">
+<text x="0" y="12">Town</text>
+<text x="160" y="12">Intersection</text>
+<path d="M4 30H76M4 57H76M4 84H76M4 111H76M4 30V111M28 30V111M52 30V111M76 30V111" stroke="var(--thumb-rule)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76 57C98 54 102 38 128 33M76 84C100 87 106 72 130 71M98 81C102 98 94 106 108 119" stroke="var(--thumb-rule)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M208 76L208 28" stroke="var(--thumb-rule)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M208 76L248 60" stroke="var(--thumb-rule)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M208 76L234 120" stroke="var(--thumb-rule)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M208 76L182 120" stroke="var(--thumb-rule)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M208 76L168 60" stroke="var(--thumb-rule)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M208 76L208 28" stroke="var(--bg-0)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M208 76L248 60" stroke="var(--bg-0)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M208 76L234 120" stroke="var(--bg-0)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M208 76L182 120" stroke="var(--bg-0)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M208 76L168 60" stroke="var(--bg-0)" stroke-width="1.5" stroke-dasharray="5 4"/>
+</svg>
+
+          <p>
+            Algorithms create the road network of a whole town, or a single intersection with a chosen number of roads and lanes.
+            
+          </p>
+        </li>
+      
+        <li>
+          <h3>Build the world</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 256 126" aria-hidden="true">
+<rect x="128" y="2" width="128" height="120" rx="4" fill="var(--thumb-light)" fill-opacity=".45"/>
+<rect x="128" y="45" width="128" height="34" rx="0" fill="var(--thumb-rule)"/>
+<rect x="175" y="2" width="34" height="120" rx="0" fill="var(--thumb-rule)"/>
+<path d="M128 62H166M218 62H256M192 2V36M192 88V122" stroke="var(--bg-0)" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="169" y="48" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="178" y="39" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="169" y="56" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="186" y="39" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="169" y="64" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="194" y="39" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="169" y="72" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="202" y="39" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="211" y="48" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="178" y="81" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="211" y="56" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="186" y="81" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="211" y="64" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="194" y="81" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="211" y="72" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="202" y="81" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="0" y="24" width="12" height="12" rx="2" fill="var(--thumb-rule)"/>
+<text x="18" y="34.5">road mesh</text>
+<rect x="0" y="48" width="12" height="12" rx="2" fill="var(--thumb-light)" fill-opacity=".45"/>
+<text x="18" y="58.5">walkable area</text>
+</svg>
+
+          <p>
+            SUMO road files become road meshes in Unreal Engine, with a navigation mesh that marks where pedestrians can walk.
+            
+          </p>
+        </li>
+      
+        <li>
+          <h3>Add the traffic</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 256 126" aria-hidden="true">
+<rect x="128" y="2" width="128" height="120" rx="4" fill="var(--thumb-light)" fill-opacity=".45"/>
+<rect x="128" y="45" width="128" height="34" rx="0" fill="var(--thumb-rule)"/>
+<rect x="175" y="2" width="34" height="120" rx="0" fill="var(--thumb-rule)"/>
+<path d="M128 62H166M218 62H256M192 2V36M192 88V122" stroke="var(--bg-0)" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="169" y="48" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="178" y="39" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="169" y="56" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="186" y="39" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="169" y="64" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="194" y="39" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="169" y="72" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="202" y="39" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="211" y="48" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="178" y="81" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="211" y="56" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="186" y="81" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="211" y="64" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="194" y="81" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="211" y="72" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="202" y="81" width="4" height="4" rx="0" fill="var(--bg-0)"/>
+<rect x="136" y="65" width="18" height="9" rx="2" fill="var(--thumb-dark)"/>
+<rect x="231" y="50" width="18" height="9" rx="2" fill="var(--thumb-dark)"/>
+<rect x="183" y="8" width="9" height="18" rx="2" fill="var(--thumb-dark)"/>
+<rect x="195" y="96" width="9" height="18" rx="2" fill="var(--thumb-dark)"/>
+<circle cx="171" cy="52" r="4" fill="var(--thumb-accent)"/>
+<circle cx="213" cy="66" r="4" fill="var(--thumb-accent)"/>
+<circle cx="158" cy="30" r="4" fill="var(--thumb-accent)"/>
+<circle cx="226" cy="92" r="4" fill="var(--thumb-accent)"/>
+<circle cx="168" cy="88" r="4" fill="var(--thumb-accent)"/>
+<rect x="0" y="8" width="12" height="12" rx="2" fill="var(--thumb-dark)"/>
+<text x="18" y="18.5">car</text>
+<circle cx="6" cy="36" r="5" fill="var(--thumb-accent)"/>
+<text x="18" y="40.5">pedestrian</text>
+<path d="M38 70L12 92" stroke="var(--thumb-mark)" stroke-width="1.5"/><rect x="3" y="88" width="18" height="11" rx="2" fill="var(--thumb-dark)"/>
+<path d="M38 70L38 92" stroke="var(--thumb-mark)" stroke-width="1.5"/><rect x="29" y="88" width="18" height="11" rx="2" fill="var(--thumb-dark)"/>
+<path d="M38 70L64 92" stroke="var(--thumb-mark)" stroke-width="1.5"/><rect x="55" y="88" width="18" height="11" rx="2" fill="var(--thumb-dark)"/>
+<circle cx="38" cy="69" r="6" fill="var(--thumb-dark)"/>
+<text x="0" y="120" class="quiet">one tree per agent</text>
+</svg>
+
+          <p>
+            Each car and pedestrian is controlled by its own behavior tree. More than 75 cars ran at once in real time.
+            
+          </p>
+        </li>
+      
+    </ol>
+    
+  <table class="glance-tested">
+    <caption>
+      <strong>What it adds to other simulators</strong>
+      As compared in the paper, in 2020 (Table I).
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Simulator</th>
+        
+        
+          <th scope="col">Generated roads</th>
+        
+          <th scope="col">Emergent scenarios</th>
+        
+          <th scope="col">Open access</th>
+        
+      </tr>
+    </thead>
+    <tbody>
+      
+        <tr>
+          <th scope="row">
+            <div>
+              
+              <span>
+                CruzWay
+                
+                  <small>This paper</small>
+                
+              </span>
+            </div>
+          </th>
+          
+          
+            
+              <td
+                class="result good"
+              >
+                <span>Yes</span>
+              </td>
+            
+          
+            
+              <td
+                class="result good"
+              >
+                <span>Yes</span>
+              </td>
+            
+          
+            
+              <td
+                class="result good"
+              >
+                <span>Yes</span>
+              </td>
+            
+          
+        </tr>
+      
+        <tr>
+          <th scope="row">
+            <div>
+              
+              <span>
+                CARLA, Apollo, Deepdrive, AirSim, LGSVL
+                
+                  <small>The same for all five</small>
+                
+              </span>
+            </div>
+          </th>
+          
+          
+            
+              <td
+                class="result bad"
+              >
+                <span>No</span>
+              </td>
+            
+          
+            
+              <td
+                class="result bad"
+              >
+                <span>No</span>
+              </td>
+            
+          
+            
+              <td
+                class="result good"
+              >
+                <span>Yes</span>
+              </td>
+            
+          
+        </tr>
+      
+        <tr>
+          <th scope="row">
+            <div>
+              
+              <span>
+                NVIDIA DRIVE Constellation
+                
+                  <small>Commercial</small>
+                
+              </span>
+            </div>
+          </th>
+          
+          
+            
+              <td
+                class="result bad"
+              >
+                <span>No</span>
+              </td>
+            
+          
+            
+              <td
+                class="result bad"
+              >
+                <span>No</span>
+              </td>
+            
+          
+            
+              <td
+                class="result bad"
+              >
+                <span>No</span>
+              </td>
+            
+          
+        </tr>
+      
+    </tbody>
+  </table>
+
+    <div class="glance-fit">
+      <div>
+        <h3>Works for</h3>
+        <ul class="yes">
+          
+            <li>Creating many road layouts and traffic scenarios for simulation tests</li>
+          
+            <li>Bringing SUMO road networks into Unreal Engine</li>
+          
+        </ul>
+      </div>
+      <div>
+        <h3>Limits</h3>
+        <ul class="no">
+          
+            <li>Describes the system, and does not test a self-driving stack with it</li>
+          
+            <li>Cars with different driving styles are supported by the design but not implemented yet</li>
+          
+        </ul>
+      </div>
+    </div>
+    <dl class="glance-tags">
+      
+        <div>
+          <dt>Field</dt>
+          <dd>
+            <ul>
+              
+                <li>autonomous vehicles</li>
+              
+                <li>simulation-based testing</li>
+              
+                <li>test scenarios</li>
+              
+            </ul>
+          </dd>
+        </div>
+      
+        <div>
+          <dt>Methods</dt>
+          <dd>
+            <ul>
+              
+                <li>procedural content generation</li>
+              
+                <li>road networks</li>
+              
+                <li>intersections</li>
+              
+                <li>behavior trees</li>
+              
+                <li>navigation mesh</li>
+              
+            </ul>
+          </dd>
+        </div>
+      
+        <div>
+          <dt>Tools</dt>
+          <dd>
+            <ul>
+              
+                <li>SUMO</li>
+              
+                <li>Unreal Engine</li>
+              
+            </ul>
+          </dd>
+        </div>
+      
+    </dl>
+    <details class="glance-more">
+      <summary>Related topics and earlier work</summary>
+      <h3>Relevant to</h3>
+      <ul>
+        
+          <li>Simulation-based testing of autonomous vehicles</li>
+        
+          <li>Procedural generation of road networks and intersections</li>
+        
+          <li>Behavior trees for traffic and pedestrian agents</li>
+        
+          <li>Importing SUMO road networks into a game engine</li>
+        
+      </ul>
+      <h3>Earlier work, according to the paper</h3>
+      <dl>
+        
+          <div>
+            <dt>Other simulators</dt>
+            <dd>Use maps and test scenarios made by hand, with events or maneuvers written in advance.</dd>
+          </div>
+        
+          <div>
+            <dt>CARLA</dt>
+            <dd>Was adding road generation from OpenDRIVE files at the time. Its Scenario Runner uses a single behavior tree for all vehicles other than the one under test.</dd>
+          </div>
+        
+      </dl>
+    </details>
+  </section>
+
+      
+      
+      <section class="body"><h2 id="abstract">Abstract<a class="zola-anchor" href="#abstract" aria-label="Link to this section">#</a>
+</h2>
+<p>Simulation-based testing is critical for ensuring safety of autonomous vehicles. Autonomous vehicles are enabled by deep learning techniques which require a large quantity of data. With simulation testing, we can create rare events for testing and training of autonomous vehicles. Procedural generation of roads and modeling of driving behaviors in an easily extendable architecture ensures that we are able to create rare scenarios at scale with minimal artistic burden. In this paper, we present CruzWay, a system that both supports and creates these scenarios. With CruzWay, we are able to procedurally generate town sized road networks or road intersections. CruzWay supports generation of road meshes as well as navigation meshes from SUMO road network files. CruzWay can generate cars as well as pedestrians run by behavior trees (BTs) in this environment. The self-contained, modular nature of BTs in combination with procedural roads allows us to create a large number of scenarios.</p>
+<h2 id="cite">Cite<a class="zola-anchor" href="#cite" aria-label="Link to this section">#</a>
+</h2>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="bibtex"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">@</span><span style="color: light-dark(#D73A49, #F97583);">inproceedings</span><span>{</span><span style="color: light-dark(#6F42C1, #B392F0);">paranjape2020modular</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  title</span><span>     =</span><span style="color: light-dark(#032F62, #9ECBFF);"> {</span><span>A Modular Architecture for Procedural Generation of Towns, Intersections and Scenarios for Testing Autonomous Vehicles</span><span style="color: light-dark(#032F62, #9ECBFF);">}</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  author</span><span>    =</span><span style="color: light-dark(#032F62, #9ECBFF);"> {</span><span>Paranjape, Ishaan and Jawad, Abdul and Xu, Yanwen and Song, Asiiah and Whitehead, Jim</span><span style="color: light-dark(#032F62, #9ECBFF);">}</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  booktitle</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> {</span><span>2020 IEEE Intelligent Vehicles Symposium (IV)</span><span style="color: light-dark(#032F62, #9ECBFF);">}</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  year</span><span>      =</span><span style="color: light-dark(#032F62, #9ECBFF);"> {</span><span>2020</span><span style="color: light-dark(#032F62, #9ECBFF);">}</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  pages</span><span>     =</span><span style="color: light-dark(#032F62, #9ECBFF);"> {</span><span>162--168</span><span style="color: light-dark(#032F62, #9ECBFF);">}</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  publisher</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> {</span><span>IEEE</span><span style="color: light-dark(#032F62, #9ECBFF);">}</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  doi</span><span>       =</span><span style="color: light-dark(#032F62, #9ECBFF);"> {</span><span>10.1109/IV47402.2020.9304625</span><span style="color: light-dark(#032F62, #9ECBFF);">}</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre></section>
+    </article>
+  </main>
+
+      </div>
+
+      
+        
+      
+
+      
+
+      <footer class="site-footer">
+        <div class="footer-links">
+          <strong>Yanwen Xu</strong>
+          
+            <a rel="me" href="https://github.com/xuyanwen2012">GitHub</a>
+          
+            <a rel="me" href="https://scholar.google.com/citations?user=dz62UqAAAAAJ">Google Scholar</a>
+          
+            <a rel="me" href="https://www.linkedin.com/in/yanwenxu/">LinkedIn</a>
+          
+            <a rel="me" href="https://orcid.org/0009-0001-6750-9798">ORCID</a>
+          
+            <a rel="me" href="mailto:xuyanwen2012@gmail.com">Email</a>
+          
+          <a
+            href="https://xuyanwen2012.github.io/pdf-cv.pdf"
+            target="_blank"
+            rel="noopener"
+            >CV</a
+          >
+        </div>
+        <p>
+          Built with
+          <a href="https://www.getzola.org/">Zola</a>
+          and the
+          <a href="https://github.com/not-matthias/apollo">Apollo</a>
+          theme.
+        </p>
+      </footer>
+    </div>
+
+    <div class="right-content">
+      
+  
+
+    </div>
+    
+
+  </body>
+</html>

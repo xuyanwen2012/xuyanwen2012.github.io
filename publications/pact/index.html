@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en" class="dark light">
+  
+<head>
+    
+
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="base" content="https://xuyanwen2012.github.io" />
+
+    
+
+    
+
+    
+    
+    
+        <title>
+            
+                REDwood: Heterogeneous Implementation of Tree Applications with Accelerated REDuctions
+            
+        </title>
+
+        
+            <meta property="og:title"
+                  content="REDwood: Heterogeneous Implementation of Tree Applications with Accelerated REDuctions" />
+        
+    
+
+    
+        
+            <meta property="og:description" content="A framework that splits tree applications between the CPU, which traverses the tree, and an accelerator, which computes the reductions." />
+        
+    
+
+    
+        
+            <meta name="description" content="A framework that splits tree applications between the CPU, which traverses the tree, and an accelerator, which computes the reductions." />
+        
+    
+
+    
+    
+
+    
+    
+        <link href=https://xuyanwen2012.github.io/fonts.css rel="stylesheet" />
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+
+    
+    
+
+
+    
+
+    
+    
+
+    
+    
+        <link rel="stylesheet"
+              type="text/css"
+              href="https://xuyanwen2012.github.io/theme/light.css" />
+        <link id="darkModeStyle"
+              rel="stylesheet"
+              type="text/css"
+              href="https://xuyanwen2012.github.io/theme/dark.css" />
+    
+
+    
+        
+            <script>
+                var themeToggleMode = "toggle";
+            </script>
+        
+        <script src=https://xuyanwen2012.github.io/js/themetoggle.js></script>
+
+        
+            <script>
+                setTheme(getSavedTheme());
+            </script>
+        
+    
+
+
+    <link rel="stylesheet"
+          type="text/css"
+          media="screen"
+          href="https://xuyanwen2012.github.io/main.css" />
+
+    
+        
+            <link rel="stylesheet" href="https://xuyanwen2012.github.io/custom.css" />
+        
+    
+
+    
+
+
+
+  
+  <meta property="og:image" content="https://xuyanwen2012.github.io/processed_images/avatar.f03fd45bd16510a4.jpg" />
+
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+
+
+
+  
+  
+  <link rel="icon" type="image/png" href="https://xuyanwen2012.github.io/processed_images/avatar.a68a7834908544db.png" />
+  <link rel="apple-touch-icon" href="https://xuyanwen2012.github.io/processed_images/avatar.eb69b0bef7f01f33.png" />
+
+
+
+
+
+
+
+  
+
+
+  <link rel="canonical" href="https://xuyanwen2012.github.io/publications/pact/" />
+  <meta property="og:url" content="https://xuyanwen2012.github.io/publications/pact/" />
+
+
+
+
+
+
+
+  
+  
+    
+  
+  <meta name="citation_title" content="REDwood: Heterogeneous Implementation of Tree Applications with Accelerated REDuctions" />
+  
+    <meta name="citation_author" content="Yanwen Xu" />
+  
+    <meta name="citation_author" content="Tyler Sorensen" />
+  
+  <meta name="citation_publication_date" content="2022" />
+  
+    <meta
+      name="citation_conference_title"
+      content="Parallel Architectures and Compilation Techniques, ACM Student Research Competition"
+    />
+  
+  
+  
+  <meta name="citation_pdf_url" content="https://xuyanwen2012.github.io/publications/pdf-pact.pdf" />
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+  
+  
+  
+  <script type="application/ld+json">{"keywords":["integrated GPU","Jetson Nano","tree traversal","parallel reduction","Barnes-Hut","nearest neighbor","heterogeneous computing","coroutines","double buffering","CUDA"],"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"REDwood: Heterogeneous Implementation of Tree Applications with Accelerated REDuctions","description":"A framework that splits tree applications between the CPU, which traverses the tree, and an accelerator, which computes the reductions.","author":[{"@type":"Person","name":"Yanwen Xu"},{"@type":"Person","name":"Tyler Sorensen"}],"datePublished":"2022","url":"https://xuyanwen2012.github.io/publications/pact/","encoding":{"@type":"MediaObject","contentUrl":"https://xuyanwen2012.github.io/publications/pdf-pact.pdf","encodingFormat":"application/pdf"}}</script>
+
+
+</head>
+
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    
+
+    <div class="left-content">
+      
+      
+    </div>
+
+    <div class="content">
+      <nav>
+  <div class="left-nav">
+    
+      <a href="https://xuyanwen2012.github.io">Yanwen Xu</a>
+    
+  </div>
+
+  <div class="right-nav">
+    
+    
+      
+        
+        
+        
+        <a
+          href="https://xuyanwen2012.github.io/research"
+          class="active"
+          
+          >Research</a
+        >
+      
+    
+      
+        
+        
+        
+        <a
+          href="https://xuyanwen2012.github.io/projects"
+          
+          
+          >Projects</a
+        >
+      
+    
+      
+        
+        
+        
+        <a
+          href="https://xuyanwen2012.github.io/about"
+          
+          
+          >About</a
+        >
+      
+    
+      
+        <a href="https://xuyanwen2012.github.io/pdf-cv.pdf" target="_blank" rel="noopener"
+          >CV</a
+        >
+      
+    
+
+    
+
+    
+    
+      <button
+        id="dark-mode-toggle"
+        type="button"
+        onclick="toggleTheme()"
+        aria-label="Switch between light and dark mode"
+      >
+        <img src="https://xuyanwen2012.github.io/icons/sun.svg" id="sun-icon" alt="" />
+        <img
+          src="https://xuyanwen2012.github.io/icons/moon.svg"
+          id="moon-icon"
+          style="filter: invert(1)"
+          alt=""
+        />
+        
+      </button>
+
+      <!-- Initialize the theme toggle icons -->
+      <script>
+        updateItemToggleTheme();
+      </script>
+    
+  </div>
+</nav>
+
+
+      <div id="main-content">
+        
+  <main>
+    <article class="pub-page ">
+      <h1 class="page-header">REDwood: Heterogeneous Implementation of Tree Applications with Accelerated REDuctions</h1>
+      <p class="pub-authors">
+        <strong>Yanwen Xu</strong>, Tyler Sorensen
+      </p>
+      <p class="pub-venue">
+        
+          Parallel Architectures and Compilation Techniques, ACM Student Research Competition
+          (PACT),
+        
+        2022
+        
+      </p>
+      
+  <div class="chips">
+    
+      <a href="/publications/pdf-pact.pdf">Paper</a>
+    
+    
+    
+      <a href="/publications/pdf-pact-poster.pdf">Poster</a>
+    
+    
+    
+    
+    
+      <a href="#cite" data-cite aria-live="polite" title="Copy BibTeX">Cite</a>
+      <a href="#cite" data-bib title="Download BibTeX">.bib</a>
+    
+  </div>
+
+      <script defer src="https://xuyanwen2012.github.io/js/cite.js"></script>
+      
+        
+  <section class="paper-summary" aria-labelledby="at-a-glance">
+    <header>
+      <h2 id="at-a-glance">At a glance</h2>
+      <p class="paper-summary-note">
+        A summary written for this website, not part of the paper.
+      </p>
+    </header>
+    <p class="glance-takeaway">Splits tree applications between the CPU and the GPU of one chip, with three techniques that keep both sides busy.</p>
+    <ol class="glance-story">
+      
+        <li>
+          <h3>Adjustable leaves</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 256 126" aria-hidden="true">
+<path d="M60 8L30 25" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M30 25L15 42" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M30 25L45 42" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M90 25L105 42" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M15 42L7.5 59" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M15 42L22.5 59" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M45 42L37.5 59" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M45 42L52.5 59" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M75 42L67.5 59" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M105 42L97.5 59" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M105 42L112.5 59" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M60 8L90 25" stroke="var(--thumb-dark)" stroke-width="3"/>
+<path d="M90 25L75 42" stroke="var(--thumb-dark)" stroke-width="3"/>
+<path d="M75 42L82.5 59" stroke="var(--thumb-dark)" stroke-width="3"/>
+<circle cx="60" cy="8" r="5" fill="var(--thumb-dark)"/>
+<circle cx="30" cy="25" r="5" fill="var(--thumb-rule)"/>
+<circle cx="90" cy="25" r="5" fill="var(--thumb-dark)"/>
+<circle cx="15" cy="42" r="5" fill="var(--thumb-rule)"/>
+<circle cx="45" cy="42" r="5" fill="var(--thumb-rule)"/>
+<circle cx="75" cy="42" r="5" fill="var(--thumb-dark)"/>
+<circle cx="105" cy="42" r="5" fill="var(--thumb-rule)"/>
+<circle cx="7.5" cy="59" r="5" fill="var(--thumb-rule)"/>
+<circle cx="22.5" cy="59" r="5" fill="var(--thumb-rule)"/>
+<circle cx="37.5" cy="59" r="5" fill="var(--thumb-rule)"/>
+<circle cx="52.5" cy="59" r="5" fill="var(--thumb-rule)"/>
+<circle cx="67.5" cy="59" r="5" fill="var(--thumb-rule)"/>
+<circle cx="82.5" cy="59" r="5" fill="var(--thumb-dark)"/>
+<circle cx="97.5" cy="59" r="5" fill="var(--thumb-rule)"/>
+<circle cx="112.5" cy="59" r="5" fill="var(--thumb-rule)"/>
+<rect x="3.7" y="68" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="8.3" y="68" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="3.7" y="72.6" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="8.3" y="72.6" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="18.7" y="68" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="23.3" y="68" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="18.7" y="72.6" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="23.3" y="72.6" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="33.7" y="68" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="38.3" y="68" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="33.7" y="72.6" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="38.3" y="72.6" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="48.7" y="68" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="53.3" y="68" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="48.7" y="72.6" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="53.3" y="72.6" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="63.7" y="68" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="68.3" y="68" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="63.7" y="72.6" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="68.3" y="72.6" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="78.7" y="68" width="3" height="3" rx="1" fill="var(--thumb-accent)"/>
+<rect x="83.3" y="68" width="3" height="3" rx="1" fill="var(--thumb-accent)"/>
+<rect x="78.7" y="72.6" width="3" height="3" rx="1" fill="var(--thumb-accent)"/>
+<rect x="83.3" y="72.6" width="3" height="3" rx="1" fill="var(--thumb-accent)"/>
+<rect x="93.7" y="68" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="98.3" y="68" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="93.7" y="72.6" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="98.3" y="72.6" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="108.7" y="68" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="113.3" y="68" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="108.7" y="72.6" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<rect x="113.3" y="72.6" width="3" height="3" rx="1" fill="var(--thumb-rule)"/>
+<path d="M204 8L169.3 36" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M204 8L238.7 36" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M204 8L204 36" stroke="var(--thumb-dark)" stroke-width="3"/>
+<circle cx="204" cy="8" r="5" fill="var(--thumb-dark)"/>
+<circle cx="169.3" cy="36" r="5" fill="var(--thumb-rule)"/>
+<circle cx="204" cy="36" r="5" fill="var(--thumb-dark)"/>
+<circle cx="238.7" cy="36" r="5" fill="var(--thumb-rule)"/>
+<rect x="158.7" y="45" width="6" height="6" rx="1" fill="var(--thumb-rule)"/>
+<rect x="166.3" y="45" width="6" height="6" rx="1" fill="var(--thumb-rule)"/>
+<rect x="173.9" y="45" width="6" height="6" rx="1" fill="var(--thumb-rule)"/>
+<rect x="158.7" y="52.6" width="6" height="6" rx="1" fill="var(--thumb-rule)"/>
+<rect x="166.3" y="52.6" width="6" height="6" rx="1" fill="var(--thumb-rule)"/>
+<rect x="173.9" y="52.6" width="6" height="6" rx="1" fill="var(--thumb-rule)"/>
+<rect x="158.7" y="60.2" width="6" height="6" rx="1" fill="var(--thumb-rule)"/>
+<rect x="166.3" y="60.2" width="6" height="6" rx="1" fill="var(--thumb-rule)"/>
+<rect x="173.9" y="60.2" width="6" height="6" rx="1" fill="var(--thumb-rule)"/>
+<rect x="193.4" y="45" width="6" height="6" rx="1" fill="var(--thumb-accent)"/>
+<rect x="201" y="45" width="6" height="6" rx="1" fill="var(--thumb-accent)"/>
+<rect x="208.6" y="45" width="6" height="6" rx="1" fill="var(--thumb-accent)"/>
+<rect x="193.4" y="52.6" width="6" height="6" rx="1" fill="var(--thumb-accent)"/>
+<rect x="201" y="52.6" width="6" height="6" rx="1" fill="var(--thumb-accent)"/>
+<rect x="208.6" y="52.6" width="6" height="6" rx="1" fill="var(--thumb-accent)"/>
+<rect x="193.4" y="60.2" width="6" height="6" rx="1" fill="var(--thumb-accent)"/>
+<rect x="201" y="60.2" width="6" height="6" rx="1" fill="var(--thumb-accent)"/>
+<rect x="208.6" y="60.2" width="6" height="6" rx="1" fill="var(--thumb-accent)"/>
+<rect x="228.1" y="45" width="6" height="6" rx="1" fill="var(--thumb-rule)"/>
+<rect x="235.7" y="45" width="6" height="6" rx="1" fill="var(--thumb-rule)"/>
+<rect x="243.3" y="45" width="6" height="6" rx="1" fill="var(--thumb-rule)"/>
+<rect x="228.1" y="52.6" width="6" height="6" rx="1" fill="var(--thumb-rule)"/>
+<rect x="235.7" y="52.6" width="6" height="6" rx="1" fill="var(--thumb-rule)"/>
+<rect x="243.3" y="52.6" width="6" height="6" rx="1" fill="var(--thumb-rule)"/>
+<rect x="228.1" y="60.2" width="6" height="6" rx="1" fill="var(--thumb-rule)"/>
+<rect x="235.7" y="60.2" width="6" height="6" rx="1" fill="var(--thumb-rule)"/>
+<rect x="243.3" y="60.2" width="6" height="6" rx="1" fill="var(--thumb-rule)"/>
+<path d="M4 100H252" stroke="var(--thumb-rule)" stroke-width="3" stroke-linecap="round"/><path d="M128 100H128" stroke="var(--thumb-accent)" stroke-width="13" stroke-linecap="round"/>
+<text x="0" y="121" class="quiet">more for the CPU</text>
+<text x="256" y="121" class="quiet" text-anchor="end">more for the GPU</text>
+</svg>
+
+          <p>
+            Small leaves mean more traversal for the CPU. Big leaves mean more reduction for the GPU. The leaf size balances the two.
+            
+          </p>
+        </li>
+      
+        <li>
+          <h3>Double buffering</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 256 126" aria-hidden="true">
+<rect x="0" y="40" width="56" height="44" rx="3" fill="var(--thumb-dark)"/>
+<text x="28" y="66.5" class="on-big" text-anchor="middle">CPU</text>
+<rect x="200" y="40" width="56" height="44" rx="3" fill="var(--thumb-accent)"/>
+<text x="228" y="66.5" class="on-gpu" text-anchor="middle">GPU</text>
+<rect x="96" y="14" width="64" height="34" rx="3" stroke="var(--thumb-mark)" stroke-width="1.5"/>
+<rect x="96" y="76" width="64" height="34" rx="3" stroke="var(--thumb-mark)" stroke-width="1.5"/>
+<rect x="102" y="20" width="8" height="22" rx="1" fill="var(--thumb-light)"/>
+<rect x="113" y="20" width="8" height="22" rx="1" fill="var(--thumb-light)"/>
+<rect x="102" y="82" width="8" height="22" rx="1" fill="var(--thumb-light)"/>
+<rect x="113" y="82" width="8" height="22" rx="1" fill="var(--thumb-light)"/>
+<rect x="124" y="82" width="8" height="22" rx="1" fill="var(--thumb-light)"/>
+<rect x="135" y="82" width="8" height="22" rx="1" fill="var(--thumb-light)"/>
+<rect x="146" y="82" width="8" height="22" rx="1" fill="var(--thumb-light)"/>
+<path d="M60 50L90 33M86.6 39.1L90 33L83 32.8" stroke="var(--thumb-mark)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M166 93L196 76M192.6 82.1L196 76L189 75.8" stroke="var(--thumb-mark)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="75" y="28" class="quiet" text-anchor="middle">fill</text>
+<text x="190" y="113" class="quiet" text-anchor="middle">reduce</text>
+</svg>
+
+          <p>
+            The CPU fills one buffer while the GPU reduces the other. Then they swap, so both work at the same time.
+            
+          </p>
+        </li>
+      
+        <li>
+          <h3>Coroutines</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 256 126" aria-hidden="true">
+<text x="0" y="18">CPU</text>
+<rect x="36" y="4" width="53" height="19" rx="3" fill="var(--thumb-dark)"/><text x="62.5" y="18" class="on-big" text-anchor="middle">1</text>
+<rect x="91.75" y="4.75" width="51.5" height="17.5" rx="3" stroke="var(--thumb-rule)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="117.5" y="17.5" class="quiet" text-anchor="middle">wait</text>
+<rect x="146" y="4" width="53" height="19" rx="3" fill="var(--thumb-dark)"/><text x="172.5" y="18" class="on-big" text-anchor="middle">1</text>
+<rect x="201.75" y="4.75" width="51.5" height="17.5" rx="3" stroke="var(--thumb-rule)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="227.5" y="17.5" class="quiet" text-anchor="middle">wait</text>
+<text x="0" y="41">GPU</text>
+<rect x="36.75" y="27.75" width="51.5" height="17.5" rx="3" stroke="var(--thumb-rule)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="62.5" y="40.5" class="quiet" text-anchor="middle">wait</text>
+<rect x="91" y="27" width="53" height="19" rx="3" fill="var(--thumb-accent)"/><text x="117.5" y="41" class="on-gpu" text-anchor="middle">1</text>
+<rect x="146.75" y="27.75" width="51.5" height="17.5" rx="3" stroke="var(--thumb-rule)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="172.5" y="40.5" class="quiet" text-anchor="middle">wait</text>
+<rect x="201" y="27" width="53" height="19" rx="3" fill="var(--thumb-accent)"/><text x="227.5" y="41" class="on-gpu" text-anchor="middle">1</text>
+<text x="0" y="89">CPU</text>
+<rect x="36" y="75" width="53" height="19" rx="3" fill="var(--thumb-dark)"/><text x="62.5" y="89" class="on-big" text-anchor="middle">1</text>
+<rect x="91" y="75" width="53" height="19" rx="3" fill="var(--thumb-dark)"/><text x="117.5" y="89" class="on-big" text-anchor="middle">2</text>
+<rect x="146" y="75" width="53" height="19" rx="3" fill="var(--thumb-dark)"/><text x="172.5" y="89" class="on-big" text-anchor="middle">1</text>
+<rect x="201" y="75" width="53" height="19" rx="3" fill="var(--thumb-dark)"/><text x="227.5" y="89" class="on-big" text-anchor="middle">2</text>
+<text x="0" y="112">GPU</text>
+<rect x="36.75" y="98.75" width="51.5" height="17.5" rx="3" stroke="var(--thumb-rule)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="62.5" y="111.5" class="quiet" text-anchor="middle">wait</text>
+<rect x="91" y="98" width="53" height="19" rx="3" fill="var(--thumb-accent)"/><text x="117.5" y="112" class="on-gpu" text-anchor="middle">1</text>
+<rect x="146" y="98" width="53" height="19" rx="3" fill="var(--thumb-accent)"/><text x="172.5" y="112" class="on-gpu" text-anchor="middle">2</text>
+<rect x="201" y="98" width="53" height="19" rx="3" fill="var(--thumb-accent)"/><text x="227.5" y="112" class="on-gpu" text-anchor="middle">1</text>
+</svg>
+
+          <p>
+            When a traversal has to wait for a reduction, the CPU switches to another one instead of stalling.
+            
+          </p>
+        </li>
+      
+    </ol>
+    
+  <table class="glance-tested">
+    <caption>
+      <strong>Each application has its own best leaf size</strong>
+      Tested on a Jetson Nano (Maxwell GPU with CUDA, Cortex-A57 CPU), with 1 million particles. Leaf size is on a log scale. Results are compared with a sequential CPU version.
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Application</th>
+        
+          <th scope="col">Best leaf size</th>
+        
+        
+          <th scope="col">With the GPU</th>
+        
+      </tr>
+    </thead>
+    <tbody>
+      
+        <tr>
+          <th scope="row">
+            <div>
+              
+              <span>
+                Barnes-Hut
+                
+                  <small>Particle simulation</small>
+                
+              </span>
+            </div>
+          </th>
+          
+            
+            
+            
+              <td class="scale" style="--at: 43%">
+                <span>128</span>
+              </td>
+            
+          
+          
+            
+              <td
+                class="result good"
+              >
+                <span>Faster</span>
+              </td>
+            
+          
+        </tr>
+      
+        <tr>
+          <th scope="row">
+            <div>
+              
+              <span>
+                Nearest neighbor
+                
+                  <small>Euclidean distance</small>
+                
+              </span>
+            </div>
+          </th>
+          
+            
+            
+            
+              <td class="scale" style="--at: 71%">
+                <span>512</span>
+              </td>
+            
+          
+          
+            
+              <td
+                class="result good"
+              >
+                <span>Faster</span>
+              </td>
+            
+          
+        </tr>
+      
+        <tr>
+          <th scope="row">
+            <div>
+              
+              <span>
+                Nearest neighbor
+                
+                  <small>Manhattan distance</small>
+                
+              </span>
+            </div>
+          </th>
+          
+            
+            
+            
+              <td class="scale" style="--at: 86%">
+                <span>1024</span>
+              </td>
+            
+          
+          
+            
+              <td
+                class="result good"
+              >
+                <span>Faster</span>
+              </td>
+            
+          
+        </tr>
+      
+    </tbody>
+  </table>
+
+    <div class="glance-fit">
+      <div>
+        <h3>Works for</h3>
+        <ul class="yes">
+          
+            <li>Applications that traverse a spatial tree many times and reduce the data at its nodes</li>
+          
+            <li>Chips with a CPU and an integrated GPU</li>
+          
+        </ul>
+      </div>
+      <div>
+        <h3>Limits</h3>
+        <ul class="no">
+          
+            <li>Preliminary results: three applications on one board</li>
+          
+            <li>The ISPASS 2023 paper, Redwood, extends this to nine applications and five systems</li>
+          
+        </ul>
+      </div>
+    </div>
+    <dl class="glance-tags">
+      
+        <div>
+          <dt>Hardware</dt>
+          <dd>
+            <ul>
+              
+                <li>integrated GPU</li>
+              
+                <li>Jetson Nano</li>
+              
+            </ul>
+          </dd>
+        </div>
+      
+        <div>
+          <dt>Workloads</dt>
+          <dd>
+            <ul>
+              
+                <li>tree traversal</li>
+              
+                <li>parallel reduction</li>
+              
+                <li>Barnes-Hut</li>
+              
+                <li>nearest neighbor</li>
+              
+            </ul>
+          </dd>
+        </div>
+      
+        <div>
+          <dt>Methods</dt>
+          <dd>
+            <ul>
+              
+                <li>heterogeneous computing</li>
+              
+                <li>coroutines</li>
+              
+                <li>double buffering</li>
+              
+            </ul>
+          </dd>
+        </div>
+      
+        <div>
+          <dt>Code</dt>
+          <dd>
+            <ul>
+              
+                <li>CUDA</li>
+              
+            </ul>
+          </dd>
+        </div>
+      
+    </dl>
+    <details class="glance-more">
+      <summary>Related topics and earlier work</summary>
+      <h3>Relevant to</h3>
+      <ul>
+        
+          <li>Splitting work between a CPU and an integrated GPU</li>
+        
+          <li>Tree traversal and reductions on GPUs</li>
+        
+          <li>Barnes-Hut and nearest neighbor search on embedded GPUs</li>
+        
+      </ul>
+      <h3>Earlier work, according to the paper</h3>
+      <dl>
+        
+          <div>
+            <dt>Graph algorithms</dt>
+            <dd>Have also been split between a CPU and a GPU. This work does the same for tree traversals with reductions.</dd>
+          </div>
+        
+          <div>
+            <dt>Treelogy</dt>
+            <dd>A benchmark suite for tree traversals, and a source of applications to add.</dd>
+          </div>
+        
+      </dl>
+    </details>
+  </section>
+
+      
+      
+      <section class="body"><p>This is the poster's title. The one-page paper is titled "REDwood: A Framework for Accelerating Traverse-REDuce Applications on Heterogeneous Systems".</p>
+<h2 id="from-the-introduction">From the introduction<a class="zola-anchor" href="#from-the-introduction" aria-label="Link to this section">#</a>
+</h2>
+<p>In this work, we identify a class of applications, which we call traverse-reduce applications, that have a flexible heterogeneous decomposition. Traverse-reduce applications utilize spatial partitioning trees: the tree is repeatedly traversed, and reduction operators are applied to the visited nodes. Spatial partitioning provides the flexibility to tune leaf node sizes to a given heterogeneous system. A large leaf node size will reduce the number of traversed tree nodes but increase the number of elements to compute; thus, the overall application will be bottlenecked by node computations. On the other hand, a small leaf node size will reduce the number of elements to be computed; thus, the overall application will be bottlenecked by the irregular memory accesses from the tree traversal.</p>
+<p>To efficiently implement these applications on heterogeneous systems, we propose REDwood: a framework that provides a high-level interface to efficiently implement a wide range of traverse-REDuction algorithms. The REDwood backends will offload the reduction computation to accelerator PUs and manage data communications and synchronization.</p>
+<h2 id="cite">Cite<a class="zola-anchor" href="#cite" aria-label="Link to this section">#</a>
+</h2>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="bibtex"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">@</span><span style="color: light-dark(#D73A49, #F97583);">misc</span><span>{</span><span style="color: light-dark(#6F42C1, #B392F0);">xu2022redwood</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  title</span><span>     =</span><span style="color: light-dark(#032F62, #9ECBFF);"> {</span><span>REDwood: Heterogeneous Implementation of Tree Applications with Accelerated REDuctions</span><span style="color: light-dark(#032F62, #9ECBFF);">}</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  author</span><span>    =</span><span style="color: light-dark(#032F62, #9ECBFF);"> {</span><span>Xu, Yanwen and Sorensen, Tyler</span><span style="color: light-dark(#032F62, #9ECBFF);">}</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  howpublished</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> {</span><span>ACM Student Research Competition at PACT</span><span style="color: light-dark(#032F62, #9ECBFF);">}</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  year</span><span>      =</span><span style="color: light-dark(#032F62, #9ECBFF);"> {</span><span>2022</span><span style="color: light-dark(#032F62, #9ECBFF);">}</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  url</span><span>       =</span><span style="color: light-dark(#032F62, #9ECBFF);"> {</span><span>https://xuyanwen2012.github.io/publications/pdf-pact-poster.pdf</span><span style="color: light-dark(#032F62, #9ECBFF);">}</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre></section>
+    </article>
+  </main>
+
+      </div>
+
+      
+        
+      
+
+      
+
+      <footer class="site-footer">
+        <div class="footer-links">
+          <strong>Yanwen Xu</strong>
+          
+            <a rel="me" href="https://github.com/xuyanwen2012">GitHub</a>
+          
+            <a rel="me" href="https://scholar.google.com/citations?user=dz62UqAAAAAJ">Google Scholar</a>
+          
+            <a rel="me" href="https://www.linkedin.com/in/yanwenxu/">LinkedIn</a>
+          
+            <a rel="me" href="https://orcid.org/0009-0001-6750-9798">ORCID</a>
+          
+            <a rel="me" href="mailto:xuyanwen2012@gmail.com">Email</a>
+          
+          <a
+            href="https://xuyanwen2012.github.io/pdf-cv.pdf"
+            target="_blank"
+            rel="noopener"
+            >CV</a
+          >
+        </div>
+        <p>
+          Built with
+          <a href="https://www.getzola.org/">Zola</a>
+          and the
+          <a href="https://github.com/not-matthias/apollo">Apollo</a>
+          theme.
+        </p>
+      </footer>
+    </div>
+
+    <div class="right-content">
+      
+  
+
+    </div>
+    
+
+  </body>
+</html>

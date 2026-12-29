@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en" class="dark light">
+  
+<head>
+    
+
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="base" content="https://xuyanwen2012.github.io" />
+
+    
+
+    
+
+    
+    
+    
+        <title>
+            
+                Evaluating Shared Memory Heterogeneous Systems Using Traverse-Compute Workloads
+            
+        </title>
+
+        
+            <meta property="og:title"
+                  content="Evaluating Shared Memory Heterogeneous Systems Using Traverse-Compute Workloads" />
+        
+    
+
+    
+        
+            <meta property="og:description" content="Traverse-compute workloads on Duet, an open-source cache-coherent CPU-FPGA architecture, using the Grove benchmark suite." />
+        
+    
+
+    
+        
+            <meta name="description" content="Traverse-compute workloads on Duet, an open-source cache-coherent CPU-FPGA architecture, using the Grove benchmark suite." />
+        
+    
+
+    
+    
+
+    
+    
+        <link href=https://xuyanwen2012.github.io/fonts.css rel="stylesheet" />
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+
+    
+    
+
+
+    
+
+    
+    
+
+    
+    
+        <link rel="stylesheet"
+              type="text/css"
+              href="https://xuyanwen2012.github.io/theme/light.css" />
+        <link id="darkModeStyle"
+              rel="stylesheet"
+              type="text/css"
+              href="https://xuyanwen2012.github.io/theme/dark.css" />
+    
+
+    
+        
+            <script>
+                var themeToggleMode = "toggle";
+            </script>
+        
+        <script src=https://xuyanwen2012.github.io/js/themetoggle.js></script>
+
+        
+            <script>
+                setTheme(getSavedTheme());
+            </script>
+        
+    
+
+
+    <link rel="stylesheet"
+          type="text/css"
+          media="screen"
+          href="https://xuyanwen2012.github.io/main.css" />
+
+    
+        
+            <link rel="stylesheet" href="https://xuyanwen2012.github.io/custom.css" />
+        
+    
+
+    
+
+
+
+  
+  <meta property="og:image" content="https://xuyanwen2012.github.io/processed_images/avatar.f03fd45bd16510a4.jpg" />
+
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+
+
+
+  
+  
+  <link rel="icon" type="image/png" href="https://xuyanwen2012.github.io/processed_images/avatar.a68a7834908544db.png" />
+  <link rel="apple-touch-icon" href="https://xuyanwen2012.github.io/processed_images/avatar.eb69b0bef7f01f33.png" />
+
+
+
+
+
+
+
+  
+
+
+  <link rel="canonical" href="https://xuyanwen2012.github.io/publications/oscar/" />
+  <meta property="og:url" content="https://xuyanwen2012.github.io/publications/oscar/" />
+
+
+
+
+
+
+
+  
+  
+    
+  
+  <meta name="citation_title" content="Evaluating Shared Memory Heterogeneous Systems Using Traverse-Compute Workloads" />
+  
+    <meta name="citation_author" content="Yanwen Xu" />
+  
+    <meta name="citation_author" content="Ang Li" />
+  
+    <meta name="citation_author" content="Tyler Sorensen" />
+  
+  <meta name="citation_publication_date" content="2023" />
+  
+    <meta
+      name="citation_conference_title"
+      content="Open-Source Computer Architecture Research Workshop"
+    />
+  
+  
+  
+  <meta name="citation_pdf_url" content="https://xuyanwen2012.github.io/publications/pdf-oscar.pdf" />
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+  
+  
+  
+  <script type="application/ld+json">{"keywords":["CPU-FPGA","embedded FPGA","shared memory","cache coherence","open-source hardware","Duet","heterogeneous computing","tree traversal","Barnes-Hut","k-nearest neighbors","benchmarks","high-level synthesis","gem5"],"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Evaluating Shared Memory Heterogeneous Systems Using Traverse-Compute Workloads","description":"Traverse-compute workloads on Duet, an open-source cache-coherent CPU-FPGA architecture, using the Grove benchmark suite.","author":[{"@type":"Person","name":"Yanwen Xu"},{"@type":"Person","name":"Ang Li"},{"@type":"Person","name":"Tyler Sorensen"}],"datePublished":"2023","url":"https://xuyanwen2012.github.io/publications/oscar/","encoding":{"@type":"MediaObject","contentUrl":"https://xuyanwen2012.github.io/publications/pdf-oscar.pdf","encodingFormat":"application/pdf"}}</script>
+
+
+</head>
+
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    
+
+    <div class="left-content">
+      
+      
+    </div>
+
+    <div class="content">
+      <nav>
+  <div class="left-nav">
+    
+      <a href="https://xuyanwen2012.github.io">Yanwen Xu</a>
+    
+  </div>
+
+  <div class="right-nav">
+    
+    
+      
+        
+        
+        
+        <a
+          href="https://xuyanwen2012.github.io/research"
+          class="active"
+          
+          >Research</a
+        >
+      
+    
+      
+        
+        
+        
+        <a
+          href="https://xuyanwen2012.github.io/projects"
+          
+          
+          >Projects</a
+        >
+      
+    
+      
+        
+        
+        
+        <a
+          href="https://xuyanwen2012.github.io/about"
+          
+          
+          >About</a
+        >
+      
+    
+      
+        <a href="https://xuyanwen2012.github.io/pdf-cv.pdf" target="_blank" rel="noopener"
+          >CV</a
+        >
+      
+    
+
+    
+
+    
+    
+      <button
+        id="dark-mode-toggle"
+        type="button"
+        onclick="toggleTheme()"
+        aria-label="Switch between light and dark mode"
+      >
+        <img src="https://xuyanwen2012.github.io/icons/sun.svg" id="sun-icon" alt="" />
+        <img
+          src="https://xuyanwen2012.github.io/icons/moon.svg"
+          id="moon-icon"
+          style="filter: invert(1)"
+          alt=""
+        />
+        
+      </button>
+
+      <!-- Initialize the theme toggle icons -->
+      <script>
+        updateItemToggleTheme();
+      </script>
+    
+  </div>
+</nav>
+
+
+      <div id="main-content">
+        
+  <main>
+    <article class="pub-page ">
+      <h1 class="page-header">Evaluating Shared Memory Heterogeneous Systems Using Traverse-Compute Workloads</h1>
+      <p class="pub-authors">
+        <strong>Yanwen Xu</strong>, Ang Li, Tyler Sorensen
+      </p>
+      <p class="pub-venue">
+        
+          Open-Source Computer Architecture Research Workshop
+          (OSCAR),
+        
+        2023
+        
+      </p>
+      
+  <div class="chips">
+    
+      <a href="/publications/pdf-oscar.pdf">Paper</a>
+    
+    
+      <a href="https://oscar-workshop.github.io/files/03_OSCAR2023-yanwenxu.pdf">Slides</a>
+    
+    
+    
+      <a href="https://youtu.be/Ebvd9IFk1g8">Video</a>
+    
+    
+    
+    
+      <a href="#cite" data-cite aria-live="polite" title="Copy BibTeX">Cite</a>
+      <a href="#cite" data-bib title="Download BibTeX">.bib</a>
+    
+  </div>
+
+      <script defer src="https://xuyanwen2012.github.io/js/cite.js"></script>
+      
+        
+  <section class="paper-summary" aria-labelledby="at-a-glance">
+    <header>
+      <h2 id="at-a-glance">At a glance</h2>
+      <p class="paper-summary-note">
+        A summary written for this website, not part of the paper.
+      </p>
+    </header>
+    <p class="glance-takeaway">Runs tree traversal on Duet, an open-source design where CPU cores and small FPGAs share one cache-coherent network.</p>
+    <ol class="glance-story">
+      
+        <li>
+          <h3>The usual way</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 256 126" aria-hidden="true">
+<rect x="0" y="14" width="74" height="44" rx="3" fill="var(--thumb-dark)"/>
+<text x="37" y="40.5" class="on-big" text-anchor="middle">CPU</text>
+<rect x="168" y="14" width="88" height="44" rx="3" fill="var(--thumb-accent)"/>
+<text x="212" y="40.5" class="on-gpu" text-anchor="middle">Accelerator</text>
+<path d="M78 36H164" stroke="var(--thumb-mark)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="121" y="24" text-anchor="middle">PCIe</text>
+<rect x="88" y="31" width="10" height="10" rx="2" fill="var(--thumb-light)"/>
+<rect x="116" y="31" width="10" height="10" rx="2" fill="var(--thumb-light)"/>
+<rect x="144" y="31" width="10" height="10" rx="2" fill="var(--thumb-light)"/>
+<path d="M37 58V82" stroke="var(--thumb-rule)" stroke-width="1.5"/><rect x="0" y="82" width="74" height="26" rx="3" stroke="var(--thumb-rule)" stroke-width="1.5"/><text x="37" y="99.5" class="quiet" text-anchor="middle">memory</text>
+<path d="M212 58V82" stroke="var(--thumb-rule)" stroke-width="1.5"/><rect x="175" y="82" width="74" height="26" rx="3" stroke="var(--thumb-rule)" stroke-width="1.5"/><text x="212" y="99.5" class="quiet" text-anchor="middle">memory</text>
+</svg>
+
+          <p>
+            A separate accelerator takes nearly all the work. Moving data over PCIe and launching kernels makes frequent interaction costly.
+            
+          </p>
+        </li>
+      
+        <li>
+          <h3>Duet</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 256 126" aria-hidden="true">
+<path d="M92 21.0H234" stroke="var(--thumb-rule)" stroke-width="3"/>
+<path d="M92 55.0H234" stroke="var(--thumb-rule)" stroke-width="3"/>
+<path d="M105.0 8V96" stroke="var(--thumb-rule)" stroke-width="3"/>
+<path d="M163.0 8V96" stroke="var(--thumb-rule)" stroke-width="3"/>
+<path d="M221.0 8V96" stroke="var(--thumb-rule)" stroke-width="3"/>
+<rect x="92" y="8" width="26" height="26" rx="3" fill="var(--thumb-dark)"/>
+<rect x="150" y="8" width="26" height="26" rx="3" fill="var(--thumb-dark)"/>
+<rect x="208" y="8" width="26" height="26" rx="3" fill="var(--thumb-accent)"/>
+<rect x="92" y="42" width="26" height="26" rx="3" fill="var(--thumb-dark)"/>
+<rect x="150" y="42" width="26" height="26" rx="3" fill="var(--thumb-accent)"/>
+<rect x="208" y="42" width="26" height="26" rx="3" fill="var(--thumb-dark)"/>
+<rect x="92" y="92" width="142" height="26" rx="3" fill="var(--thumb-bg)" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<text x="163" y="109.5" class="quiet" text-anchor="middle">shared memory</text>
+<rect x="0" y="15" width="12" height="12" rx="2" fill="var(--thumb-dark)"/>
+<text x="18" y="25.5">CPU core</text>
+<rect x="0" y="37" width="12" height="12" rx="2" fill="var(--thumb-accent)"/>
+<text x="18" y="47.5">FPGA</text>
+</svg>
+
+          <p>
+            Embedded FPGAs sit on the same network as the CPU cores and share coherent memory, so starting one takes only a few register accesses.
+            
+          </p>
+        </li>
+      
+        <li>
+          <h3>A workload that fits</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 256 126" aria-hidden="true">
+<path d="M176 12L136 46" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M136 46L116 80" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M136 46L156 80" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M216 46L236 80" stroke="var(--thumb-rule)" stroke-width="1.5"/>
+<path d="M176 12L216 46" stroke="var(--thumb-dark)" stroke-width="3"/>
+<path d="M216 46L196 80" stroke="var(--thumb-dark)" stroke-width="3"/>
+<circle cx="176" cy="12" r="5" fill="var(--thumb-dark)"/>
+<circle cx="136" cy="46" r="5" fill="var(--thumb-rule)"/>
+<circle cx="216" cy="46" r="5" fill="var(--thumb-dark)"/>
+<circle cx="116" cy="80" r="5" fill="var(--thumb-rule)"/>
+<circle cx="156" cy="80" r="5" fill="var(--thumb-rule)"/>
+<circle cx="196" cy="80" r="5" fill="var(--thumb-dark)"/>
+<circle cx="236" cy="80" r="5" fill="var(--thumb-rule)"/>
+<rect x="106.9" y="89" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="113.5" y="89" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="120.1" y="89" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="106.9" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="113.5" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="120.1" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="106.9" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="113.5" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="120.1" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="146.9" y="89" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="153.5" y="89" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="160.1" y="89" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="146.9" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="153.5" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="160.1" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="146.9" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="153.5" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="160.1" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="186.9" y="89" width="5" height="5" rx="1" fill="var(--thumb-accent)"/>
+<rect x="193.5" y="89" width="5" height="5" rx="1" fill="var(--thumb-accent)"/>
+<rect x="200.1" y="89" width="5" height="5" rx="1" fill="var(--thumb-accent)"/>
+<rect x="186.9" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-accent)"/>
+<rect x="193.5" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-accent)"/>
+<rect x="200.1" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-accent)"/>
+<rect x="186.9" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-accent)"/>
+<rect x="193.5" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-accent)"/>
+<rect x="200.1" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-accent)"/>
+<rect x="226.9" y="89" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="233.5" y="89" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="240.1" y="89" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="226.9" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="233.5" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="240.1" y="95.6" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="226.9" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="233.5" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<rect x="240.1" y="102.2" width="5" height="5" rx="1" fill="var(--thumb-rule)"/>
+<text x="0" y="16">Walk</text>
+<text x="0" y="33" class="quiet">CPU</text>
+<text x="0" y="95">Compute</text>
+<text x="0" y="112" class="quiet">FPGA</text>
+</svg>
+
+          <p>
+            Tree traversal needs that interaction: the CPU handles irregular memory accesses, and the FPGA handles regular computation at the leaves.
+            
+          </p>
+        </li>
+      
+    </ol>
+    
+  <table class="glance-tested">
+    <caption>
+      <strong>The FPGA works best with much bigger leaves</strong>
+      Best leaf size for the CPU alone (left) and with the FPGA (right), averaged over three kernels, on a log scale. Results are compared with a sequential CPU version.
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Workload</th>
+        
+          <th scope="col">Best leaf size</th>
+        
+        
+          <th scope="col">With the FPGA</th>
+        
+      </tr>
+    </thead>
+    <tbody>
+      
+        <tr>
+          <th scope="row">
+            <div>
+              
+              <span>
+                Barnes-Hut
+                
+                  <small>Gravity, Gaussian, top hat</small>
+                
+              </span>
+            </div>
+          </th>
+          
+            
+            
+            
+              <td
+                class="scale change"
+                style="--from: 8%; --at: 89%"
+              >
+                <span
+                  ><b>3</b> <i>to</i>
+                  <b>512</b></span
+                >
+              </td>
+            
+          
+          
+            
+              <td
+                class="result good"
+              >
+                <span>Faster</span>
+              </td>
+            
+          
+        </tr>
+      
+        <tr>
+          <th scope="row">
+            <div>
+              
+              <span>
+                Nearest neighbor
+                
+                  <small>Euclidean, Manhattan, Chebyshev</small>
+                
+              </span>
+            </div>
+          </th>
+          
+            
+            
+            
+              <td
+                class="scale change"
+                style="--from: 42%; --at: 86%"
+              >
+                <span
+                  ><b>27</b> <i>to</i>
+                  <b>427</b></span
+                >
+              </td>
+            
+          
+          
+            
+              <td
+                class="result good"
+              >
+                <span>Faster</span>
+              </td>
+            
+          
+        </tr>
+      
+        <tr>
+          <th scope="row">
+            <div>
+              
+              <span>
+                k-nearest neighbors
+                
+                  <small>Euclidean, Manhattan, Chebyshev</small>
+                
+              </span>
+            </div>
+          </th>
+          
+            
+            
+            
+              <td
+                class="scale change"
+                style="--from: 42%; --at: 67%"
+              >
+                <span
+                  ><b>27</b> <i>to</i>
+                  <b>128</b></span
+                >
+              </td>
+            
+          
+          
+            
+              <td
+                class="result good"
+              >
+                <span>Faster</span>
+              </td>
+            
+          
+        </tr>
+      
+    </tbody>
+  </table>
+
+    <div class="glance-fit">
+      <div>
+        <h3>Works for</h3>
+        <ul class="yes">
+          
+            <li>Applications that combine tree traversal with computation at the leaves</li>
+          
+            <li>Systems where an accelerator shares coherent memory with the CPU</li>
+          
+            <li>Architecture studies that need real workloads on open-source hardware</li>
+          
+        </ul>
+      </div>
+      <div>
+        <h3>Limits</h3>
+        <ul class="no">
+          
+            <li>Simulated with Gem5-Duet, a cycle-level model, and not measured on a chip</li>
+          
+        </ul>
+      </div>
+    </div>
+    <dl class="glance-tags">
+      
+        <div>
+          <dt>Hardware</dt>
+          <dd>
+            <ul>
+              
+                <li>CPU-FPGA</li>
+              
+                <li>embedded FPGA</li>
+              
+                <li>shared memory</li>
+              
+                <li>cache coherence</li>
+              
+                <li>open-source hardware</li>
+              
+                <li>Duet</li>
+              
+            </ul>
+          </dd>
+        </div>
+      
+        <div>
+          <dt>Workloads</dt>
+          <dd>
+            <ul>
+              
+                <li>heterogeneous computing</li>
+              
+                <li>tree traversal</li>
+              
+                <li>Barnes-Hut</li>
+              
+                <li>k-nearest neighbors</li>
+              
+                <li>benchmarks</li>
+              
+            </ul>
+          </dd>
+        </div>
+      
+        <div>
+          <dt>Code</dt>
+          <dd>
+            <ul>
+              
+                <li>high-level synthesis</li>
+              
+                <li>gem5</li>
+              
+            </ul>
+          </dd>
+        </div>
+      
+    </dl>
+    <details class="glance-more">
+      <summary>Related topics and earlier work</summary>
+      <h3>Relevant to</h3>
+      <ul>
+        
+          <li>Cache-coherent CPU-FPGA architectures</li>
+        
+          <li>Open-source hardware evaluation with real workloads</li>
+        
+          <li>Fine-grained heterogeneous computing</li>
+        
+          <li>Accelerating Barnes-Hut and nearest neighbor search</li>
+        
+      </ul>
+      <h3>Earlier work, according to the paper</h3>
+      <dl>
+        
+          <div>
+            <dt>Discrete accelerators</dt>
+            <dd>Take nearly all the computation, at the cost of PCIe transfers and kernel launches.</dd>
+          </div>
+        
+          <div>
+            <dt>CPU-GPU chips</dt>
+            <dd>Nvidia Tegra and Intel chips were evaluated in the Redwood paper. Launching a kernel on them costs more than starting an FPGA in Duet.</dd>
+          </div>
+        
+      </dl>
+    </details>
+  </section>
+
+      
+      
+      <section class="body"><h2 id="from-the-introduction">From the introduction<a class="zola-anchor" href="#from-the-introduction" aria-label="Link to this section">#</a>
+</h2>
+<p>Many applications can benefit from fine-grained PU interaction by decomposing the workload into smaller tasks and mapping them according to the architectural strengths of each PU. In this work, we present one such application class, which we call traverse-compute. These applications are a special type of tree applications that involve repetitive traversals of tree data structures, combined with performing computations on data located at the leaf node. Traverse-compute applications have widespread implications in scientific computing, statistical learning, and computer graphics.</p>
+<p>In summary, this work will present how open-source hardware can be used to accelerate a pragmatic class of applications. Specifically, we show that the Duet system can accelerate a suite of traverse-compute applications by up to 13.5× with a geomean of 6.43×. We will highlight the use of Grove: an open-source benchmark suite of traverse-compute workloads that utilize fine-grained synchronization across PUs, and thus can provide a way for architecture researchers to evaluate their heterogeneous designs.</p>
+<h2 id="cite">Cite<a class="zola-anchor" href="#cite" aria-label="Link to this section">#</a>
+</h2>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="bibtex"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">@</span><span style="color: light-dark(#D73A49, #F97583);">inproceedings</span><span>{</span><span style="color: light-dark(#6F42C1, #B392F0);">xu2023evaluating</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  title</span><span>     =</span><span style="color: light-dark(#032F62, #9ECBFF);"> {</span><span>Evaluating Shared Memory Heterogeneous Systems Using Traverse-Compute Workloads</span><span style="color: light-dark(#032F62, #9ECBFF);">}</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  author</span><span>    =</span><span style="color: light-dark(#032F62, #9ECBFF);"> {</span><span>Xu, Yanwen and Li, Ang and Sorensen, Tyler</span><span style="color: light-dark(#032F62, #9ECBFF);">}</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  booktitle</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> {</span><span>Open-Source Computer Architecture Research (OSCAR) Workshop</span><span style="color: light-dark(#032F62, #9ECBFF);">}</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  year</span><span>      =</span><span style="color: light-dark(#032F62, #9ECBFF);"> {</span><span>2023</span><span style="color: light-dark(#032F62, #9ECBFF);">}</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">  url</span><span>       =</span><span style="color: light-dark(#032F62, #9ECBFF);"> {</span><span>https://xuyanwen2012.github.io/publications/pdf-oscar.pdf</span><span style="color: light-dark(#032F62, #9ECBFF);">}</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre></section>
+    </article>
+  </main>
+
+      </div>
+
+      
+        
+      
+
+      
+
+      <footer class="site-footer">
+        <div class="footer-links">
+          <strong>Yanwen Xu</strong>
+          
+            <a rel="me" href="https://github.com/xuyanwen2012">GitHub</a>
+          
+            <a rel="me" href="https://scholar.google.com/citations?user=dz62UqAAAAAJ">Google Scholar</a>
+          
+            <a rel="me" href="https://www.linkedin.com/in/yanwenxu/">LinkedIn</a>
+          
+            <a rel="me" href="https://orcid.org/0009-0001-6750-9798">ORCID</a>
+          
+            <a rel="me" href="mailto:xuyanwen2012@gmail.com">Email</a>
+          
+          <a
+            href="https://xuyanwen2012.github.io/pdf-cv.pdf"
+            target="_blank"
+            rel="noopener"
+            >CV</a
+          >
+        </div>
+        <p>
+          Built with
+          <a href="https://www.getzola.org/">Zola</a>
+          and the
+          <a href="https://github.com/not-matthias/apollo">Apollo</a>
+          theme.
+        </p>
+      </footer>
+    </div>
+
+    <div class="right-content">
+      
+  
+
+    </div>
+    
+
+  </body>
+</html>
