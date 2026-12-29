@@ -17,7 +17,7 @@ jobs:
           submodules: recursive
 
       - name: Build and Deploy
-        # master tracks the latest Zola release
-        uses: shalzz/zola-deploy-action@master
+        # Pinned; builds with Zola 0.23.6. To upgrade Zola, move this SHA.
+        uses: shalzz/zola-deploy-action@67789514e71b810b2d6a1ec9c19a7f76fc51d670 # v0.23.6 plus one commit
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
